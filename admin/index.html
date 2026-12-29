@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — Chấm Bài &amp; Phân Tích Thời Gian (Toán Cao Cấp)</title>
-  <link rel="stylesheet" href="../shared/styles.css?v=20261229-2" />
+  <link rel="stylesheet" href="../shared/styles.css?v=20261229-3" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -79,11 +79,12 @@
             <div class="form-group">
               <label class="field-label" for="qbTopic">Dạng / Chủ đề</label>
               <select id="qbTopic">
-                <option value="Hệ phương trình tuyến tính">Hệ phương trình tuyến tính</option>
-                <option value="Ma trận khả nghịch & Định thức">Ma trận khả nghịch &amp; Định thức</option>
-                <option value="Cực trị hàm hai biến">Cực trị hàm hai biến</option>
-                <option value="Tích phân xác định">Tích phân xác định</option>
-                <option value="Phương trình vi phân">Phương trình vi phân</option>
+                <option value="Hệ PTTT — Khử Gauss">Hệ PTTT — Khử Gauss (Dạng 3)</option>
+                <option value="Hệ PTTT — Công thức Cramer">Hệ PTTT — Công thức Cramer (Dạng 4)</option>
+                <option value="Định thức & Ma trận khả nghịch">Định thức &amp; Ma trận khả nghịch (Dạng 1 &amp; 2)</option>
+                <option value="Đạo hàm riêng, Vi phân & Cực trị">Đạo hàm riêng, Vi phân &amp; Cực trị (Dạng 5 &amp; 6)</option>
+                <option value="Tích phân xác định">Tích phân xác định (Dạng 7 &amp; 8)</option>
+                <option value="Phương trình vi phân">Phương trình vi phân (Dạng 9 &amp; 10)</option>
               </select>
             </div>
           </div>
@@ -171,9 +172,9 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="../shared/config.js?v=20261229-2"></script>
-  <script src="../shared/questions.js?v=20261229-2"></script>
-  <script src="../shared/db.js?v=20261229-2"></script>
+  <script src="../shared/config.js?v=20261229-3"></script>
+  <script src="../shared/questions.js?v=20261229-3"></script>
+  <script src="../shared/db.js?v=20261229-3"></script>
   <script>
     (function () {
       const el = (id) => document.getElementById(id);

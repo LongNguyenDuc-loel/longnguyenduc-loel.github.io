@@ -1,43 +1,56 @@
-// Question Bank & 90-minute Exam Presets for Toán Cao Cấp (Kinh tế / Kế toán)
-// Extracted from the provided Studocu / Đề Ôn Tập & OT1–OT62 materials.
+// Question Bank & 90-minute Exam Presets for Toán Cao Cấp (Kinh tế / Kế toán — UFM, Phenikaa, K16)
+// Covers all 10 Dạng (Định thức, Ma trận khả nghịch, Hệ Gauss/Gauss-Jordan, Hệ Cramer, Đạo hàm riêng/Vi phân, Cực trị 2 biến, Tích phân đổi biến/từng phần, PTVP cấp 1 & 2).
 
 window.TCC_QUESTION_BANK = [
   // ========================
-  // DẠNG 1 & 2: MA TRẬN & ĐỊNH THỨC (Câu 2 trong đề 90p - ~15 phút)
+  // DẠNG 1 & 2: ĐỊNH THỨC & MA TRẬN KHẢ NGHỊCH (~15 phút)
   // ========================
   {
-    id: "D1.2",
-    topic: "Ma trận khả nghịch & Định thức",
+    id: "OT1+OT3",
+    topic: "Định thức & Ma trận khả nghịch",
     expectedMinutes: 15,
-    title: "Tìm điều kiện khả nghịch và ma trận nghịch đảo",
+    title: "Tính định thức cấp 3 số thực & tham số m (Dạng 1: OT1, OT3)",
+    prompt: String.raw`Tính các định thức sau:
+(a) $D_1 = \begin{vmatrix} 7 & 2 & 5 \\ 3 & -5 & -1 \\ 8 & 6 & 5 \end{vmatrix}$
+(b) $D_2 = \begin{vmatrix} 1 & m+1 & m \\ 1 & m & m+1 \\ 1 & 1 & m \end{vmatrix}$`,
+    answer: String.raw`(a) $D_1 = 111$
+(b) $D_2 = m$`,
+    reason: String.raw`(a) Khai triển theo hàng/cột hoặc quy tắc Sarrus (hoặc lấy $h_1 - h_3 = (-1, -4, 0)$ để rút gọn): $D_1 = 7(-25 + 6) - 2(15 + 8) + 5(18 + 40) = -133 - 46 + 290 = 111$.
+(b) Biến đổi sơ cấp: $h_2 \leftarrow h_2 - h_1 = (0, -1, 1)$ và $h_3 \leftarrow h_3 - h_1 = (0, -m, 0)$. Khai triển theo cột 1: $D_2 = 1 \cdot \big((-1)\cdot 0 - 1\cdot(-m)\big) = m$.`
+  },
+  {
+    id: "D1.2",
+    topic: "Định thức & Ma trận khả nghịch",
+    expectedMinutes: 15,
+    title: "Tìm điều kiện khả nghịch và ma trận nghịch đảo (Đề 1)",
     prompt: String.raw`Cho tham số $m \in \mathbb{R}$ và ma trận:
 $$A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & m & 6 \\ 4 & 8 & 2m \end{pmatrix}$$
 (a) Tìm điều kiện của $m$ để ma trận $A$ khả nghịch.
 (b) Tính ma trận nghịch đảo (nếu có) của $A$ khi $m = 5$.`,
     answer: String.raw`(a) $|A| = 2(m - 4)(m - 6)$, nên $A$ khả nghịch khi $m \neq 4$ và $m \neq 6$.
 (b) $A^{-1} = \begin{pmatrix} -1 & -2 & 3/2 \\ -2 & 1 & 0 \\ 2 & 0 & -1/2 \end{pmatrix}$`,
-    reason: String.raw`1. Tính định thức $\det(A)$ bằng khai triển hoặc biến đổi sơ cấp: $\det(A) = 2(m-4)(m-6)$. Ma trận vuông khả nghịch $\Leftrightarrow \det(A) \neq 0 \Leftrightarrow m \neq 4, m \neq 6$.
-2. Với $m = 5$, $\det(A) = 2(1)(-1) = -2 \neq 0$. Dùng ma trận phụ hợp $A^{-1} = \frac{1}{\det(A)} A^*$ hoặc khử Gauss-Jordan $(A \mid I) \to (I \mid A^{-1})$ để tìm $A^{-1}$.`
+    reason: String.raw`1. Biến đổi $h_2 - 2h_1$, $h_3 - 4h_1$: $\det(A) = 2(m-4)(m-6) \neq 0 \Leftrightarrow m \neq 4, m \neq 6$.
+2. Với $m = 5$, $\det(A) = -2 \neq 0$. Dùng ma trận phụ hợp $A^{-1} = \frac{1}{\det(A)} A^*$ hoặc khử Gauss-Jordan $(A \mid I) \to (I \mid A^{-1})$.`
   },
   {
     id: "D2.1",
-    topic: "Ma trận khả nghịch & Định thức",
+    topic: "Định thức & Ma trận khả nghịch",
     expectedMinutes: 15,
-    title: "Ma trận tham số m khả nghịch",
+    title: "Ma trận tham số m khả nghịch (Đề 2)",
     prompt: String.raw`Cho tham số $m \in \mathbb{R}$ và ma trận:
 $$A = \begin{pmatrix} 1 & 1 & 3 \\ 1 & m & 2 \\ 1 & 1 & m \end{pmatrix}$$
 (a) Tìm điều kiện của $m$ để ma trận $A$ khả nghịch.
 (b) Tính ma trận nghịch đảo (nếu có) của $A$ khi $m = 2$.`,
     answer: String.raw`(a) $|A| = (m - 1)(m - 3)$, khả nghịch khi $m \neq 1$ và $m \neq 3$.
 (b) $A^{-1} = \begin{pmatrix} -2 & -1 & 4 \\ 0 & 1 & -1 \\ 1 & 0 & -1 \end{pmatrix}$`,
-    reason: String.raw`1. Lấy $h_2 - h_1$ và $h_3 - h_1$ để đưa về dạng tam giác trên: $|A| = (m-1)(m-3)$.
-2. Khi $m=2$, $|A| = (1)(-1) = -1$. Tính các phần bù đại số $A_{ij}$ hoặc khử Gauss-Jordan để ra $A^{-1}$.`
+    reason: String.raw`1. Lấy $h_2 - h_1$ và $h_3 - h_1$ đưa về dạng tam giác trên: $|A| = (m-1)(m-3)$.
+2. Khi $m=2$, $|A| = -1$. Tính các phần bù đại số $A_{ij}$ hoặc khử Gauss-Jordan để ra $A^{-1}$.`
   },
   {
     id: "D3.1",
-    topic: "Ma trận khả nghịch & Định thức",
+    topic: "Định thức & Ma trận khả nghịch",
     expectedMinutes: 15,
-    title: "Điều kiện khả nghịch & nghịch đảo cấp 3",
+    title: "Điều kiện khả nghịch & nghịch đảo cấp 3 (Đề 3)",
     prompt: String.raw`Cho tham số $m \in \mathbb{R}$ và ma trận:
 $$A = \begin{pmatrix} 1 & 2 & 1 \\ 1 & m & 1 \\ 1 & 2 & m - 3 \end{pmatrix}$$
 (a) Tìm điều kiện của $m$ để ma trận $A$ khả nghịch.
@@ -45,48 +58,48 @@ $$A = \begin{pmatrix} 1 & 2 & 1 \\ 1 & m & 1 \\ 1 & 2 & m - 3 \end{pmatrix}$$
     answer: String.raw`(a) $|A| = (m - 2)(m - 4)$, khả nghịch khi $m \neq 2$ và $m \neq 4$.
 (b) $A^{-1} = \begin{pmatrix} 2 & -2 & 1 \\ -1 & 1 & 0 \\ 1 & 0 & -1 \end{pmatrix}$`,
     reason: String.raw`1. Biến đổi $h_2 - h_1$ và $h_3 - h_1$ được $\det(A) = (m-2)(m-4)$.
-2. Tại $m=3$, $\det(A) = -1 \neq 0$, tính $A^{-1} = -A^*$.`
+2. Tại $m=3$, $\det(A) = -1 \neq 0$, suy ra $A^{-1} = -A^*$.`
   },
   {
     id: "OT10",
-    topic: "Ma trận khả nghịch & Định thức",
+    topic: "Định thức & Ma trận khả nghịch",
     expectedMinutes: 15,
-    title: "Ma trận khả nghịch (OT10)",
+    title: "Ma trận khả nghịch bằng phụ hợp / khử (Dạng 2: OT10)",
     prompt: String.raw`Cho ma trận:
 $$A = \begin{pmatrix} 1 & 2 & 3 \\ 1 & m+1 & 1 \\ 1 & 2 & m \end{pmatrix}$$
 (a) Tìm điều kiện của $m$ để $A$ khả nghịch.
 (b) Tìm ma trận nghịch đảo của $A$ khi $m = 2$.`,
-    answer: String.raw`(a) $\det(A) = (m - 1)(m - 3) \Rightarrow m \neq 1, m \neq 3$.
-(b) Khi $m=2$, $\det(A) = -1$, $A^{-1} = \begin{pmatrix} -4 & -2 & 7 \\ 1 & 1 & -2 \\ 1 & 0 & -1 \end{pmatrix}$`,
-    reason: String.raw`Lấy $h_2 - h_1$ và $h_3 - h_1$: $\det(A) = (m-1)(m-3)$. Thay $m=2$ rồi dùng ma trận phụ hợp hoặc khử Gauss-Jordan.`
+    answer: String.raw`(a) $\det(A) = (m - 1)(m - 3) \Rightarrow m \neq 1$ và $m \neq 3$.
+(b) Khi $m=2$, $\det(A) = -1$, $A^{-1} = \begin{pmatrix} -4 & 2 & 7 \\ 1 & 1 & -2 \\ 1 & 0 & -1 \end{pmatrix}$ — lưu ý kiểm tra dấu $A_{12}$: $A^{-1} = \begin{pmatrix} -4 & -2 & 7 \\ 1 & 1 & -2 \\ 1 & 0 & -1 \end{pmatrix}$.`,
+    reason: String.raw`Lấy $h_2 - h_1 = (0, m-1, -2)$ và $h_3 - h_1 = (0, 0, m-3) \Rightarrow \det(A) = (m-1)(m-3)$. Thay $m=2$ có $A = \begin{pmatrix}1&2&3\\1&3&1\\1&2&2\end{pmatrix}$, nhân thử $A \cdot A^{-1} = I_3$ với $A^{-1} = \begin{pmatrix} -4 & -2 & 7 \\ 1 & 1 & -2 \\ 1 & 0 & -1 \end{pmatrix}$.`
   },
 
   // ========================
-  // DẠNG 3 & 4: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH (Câu 1 trong đề 90p - ~18 phút)
+  // DẠNG 3: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH — KHỬ GAUSS / GAUSS-JORDAN (~18 phút)
   // ========================
   {
     id: "D1.1",
-    topic: "Hệ phương trình tuyến tính",
+    topic: "Hệ PTTT — Khử Gauss",
     expectedMinutes: 18,
-    title: "Giải hệ 4 ẩn bằng phương pháp khử Gauss",
+    title: "Giải hệ 4 ẩn bằng phương pháp khử Gauss (Đề 1)",
     prompt: String.raw`Giải hệ phương trình tuyến tính (trên $\mathbb{R}$) bằng phương pháp khử Gauss:
 $$\begin{cases} x_1 + 2x_2 + 3x_3 + x_4 = 1 \\ 2x_1 + 5x_2 + x_3 - 2x_4 = 1 \\ 2x_1 + 3x_2 + 11x_3 + 5x_4 = 3 \\ 3x_1 + 8x_2 - x_3 - 5x_4 = 1 \end{cases}$$`,
     answer: String.raw`$(x_1; x_2; x_3; x_4) = (3 - 13a;\; 5a - 1;\; a;\; 0),\; a \in \mathbb{R}$`,
-    reason: String.raw`Lập ma trận bổ sung $(A \mid b)$, khử Gauss đưa về dạng bậc thang rút gọn. Hạng $r(A) = r(A \mid b) = 3 < 4$ (4 ẩn), nên hệ có vô số nghiệm phụ thuộc 1 tham số tự do $x_3 = a \in \mathbb{R}$, suy ra $x_4 = 0, x_2 = 5a - 1, x_1 = 3 - 13a$.`
+    reason: String.raw`Lập ma trận bổ sung $(A \mid b)$, khử Gauss đưa về bậc thang. Hạng $r(A) = r(A \mid b) = 3 < 4$ (4 ẩn), hệ có vô số nghiệm phụ thuộc 1 tham số tự do $x_3 = a \in \mathbb{R}$, suy ra $x_4 = 0, x_2 = 5a - 1, x_1 = 3 - 13a$.`
   },
   {
     id: "D2.2",
-    topic: "Hệ phương trình tuyến tính",
+    topic: "Hệ PTTT — Khử Gauss",
     expectedMinutes: 18,
     title: "Giải hệ 4 ẩn bằng khử Gauss (Đề 2)",
     prompt: String.raw`Giải hệ phương trình tuyến tính (trên $\mathbb{R}$) bằng phương pháp khử Gauss:
 $$\begin{cases} x_1 + 2x_2 + x_3 + x_4 = 5 \\ 2x_1 + 5x_2 - x_3 - x_4 = 8 \\ x_1 + 3x_2 - 2x_3 + 2x_4 = 7 \\ 3x_1 + 8x_2 - 3x_3 + x_4 = 15 \end{cases}$$`,
     answer: String.raw`$(x_1; x_2; x_3; x_4) = (2 - 7a;\; 1 + 3a;\; a;\; 1),\; a \in \mathbb{R}$`,
-    reason: String.raw`Khử Gauss trên ma trận mở rộng thu được 3 phương trình độc lập (1 hàng bằng 0), $r = 3 < 4$. Đặt $x_3 = a \in \mathbb{R}$, giải ngược ra $x_4 = 1, x_2 = 1 + 3a, x_1 = 2 - 7a$.`
+    reason: String.raw`Khử Gauss trên ma trận mở rộng thu được 3 hàng khác 0, $r(A) = r(A \mid b) = 3 < 4$. Đặt $x_3 = a \in \mathbb{R}$, giải ngược ra $x_4 = 1, x_2 = 1 + 3a, x_1 = 2 - 7a$.`
   },
   {
     id: "D3.2",
-    topic: "Hệ phương trình tuyến tính",
+    topic: "Hệ PTTT — Khử Gauss",
     expectedMinutes: 18,
     title: "Giải hệ 3 ẩn bằng khử Gauss (Đề 3)",
     prompt: String.raw`Giải hệ phương trình tuyến tính (trên $\mathbb{R}$) bằng phương pháp khử Gauss:
@@ -94,26 +107,79 @@ $$\begin{cases} x + 2y + z = 3 \\ 3x + 8y - 2z = 1 \\ x + 4y - 3z = 1 \end{cases
     answer: String.raw`$(x; y; z) = (-25;\; 11;\; 6)$`,
     reason: String.raw`Đưa ma trận mở rộng về dạng bậc thang: $r(A) = r(A \mid b) = 3$, hệ có nghiệm duy nhất. Thế ngược từ dưới lên tìm được $z = 6, y = 11, x = -25$.`
   },
+
+  // ========================
+  // DẠNG 4: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH — CÔNG THỨC CRAMER (~18 phút)
+  // ========================
   {
     id: "OT17",
-    topic: "Hệ phương trình tuyến tính",
+    topic: "Hệ PTTT — Công thức Cramer",
     expectedMinutes: 18,
-    title: "Giải hệ theo công thức Cramer (OT17)",
-    prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng công thức Cramer (biện luận theo $m$ nếu cần):
+    title: "Giải hệ tuyến tính bằng Công thức Cramer theo m (Dạng 4: OT17)",
+    prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng **Công thức Cramer** (với tham số $m \in \mathbb{R}$):
 $$\begin{cases} 3x_1 + 2x_2 - 2x_3 = 1 \\ 2x_1 - x_2 + 3x_3 = 1 \\ 7x_1 + 3x_3 = m \end{cases}$$`,
-    answer: String.raw`$\Delta = -33 \neq 0$, hệ luôn có nghiệm duy nhất:
-$x_1 = \frac{4m - 12}{-33}$, $x_2 = \frac{-23m + 69}{-33}$ ... (tính cụ thể $\Delta_1, \Delta_2, \Delta_3 / \Delta$).`,
-    reason: String.raw`Tính định thức ma trận hệ số $\Delta = \det(A)$. Vì $\Delta \neq 0$ nên hệ là hệ Cramer có nghiệm duy nhất $x_i = \Delta_i / \Delta$.`
+    answer: String.raw`$\Delta = 7 \neq 0$, hệ luôn có nghiệm duy nhất với mọi $m \in \mathbb{R}$:
+$$\left(x_1;\; x_2;\; x_3\right) = \left(\dfrac{4m - 9}{7};\; \dfrac{38 - 13m}{7};\; 3 - m\right)$$`,
+    reason: String.raw`1. Định thức ma trận hệ số:
+$\Delta = \begin{vmatrix} 3 & 2 & -2 \\ 2 & -1 & 3 \\ 7 & 0 & 3 \end{vmatrix} = 3(-3) - 2(6 - 21) - 2(7) = -9 + 30 - 14 = 7 \neq 0$.
+2. Tính 3 định thức con Cramer bằng cách thay cột hệ số tự do $(1, 1, m)^T$:
+- $\Delta_1 = \begin{vmatrix} 1 & 2 & -2 \\ 1 & -1 & 3 \\ m & 0 & 3 \end{vmatrix} = 4m - 9 \Rightarrow x_1 = \dfrac{\Delta_1}{\Delta} = \dfrac{4m - 9}{7}$.
+- $\Delta_2 = \begin{vmatrix} 3 & 1 & -2 \\ 2 & 1 & 3 \\ 7 & m & 3 \end{vmatrix} = 38 - 13m \Rightarrow x_2 = \dfrac{\Delta_2}{\Delta} = \dfrac{38 - 13m}{7}$.
+- $\Delta_3 = \begin{vmatrix} 3 & 2 & 1 \\ 2 & -1 & 1 \\ 7 & 0 & m \end{vmatrix} = 21 - 7m \Rightarrow x_3 = \dfrac{\Delta_3}{\Delta} = 3 - m$.`
+  },
+  {
+    id: "OT18",
+    topic: "Hệ PTTT — Công thức Cramer",
+    expectedMinutes: 18,
+    title: "Giải hệ tuyến tính bằng Công thức Cramer (Dạng 4: OT18)",
+    prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng **Công thức Cramer** (với tham số $m \in \mathbb{R}$):
+$$\begin{cases} x_1 - 3x_2 + 2x_3 = 0 \\ 2x_1 + 4x_2 - 2x_3 = m \\ 5x_1 + 5x_2 - 6x_3 = m \end{cases}$$`,
+    answer: String.raw`$\Delta = -40 \neq 0$, hệ có nghiệm duy nhất với mọi $m \in \mathbb{R}$:
+$$\left(x_1;\; x_2;\; x_3\right) = \left(\dfrac{m}{4};\; \dfrac{m}{4};\; \dfrac{m}{4}\right)$$`,
+    reason: String.raw`1. Tính định thức chính:
+$\Delta = \begin{vmatrix} 1 & -3 & 2 \\ 2 & 4 & -2 \\ 5 & 5 & -6 \end{vmatrix} = 1(-24 + 10) + 3(-12 + 10) + 2(10 - 20) = -14 - 6 - 20 = -40 \neq 0$.
+2. Thay cột vế phải $(0, m, m)^T$ vào từng cột 1, 2, 3:
+- $\Delta_1 = \begin{vmatrix} 0 & -3 & 2 \\ m & 4 & -2 \\ m & 5 & -6 \end{vmatrix} = -10m$
+- $\Delta_2 = \begin{vmatrix} 1 & 0 & 2 \\ 2 & m & -2 \\ 5 & m & -6 \end{vmatrix} = -10m$
+- $\Delta_3 = \begin{vmatrix} 1 & -3 & 0 \\ 2 & 4 & m \\ 5 & 5 & m \end{vmatrix} = -10m$
+3. Áp dụng công thức Cramer $x_i = \dfrac{\Delta_i}{\Delta} = \dfrac{-10m}{-40} = \dfrac{m}{4}$ cho cả $i = 1, 2, 3$.`
+  },
+  {
+    id: "CRAMER_KT1",
+    topic: "Hệ PTTT — Công thức Cramer",
+    expectedMinutes: 18,
+    title: "Ứng dụng Công thức Cramer tìm giá cân bằng thị trường 3 hàng hóa (UFM / Phenikaa KTKD)",
+    prompt: String.raw`Xét thị trường gồm 3 mặt hàng liên quan có hàm cung ($Q_{si}$) và hàm cầu ($Q_{di}$) phụ thuộc vào giá $(P_1, P_2, P_3)$ như sau:
+$$\begin{cases} Q_{s1} = -10 + 2P_1, & Q_{d1} = 40 - 2P_1 + P_2 + P_3 \\ Q_{s2} = -5 + 3P_2, & Q_{d2} = 35 + P_1 - 2P_2 + P_3 \\ Q_{s3} = -5 + 2P_3, & Q_{d3} = 20 + P_1 + P_2 - 2P_3 \end{cases}$$
+Thiết lập hệ phương trình cân bằng thị trường ($Q_{si} = Q_{di}$) và giải tìm bộ giá cân bằng $(P_1; P_2; P_3)$ bằng **Công thức Cramer**.`,
+    answer: String.raw`Hệ cân bằng: $\begin{cases} 4P_1 - P_2 - P_3 = 50 \\ -P_1 + 5P_2 - P_3 = 40 \\ -P_1 - P_2 + 4P_3 = 25 \end{cases}$
+$\Delta = 65,\; \Delta_1 = 1300,\; \Delta_2 = 975,\; \Delta_3 = 975 \Rightarrow (P_1; P_2; P_3) = (20;\; 15;\; 15)$.`,
+    reason: String.raw`1. Cho $Q_{si} = Q_{di}$ ($i=1,2,3$) chuyển vế thu được hệ tuyến tính $A P = b$ với $A = \begin{pmatrix}4&-1&-1\\-1&5&-1\\-1&-1&4\end{pmatrix}$ và $b = \begin{pmatrix}50\\40\\25\end{pmatrix}$.
+2. Tính $\Delta = \det(A) = 4(20 - 1) + 1(-4 - 1) - 1(1 + 5) = 76 - 5 - 6 = 65 \neq 0$.
+3. Tính $\Delta_1 = 1300, \Delta_2 = 975, \Delta_3 = 975$. Theo Cramer: $P_1 = \frac{1300}{65} = 20$, $P_2 = \frac{975}{65} = 15$, $P_3 = \frac{975}{65} = 15$.`
   },
 
   // ========================
-  // DẠNG 6: CỰC TRỊ HÀM HAI BIẾN (Câu 3 trong đề 90p - ~18 phút)
+  // DẠNG 5 & 6: ĐẠO HÀM RIÊNG, VI PHÂN & CỰC TRỊ HÀM HAI BIẾN (~18 phút)
   // ========================
   {
-    id: "D1.3",
-    topic: "Cực trị hàm hai biến",
+    id: "OT21+OT24",
+    topic: "Đạo hàm riêng, Vi phân & Cực trị",
     expectedMinutes: 18,
-    title: "Tìm cực trị hàm hai biến bậc 3",
+    title: "Vi phân toàn phần & Đạo hàm riêng cấp hai (Dạng 5: OT21, OT24)",
+    prompt: String.raw`(a) Cho hàm số $z = e^{xy - x^2}$. Hãy tính vi phân toàn phần $dz$ và giá trị $dz(0; 1)$.
+(b) Cho hàm số $f(x; y) = \dfrac{x^2}{2} + xy + y^2 + e^{x - y}$. Tính giá trị biểu thức:
+$$B = f''_{xx} + 2f''_{xy} + f''_{yy}$$`,
+    answer: String.raw`(a) $dz = e^{xy - x^2}\big[(y - 2x)\,dx + x\,dy\big]$; tại $(0; 1)$ ta có $dz(0; 1) = dx$.
+(b) $B = 5$ (hằng số với mọi $x, y$).`,
+    reason: String.raw`(a) $z'_x = (y - 2x)e^{xy - x^2}$, $z'_y = x e^{xy - x^2} \Rightarrow dz = z'_x dx + z'_y dy$. Thay $x = 0, y = 1$: $z'_x(0;1) = 1, z'_y(0;1) = 0 \Rightarrow dz(0;1) = dx$.
+(b) $f'_x = x + y + e^{x-y}$, $f'_y = x + 2y - e^{x-y} \Rightarrow f''_{xx} = 1 + e^{x-y}$, $f''_{xy} = 1 - e^{x-y}$, $f''_{yy} = 2 + e^{x-y}$. Cộng lại các số hạng chứa $e^{x-y}$ triệt tiêu: $B = 1 + 2 + 2 = 5$.`
+  },
+  {
+    id: "D1.3",
+    topic: "Đạo hàm riêng, Vi phân & Cực trị",
+    expectedMinutes: 18,
+    title: "Tìm cực trị hàm hai biến bậc 3 (Đề 1)",
     prompt: String.raw`Tìm cực trị của hàm số hai biến sau:
 $$f(x; y) = x^3 + 3xy^2 - 3x^2 - 3y^2$$`,
     answer: String.raw`Điểm cực đại: $(0; 0),\; f_{\text{CĐ}} = 0$.
@@ -121,11 +187,11 @@ $$f(x; y) = x^3 + 3xy^2 - 3x^2 - 3y^2$$`,
 Điểm yên ngựa (không phải cực trị): $(1; 1)$ và $(1; -1)$.`,
     reason: String.raw`1. Đạo hàm riêng cấp 1: $f'_x = 3x^2 + 3y^2 - 6x = 0$, $f'_y = 6xy - 6y = 6y(x-1) = 0$.
 2. Giải hệ tìm 4 điểm dừng: $(0;0), (2;0), (1;1), (1;-1)$.
-3. Tính $A = f''_{xx} = 6x-6$, $B = f''_{xy} = 6y$, $C = f''_{yy} = 6x-6$, xét $\Delta = B^2 - AC$ (hoặc $AC - B^2$) tại từng điểm dừng.`
+3. Tính $A = f''_{xx} = 6x-6$, $B = f''_{xy} = 6y$, $C = f''_{yy} = 6x-6$, xét dấu $AC - B^2$ tại từng điểm dừng.`
   },
   {
     id: "D2.3",
-    topic: "Cực trị hàm hai biến",
+    topic: "Đạo hàm riêng, Vi phân & Cực trị",
     expectedMinutes: 18,
     title: "Tìm cực trị hàm hai biến (Đề 2)",
     prompt: String.raw`Tìm cực trị của hàm số hai biến sau:
@@ -139,7 +205,7 @@ $$f(x; y) = x^3 + 3xy^2 - 15x - 12y$$`,
   },
   {
     id: "D3.3",
-    topic: "Cực trị hàm hai biến",
+    topic: "Đạo hàm riêng, Vi phân & Cực trị",
     expectedMinutes: 18,
     title: "Tìm cực trị hàm hai biến (Đề 3)",
     prompt: String.raw`Tìm cực trị của hàm số hai biến sau:
@@ -153,9 +219,9 @@ $$f(x; y) = x^3 + 3x(y^2 - 2y)$$`,
   },
   {
     id: "OT25",
-    topic: "Cực trị hàm hai biến",
+    topic: "Đạo hàm riêng, Vi phân & Cực trị",
     expectedMinutes: 18,
-    title: "Tìm cực trị hàm hai biến (OT25)",
+    title: "Tìm cực trị hàm hai biến đối xứng (Dạng 6: OT25)",
     prompt: String.raw`Tìm cực trị của hàm số hai biến:
 $$f(x; y) = x^3 + y^3 - 6xy$$`,
     answer: String.raw`Điểm cực tiểu: $(2; 2)$ với $f_{\text{CT}} = -8$. Điểm $(0; 0)$ là điểm yên ngựa.`,
@@ -163,13 +229,13 @@ $$f(x; y) = x^3 + y^3 - 6xy$$`,
   },
 
   // ========================
-  // DẠNG 7 & 8: TÍCH PHÂN (Câu 4 trong đề 90p - ~18 phút)
+  // DẠNG 7 & 8: TÍCH PHÂN XÁC ĐỊNH (~18 phút)
   // ========================
   {
     id: "D1.4",
     topic: "Tích phân xác định",
     expectedMinutes: 18,
-    title: "Tích phân từng phần & phân thức hữu tỉ",
+    title: "Tích phân từng phần & phân thức hữu tỉ (Đề 1)",
     prompt: String.raw`Tính các tích phân sau:
 (a) $\displaystyle \int_1^e (x^3 + 1)\ln x \, dx$
 (b) $\displaystyle \int_1^2 \frac{dx}{2x^2 + 5x - 3}$`,
@@ -182,7 +248,7 @@ $$f(x; y) = x^3 + y^3 - 6xy$$`,
     id: "D2.4",
     topic: "Tích phân xác định",
     expectedMinutes: 18,
-    title: "Tích phân đổi biến & từng phần (Đề 2)",
+    title: "Tích phân đổi biến kết hợp từng phần (Đề 2)",
     prompt: String.raw`Tính tích phân sau:
 $$\int_0^1 x^5 e^{x^2} \, dx$$`,
     answer: String.raw`$\dfrac{e - 2}{2}$`,
@@ -192,7 +258,7 @@ $$\int_0^1 x^5 e^{x^2} \, dx$$`,
     id: "OT38+OT40",
     topic: "Tích phân xác định",
     expectedMinutes: 18,
-    title: "Tích phân từng phần (OT38 & OT40)",
+    title: "Tích phân từng phần & đổi biến (OT38 & OT40)",
     prompt: String.raw`Tính các tích phân sau:
 (a) $\displaystyle \int_0^1 x^2 e^{3x} \, dx$
 (b) $\displaystyle \int_0^1 x \ln(x^2 + 1) \, dx$`,
@@ -203,26 +269,26 @@ $$\int_0^1 x^5 e^{x^2} \, dx$$`,
   },
 
   // ========================
-  // DẠNG 9 & 10: PHƯƠNG TRÌNH VI PHÂN (Câu 5 trong đề 90p - ~21 phút)
+  // DẠNG 9 & 10: PHƯƠNG TRÌNH VI PHÂN (~21 phút)
   // ========================
   {
     id: "D1.5",
     topic: "Phương trình vi phân",
     expectedMinutes: 21,
-    title: "PTVP tuyến tính cấp 1 & cấp 2 hệ số hằng",
+    title: "PTVP tuyến tính cấp 1 & cấp 2 hệ số hằng (Đề 1)",
     prompt: String.raw`Giải các phương trình vi phân sau:
 (a) $y' + 8xy = (x^3 + x)e^{-3x^2}$
 (b) $y'' - 4y' + 5y = (8x + 10)e^{3x}$`,
     answer: String.raw`(a) $y = \dfrac{1}{2}x^2 e^{-3x^2} + C e^{-4x^2},\; (C \in \mathbb{R})$
 (b) $y = e^{2x}(C_1 \cos x + C_2 \sin x) + (4x + 1)e^{3x},\; (C_1, C_2 \in \mathbb{R})$`,
-    reason: String.raw`(a) PTVP tuyến tính cấp 1: thừa số tích phân $\mu(x) = e^{\int 8x\,dx} = e^{4x^2}$, nhân 2 vế được $(y e^{4x^2})' = (x^3+x)e^{x^2}$, đặt $t = x^2$ để tích phân.
-(b) PT đặc trưng $k^2 - 4k + 5 = 0 \Rightarrow k = 2 \pm i$, nghiệm thuần nhất $y_0 = e^{2x}(C_1\cos x + C_2\sin x)$. Nghiệm riêng dạng $y_r = (Ax + B)e^{3x}$ vì $\alpha = 3$ không phải nghiệm đặc trưng.`
+    reason: String.raw`(a) Thừa số tích phân $\mu(x) = e^{\int 8x\,dx} = e^{4x^2}$, nhân 2 vế được $(y e^{4x^2})' = (x^3+x)e^{x^2}$, đặt $t = x^2$ để tích phân.
+(b) PT đặc trưng $k^2 - 4k + 5 = 0 \Rightarrow k = 2 \pm i$, nghiệm thuần nhất $y_0 = e^{2x}(C_1\cos x + C_2\sin x)$. Nghiệm riêng $y_r = (Ax + B)e^{3x}$ vì $\alpha = 3$ không trùng nghiệm đặc trưng.`
   },
   {
     id: "D2.5",
     topic: "Phương trình vi phân",
     expectedMinutes: 21,
-    title: "PTVP cấp 2 hệ số hằng (Đề 2)",
+    title: "PTVP cấp 2 hệ số hằng có cộng hưởng nghiệm đơn (Đề 2)",
     prompt: String.raw`Giải phương trình vi phân sau:
 $$y'' + 5y' + 6y = (4x - 7)e^{-3x}$$`,
     answer: String.raw`$y = C_1 e^{-3x} + C_2 e^{-2x} + (-2x^2 + 3x)e^{-3x},\; (C_1, C_2 \in \mathbb{R})$`,
@@ -243,31 +309,37 @@ $$y'' + 5y' + 6y = (4x - 7)e^{-3x}$$`,
   }
 ];
 
-// Preset 90-minute exams (5 questions each, totaling 90 minutes)
+// Preset 90-minute exams (5 questions each, totaling 18 + 15 + 18 + 18 + 21 = 90 minutes)
 window.TCC_EXAM_PRESETS = [
   {
     id: "de-1",
-    name: "Đề Ôn Tập Số 1 (Chuẩn 90 phút)",
-    description: "5 câu chuẩn cấu trúc đề thi kết thúc học phần (18 + 15 + 18 + 18 + 21 = 90 phút).",
+    name: "Đề Số 1 — Khử Gauss & Chuẩn 90 Phút",
+    description: "5 câu (90p): Hệ khử Gauss (Đ1.1) + Ma trận nghịch đảo + Cực trị 2 biến + Tích phân + PTVP.",
     questionIds: ["D1.1", "D1.2", "D1.3", "D1.4", "D1.5"]
   },
   {
-    id: "de-2",
-    name: "Đề Ôn Tập Số 2 (90 phút)",
-    description: "5 câu luyện tập tốc độ (Hệ Gauss, Ma trận, Cực trị, Tích phân, PTVP cấp 2).",
-    questionIds: ["D2.2", "D2.1", "D2.3", "D2.4", "D2.5"]
+    id: "de-2-cramer",
+    name: "Đề Số 2 — Công Thức Cramer & Chuẩn 90 Phút",
+    description: "5 câu (90p): Hệ Cramer tham số m (OT17) + Ma trận (Đ2.1) + Cực trị + Tích phân + PTVP.",
+    questionIds: ["OT17", "D2.1", "D2.3", "D2.4", "D2.5"]
   },
   {
-    id: "de-3",
-    name: "Đề Ôn Tập Số 3 (90 phút)",
-    description: "5 câu tổng hợp (Hệ 3 ẩn, Ma trận, Cực trị, Tích phân OT, PTVP cấp 1 & 2).",
-    questionIds: ["D3.2", "D3.1", "D3.3", "OT38+OT40", "D3.4"]
+    id: "de-3-cramer-kt",
+    name: "Đề Số 3 — Cramer Kinh Tế (UFM / Phenikaa) 90 Phút",
+    description: "5 câu (90p): Hệ Cramer cân bằng thị trường 3 hàng hóa + Định thức (OT1, OT3) + Vi phân toàn phần (OT21, OT24) + Tích phân + PTVP.",
+    questionIds: ["CRAMER_KT1", "OT1+OT3", "OT21+OT24", "OT38+OT40", "D3.4"]
   },
   {
-    id: "random",
-    name: "Đề Ngẫu Nhiên từ Ngân Hàng Câu Hỏi (90 phút)",
-    description: "Chọn ngẫu nhiên 1 câu mỗi dạng (5 dạng = 90 phút).",
-    questionIds: [] // generated dynamically
+    id: "de-4-mix",
+    name: "Đề Số 4 — Hệ Cramer OT18 & Tổng Hợp 90 Phút",
+    description: "5 câu (90p): Hệ Cramer (OT18) + Ma trận khả nghịch (Đ3.1) + Cực trị (Đ3.3) + Tích phân + PTVP.",
+    questionIds: ["OT18", "D3.1", "D3.3", "D1.4", "D1.5"]
+  },
+  {
+    id: "random-cramer-gauss",
+    name: "Đề Ngẫu Nhiên 90 Phút (Random đủ 5 nhóm — cả Gauss & Cramer)",
+    description: "Bốc ngẫu nhiên 1 câu Hệ PTTT (Gauss hoặc Cramer), 1 câu Định thức/Ma trận, 1 câu Vi phân/Cực trị, 1 câu Tích phân, 1 câu PTVP.",
+    questionIds: []
   }
 ];
 
@@ -275,17 +347,17 @@ window.buildExamQuestions = function (presetId, customBank) {
   const bank = customBank && customBank.length ? customBank : window.TCC_QUESTION_BANK;
   const preset = window.TCC_EXAM_PRESETS.find((p) => p.id === presetId) || window.TCC_EXAM_PRESETS[0];
 
-  if (preset.id === "random") {
-    const topics = [
-      "Hệ phương trình tuyến tính",
-      "Ma trận khả nghịch & Định thức",
-      "Cực trị hàm hai biến",
-      "Tích phân xác định",
-      "Phương trình vi phân"
+  if (preset.id === "random-cramer-gauss" || preset.id === "random") {
+    const slotGroups = [
+      ["Hệ PTTT — Khử Gauss", "Hệ PTTT — Công thức Cramer", "Hệ phương trình tuyến tính"],
+      ["Định thức & Ma trận khả nghịch", "Ma trận khả nghịch & Định thức"],
+      ["Đạo hàm riêng, Vi phân & Cực trị", "Cực trị hàm hai biến"],
+      ["Tích phân xác định"],
+      ["Phương trình vi phân"]
     ];
-    return topics
-      .map((topic) => {
-        const pool = bank.filter((q) => q.topic === topic);
+    return slotGroups
+      .map((topics) => {
+        const pool = bank.filter((q) => topics.includes(q.topic));
         if (!pool.length) return null;
         return pool[Math.floor(Math.random() * pool.length)];
       })
