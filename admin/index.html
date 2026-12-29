@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Góc Soi Nháp &amp; Chấm Bài (/admin)</title>
-  <link rel="stylesheet" href="../shared/styles.css?v=20261229-4" />
+  <link rel="stylesheet" href="../shared/styles.css?v=20261229-5" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -96,7 +96,7 @@
             </div>
             <div class="form-group">
               <label class="field-label" for="qbMinutes">Thời gian dự kiến (phút)</label>
-              <input type="number" id="qbMinutes" value="18" min="1" max="90" />
+              <input type="number" id="qbMinutes" value="15" min="1" max="75" />
             </div>
           </div>
           <div class="form-group">
@@ -173,9 +173,9 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="../shared/config.js?v=20261229-4"></script>
-  <script src="../shared/questions.js?v=20261229-4"></script>
-  <script src="../shared/db.js?v=20261229-4"></script>
+  <script src="../shared/config.js?v=20261229-5"></script>
+  <script src="../shared/questions.js?v=20261229-5"></script>
+  <script src="../shared/db.js?v=20261229-5"></script>
   <script>
     (function () {
       const el = (id) => document.getElementById(id);
@@ -473,7 +473,7 @@ with check (
                     <strong style="font-size:1.06rem;">${escapeHtml(a.studentName)}</strong>
                     <span class="muted" style="margin-left:8px;">${escapeHtml(a.presetName || "")}</span>
                     <div class="muted" style="font-size:0.82rem; margin-top:2px;">
-                      Nộp lúc: ${escapeHtml(dateStr)} &nbsp;|&nbsp; Tổng thời gian giải: <strong>${formatTime(a.totalTimeUsedSec)} / 90:00</strong>
+                      Nộp lúc: ${escapeHtml(dateStr)} &nbsp;|&nbsp; Tổng thời gian giải: <strong>${formatTime(a.totalTimeUsedSec)} / ${formatTime(a.totalBudgetSec || 75 * 60)}</strong>
                     </div>
                   </div>
                   <div style="display:flex; gap:8px; align-items:center;">
@@ -510,7 +510,7 @@ with check (
       }
 
       function getTimeEvaluation(spentSec, expectedMin) {
-        const expSec = (expectedMin || 18) * 60;
+        const expSec = (expectedMin || 15) * 60;
         const ratio = spentSec / expSec;
         if (spentSec === 0) {
           return { label: "Skip / 00:00", cls: "pill-danger", tip: "Chưa đụng vô câu này luôn." };
@@ -519,7 +519,7 @@ with check (
           return {
             label: `Ngon lành (${formatTime(spentSec)} / ${expectedMin}p)`,
             cls: "pill-success",
-            tip: "Tốc độ ổn áp, nằm gọn trong khung 90p."
+            tip: "Tốc độ ổn áp, nằm gọn trong khung 75p."
           };
         }
         if (ratio <= 1.25) {
@@ -645,7 +645,7 @@ with check (
               <div>
                 <h2 style="margin-bottom:4px;">Chấm bài: ${escapeHtml(attempt.studentName)}</h2>
                 <div class="muted">
-                  ${escapeHtml(attempt.presetName)} &nbsp;|&nbsp; Tổng giờ: <strong>${formatTime(attempt.totalTimeUsedSec)} / 90:00</strong>
+                  ${escapeHtml(attempt.presetName)} &nbsp;|&nbsp; Tổng giờ: <strong>${formatTime(attempt.totalTimeUsedSec)} / ${formatTime(attempt.totalBudgetSec || 75 * 60)}</strong>
                   &nbsp;|&nbsp; Tổng điểm hiện tại: <strong id="liveTotalScore" style="color:#4ade80;">${sum} / 10</strong>
                 </div>
               </div>
@@ -770,7 +770,7 @@ with check (
         const id = el("qbId").value.trim();
         const topic = el("qbTopic").value;
         const title = el("qbTitle").value.trim();
-        const expectedMinutes = Number(el("qbMinutes").value) || 18;
+        const expectedMinutes = Number(el("qbMinutes").value) || 15;
         const prompt = el("qbPrompt").value.trim();
         const answer = el("qbAnswer").value.trim();
         const reason = el("qbReason").value.trim();

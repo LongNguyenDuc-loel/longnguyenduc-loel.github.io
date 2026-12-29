@@ -1,14 +1,16 @@
-// Question Bank & 90-minute Exam Presets for Toán Cao Cấp (Kinh tế / Kế toán — UFM, Phenikaa, K16)
-// Covers all 10 Dạng (Định thức, Ma trận khả nghịch, Hệ Gauss/Gauss-Jordan, Hệ Cramer, Đạo hàm riêng/Vi phân, Cực trị 2 biến, Tích phân đổi biến/từng phần, PTVP cấp 1 & 2).
+// Question Bank & 75-minute Exam Presets for Toán Cao Cấp (Kinh tế / Kế toán — UFM, Phenikaa, K16)
+// Format: 5 câu = 75 phút (15 + 13 + 15 + 15 + 17 = 75p), mỗi đề có đúng 1 câu Chặn 10!
 
 window.TCC_QUESTION_BANK = [
   // ========================
-  // DẠNG 1 & 2: ĐỊNH THỨC & MA TRẬN KHẢ NGHỊCH (~15 phút)
+  // SLOT 2 — DẠNG 1 & 2: ĐỊNH THỨC & MA TRẬN KHẢ NGHỊCH (13 phút)
   // ========================
   {
     id: "OT1+OT3",
+    slot: 2,
+    isChan10: false,
     topic: "Định thức & Ma trận khả nghịch",
-    expectedMinutes: 15,
+    expectedMinutes: 13,
     title: "Tính định thức cấp 3 số thực & tham số m (Dạng 1: OT1, OT3)",
     prompt: String.raw`Tính các định thức sau:
 (a) $D_1 = \begin{vmatrix} 7 & 2 & 5 \\ 3 & -5 & -1 \\ 8 & 6 & 5 \end{vmatrix}$
@@ -20,8 +22,10 @@ window.TCC_QUESTION_BANK = [
   },
   {
     id: "D1.2",
+    slot: 2,
+    isChan10: false,
     topic: "Định thức & Ma trận khả nghịch",
-    expectedMinutes: 15,
+    expectedMinutes: 13,
     title: "Tìm điều kiện khả nghịch và ma trận nghịch đảo (Đề 1)",
     prompt: String.raw`Cho tham số $m \in \mathbb{R}$ và ma trận:
 $$A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & m & 6 \\ 4 & 8 & 2m \end{pmatrix}$$
@@ -34,8 +38,10 @@ $$A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & m & 6 \\ 4 & 8 & 2m \end{pmatrix}$$
   },
   {
     id: "D2.1",
+    slot: 2,
+    isChan10: false,
     topic: "Định thức & Ma trận khả nghịch",
-    expectedMinutes: 15,
+    expectedMinutes: 13,
     title: "Ma trận tham số m khả nghịch (Đề 2)",
     prompt: String.raw`Cho tham số $m \in \mathbb{R}$ và ma trận:
 $$A = \begin{pmatrix} 1 & 1 & 3 \\ 1 & m & 2 \\ 1 & 1 & m \end{pmatrix}$$
@@ -48,8 +54,10 @@ $$A = \begin{pmatrix} 1 & 1 & 3 \\ 1 & m & 2 \\ 1 & 1 & m \end{pmatrix}$$
   },
   {
     id: "D3.1",
+    slot: 2,
+    isChan10: false,
     topic: "Định thức & Ma trận khả nghịch",
-    expectedMinutes: 15,
+    expectedMinutes: 13,
     title: "Điều kiện khả nghịch & nghịch đảo cấp 3 (Đề 3)",
     prompt: String.raw`Cho tham số $m \in \mathbb{R}$ và ma trận:
 $$A = \begin{pmatrix} 1 & 2 & 1 \\ 1 & m & 1 \\ 1 & 2 & m - 3 \end{pmatrix}$$
@@ -62,8 +70,10 @@ $$A = \begin{pmatrix} 1 & 2 & 1 \\ 1 & m & 1 \\ 1 & 2 & m - 3 \end{pmatrix}$$
   },
   {
     id: "OT10",
+    slot: 2,
+    isChan10: false,
     topic: "Định thức & Ma trận khả nghịch",
-    expectedMinutes: 15,
+    expectedMinutes: 13,
     title: "Ma trận khả nghịch bằng phụ hợp / khử (Dạng 2: OT10)",
     prompt: String.raw`Cho ma trận:
 $$A = \begin{pmatrix} 1 & 2 & 3 \\ 1 & m+1 & 1 \\ 1 & 2 & m \end{pmatrix}$$
@@ -75,8 +85,10 @@ $$A = \begin{pmatrix} 1 & 2 & 3 \\ 1 & m+1 & 1 \\ 1 & 2 & m \end{pmatrix}$$
   },
   {
     id: "OT6",
+    slot: 2,
+    isChan10: true,
     topic: "Chặn 10 — Đề cương & KTKD",
-    expectedMinutes: 15,
+    expectedMinutes: 13,
     title: "[Chặn 10 - Đề cương OT6] Ma trận nghịch đảo chứa tham số tổng quát m bằng phụ hợp",
     prompt: String.raw`Cho ma trận phụ thuộc tham số $m \in \mathbb{R}$:
 $$C = \begin{pmatrix} 1 & m & m \\ 3 & 2m + 1 & 2m \\ 2 & 4m & 4m + 2 \end{pmatrix}$$
@@ -88,12 +100,14 @@ $$C^{-1} = \dfrac{1}{2}\begin{pmatrix} 8m + 2 & -2m & -m \\ -8m - 6 & 2m + 2 & m
   },
 
   // ========================
-  // DẠNG 3: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH — KHỬ GAUSS / GAUSS-JORDAN (~18 phút)
+  // SLOT 1 — DẠNG 3: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH — KHỬ GAUSS / GAUSS-JORDAN (15 phút)
   // ========================
   {
     id: "D1.1",
+    slot: 1,
+    isChan10: false,
     topic: "Hệ PTTT — Khử Gauss",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Giải hệ 4 ẩn bằng phương pháp khử Gauss (Đề 1)",
     prompt: String.raw`Giải hệ phương trình tuyến tính (trên $\mathbb{R}$) bằng phương pháp khử Gauss:
 $$\begin{cases} x_1 + 2x_2 + 3x_3 + x_4 = 1 \\ 2x_1 + 5x_2 + x_3 - 2x_4 = 1 \\ 2x_1 + 3x_2 + 11x_3 + 5x_4 = 3 \\ 3x_1 + 8x_2 - x_3 - 5x_4 = 1 \end{cases}$$`,
@@ -102,8 +116,10 @@ $$\begin{cases} x_1 + 2x_2 + 3x_3 + x_4 = 1 \\ 2x_1 + 5x_2 + x_3 - 2x_4 = 1 \\ 2
   },
   {
     id: "D2.2",
+    slot: 1,
+    isChan10: false,
     topic: "Hệ PTTT — Khử Gauss",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Giải hệ 4 ẩn bằng khử Gauss (Đề 2)",
     prompt: String.raw`Giải hệ phương trình tuyến tính (trên $\mathbb{R}$) bằng phương pháp khử Gauss:
 $$\begin{cases} x_1 + 2x_2 + x_3 + x_4 = 5 \\ 2x_1 + 5x_2 - x_3 - x_4 = 8 \\ x_1 + 3x_2 - 2x_3 + 2x_4 = 7 \\ 3x_1 + 8x_2 - 3x_3 + x_4 = 15 \end{cases}$$`,
@@ -112,8 +128,10 @@ $$\begin{cases} x_1 + 2x_2 + x_3 + x_4 = 5 \\ 2x_1 + 5x_2 - x_3 - x_4 = 8 \\ x_1
   },
   {
     id: "D3.2",
+    slot: 1,
+    isChan10: false,
     topic: "Hệ PTTT — Khử Gauss",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Giải hệ 3 ẩn bằng khử Gauss (Đề 3)",
     prompt: String.raw`Giải hệ phương trình tuyến tính (trên $\mathbb{R}$) bằng phương pháp khử Gauss:
 $$\begin{cases} x + 2y + z = 3 \\ 3x + 8y - 2z = 1 \\ x + 4y - 3z = 1 \end{cases}$$`,
@@ -122,12 +140,14 @@ $$\begin{cases} x + 2y + z = 3 \\ 3x + 8y - 2z = 1 \\ x + 4y - 3z = 1 \end{cases
   },
 
   // ========================
-  // DẠNG 4: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH — CÔNG THỨC CRAMER (~18 phút)
+  // SLOT 1 — DẠNG 4: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH — CÔNG THỨC CRAMER (15 phút)
   // ========================
   {
     id: "OT17",
+    slot: 1,
+    isChan10: false,
     topic: "Hệ PTTT — Công thức Cramer",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Giải hệ tuyến tính bằng Công thức Cramer theo m (Dạng 4: OT17)",
     prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng **Công thức Cramer** (với tham số $m \in \mathbb{R}$):
 $$\begin{cases} 3x_1 + 2x_2 - 2x_3 = 1 \\ 2x_1 - x_2 + 3x_3 = 1 \\ 7x_1 + 3x_3 = m \end{cases}$$`,
@@ -142,8 +162,10 @@ $\Delta = \begin{vmatrix} 3 & 2 & -2 \\ 2 & -1 & 3 \\ 7 & 0 & 3 \end{vmatrix} = 
   },
   {
     id: "OT18",
+    slot: 1,
+    isChan10: false,
     topic: "Hệ PTTT — Công thức Cramer",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Giải hệ tuyến tính bằng Công thức Cramer (Dạng 4: OT18)",
     prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng **Công thức Cramer** (với tham số $m \in \mathbb{R}$):
 $$\begin{cases} x_1 - 3x_2 + 2x_3 = 0 \\ 2x_1 + 4x_2 - 2x_3 = m \\ 5x_1 + 5x_2 - 6x_3 = m \end{cases}$$`,
@@ -159,8 +181,10 @@ $\Delta = \begin{vmatrix} 1 & -3 & 2 \\ 2 & 4 & -2 \\ 5 & 5 & -6 \end{vmatrix} =
   },
   {
     id: "CRAMER_KT1",
+    slot: 1,
+    isChan10: false,
     topic: "Hệ PTTT — Công thức Cramer",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Ứng dụng Công thức Cramer tìm giá cân bằng thị trường 3 hàng hóa (UFM / Phenikaa KTKD)",
     prompt: String.raw`Xét thị trường gồm 3 mặt hàng liên quan có hàm cung ($Q_{si}$) và hàm cầu ($Q_{di}$) phụ thuộc vào giá $(P_1, P_2, P_3)$ như sau:
 $$\begin{cases} Q_{s1} = -10 + 2P_1, & Q_{d1} = 40 - 2P_1 + P_2 + P_3 \\ Q_{s2} = -5 + 3P_2, & Q_{d2} = 35 + P_1 - 2P_2 + P_3 \\ Q_{s3} = -5 + 2P_3, & Q_{d3} = 20 + P_1 + P_2 - 2P_3 \end{cases}$$
@@ -173,8 +197,10 @@ $\Delta = 65,\; \Delta_1 = 1300,\; \Delta_2 = 975,\; \Delta_3 = 975 \Rightarrow 
   },
   {
     id: "CHAN10_CRAMER_GAUSS",
+    slot: 1,
+    isChan10: true,
     topic: "Chặn 10 — Đề cương & KTKD",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "[Chặn 10] Giải và biện luận trọn vẹn hệ PTTT theo m (Cramer + Suy biến Δ = 0)",
     prompt: String.raw`Giải và biện luận hệ phương trình tuyến tính sau theo tham số thực $m$:
 $$\begin{cases} m x_1 + x_2 + x_3 = 1 \\ x_1 + m x_2 + x_3 = m \\ x_1 + x_2 + m x_3 = m^2 \end{cases}$$`,
@@ -189,12 +215,14 @@ $$\begin{cases} m x_1 + x_2 + x_3 = 1 \\ x_1 + m x_2 + x_3 = m \\ x_1 + x_2 + m 
   },
 
   // ========================
-  // DẠNG 5 & 6: ĐẠO HÀM RIÊNG, VI PHÂN & CỰC TRỊ HÀM HAI BIẾN (~18 phút)
+  // SLOT 3 — DẠNG 5 & 6: ĐẠO HÀM RIÊNG, VI PHÂN & CỰC TRỊ HÀM HAI BIẾN (15 phút)
   // ========================
   {
     id: "OT21+OT24",
+    slot: 3,
+    isChan10: false,
     topic: "Đạo hàm riêng, Vi phân & Cực trị",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Vi phân toàn phần & Đạo hàm riêng cấp hai (Dạng 5: OT21, OT24)",
     prompt: String.raw`(a) Cho hàm số $z = e^{xy - x^2}$. Hãy tính vi phân toàn phần $dz$ và giá trị $dz(0; 1)$.
 (b) Cho hàm số $f(x; y) = \dfrac{x^2}{2} + xy + y^2 + e^{x - y}$. Tính giá trị biểu thức:
@@ -206,8 +234,10 @@ $$B = f''_{xx} + 2f''_{xy} + f''_{yy}$$`,
   },
   {
     id: "D1.3",
+    slot: 3,
+    isChan10: false,
     topic: "Đạo hàm riêng, Vi phân & Cực trị",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Tìm cực trị hàm hai biến bậc 3 (Đề 1)",
     prompt: String.raw`Tìm cực trị của hàm số hai biến sau:
 $$f(x; y) = x^3 + 3xy^2 - 3x^2 - 3y^2$$`,
@@ -220,8 +250,10 @@ $$f(x; y) = x^3 + 3xy^2 - 3x^2 - 3y^2$$`,
   },
   {
     id: "D2.3",
+    slot: 3,
+    isChan10: false,
     topic: "Đạo hàm riêng, Vi phân & Cực trị",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Tìm cực trị hàm hai biến (Đề 2)",
     prompt: String.raw`Tìm cực trị của hàm số hai biến sau:
 $$f(x; y) = x^3 + 3xy^2 - 15x - 12y$$`,
@@ -234,8 +266,10 @@ $$f(x; y) = x^3 + 3xy^2 - 15x - 12y$$`,
   },
   {
     id: "D3.3",
+    slot: 3,
+    isChan10: false,
     topic: "Đạo hàm riêng, Vi phân & Cực trị",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Tìm cực trị hàm hai biến (Đề 3)",
     prompt: String.raw`Tìm cực trị của hàm số hai biến sau:
 $$f(x; y) = x^3 + 3x(y^2 - 2y)$$`,
@@ -248,8 +282,10 @@ $$f(x; y) = x^3 + 3x(y^2 - 2y)$$`,
   },
   {
     id: "OT25",
+    slot: 3,
+    isChan10: false,
     topic: "Đạo hàm riêng, Vi phân & Cực trị",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Tìm cực trị hàm hai biến đối xứng (Dạng 6: OT25)",
     prompt: String.raw`Tìm cực trị của hàm số hai biến:
 $$f(x; y) = x^3 + y^3 - 6xy$$`,
@@ -258,8 +294,10 @@ $$f(x; y) = x^3 + y^3 - 6xy$$`,
   },
   {
     id: "OT28",
+    slot: 3,
+    isChan10: true,
     topic: "Chặn 10 — Đề cương & KTKD",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "[Chặn 10 - Đề cương OT28] Cực trị hàm 2 biến bậc 5 có nghiệm dừng phân số & A = C = 0",
     prompt: String.raw`Tìm cực trị của hàm số hai biến (câu cuối Dạng 6 trong đề cương):
 $$f(x; y) = x^5 + 20xy^2 - 40xy + 15x$$`,
@@ -278,8 +316,10 @@ $f'_x = 5x^4 + 20y^2 - 40y + 15 = 0$ và $f'_y = 40xy - 40x = 40x(y - 1) = 0$.
   },
   {
     id: "OT23+LAGRANGE",
+    slot: 3,
+    isChan10: true,
     topic: "Chặn 10 — Đề cương & KTKD",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "[Chặn 10 - OT23 & KTKD] Vi phân toàn phần cấp 2 & Cực trị ràng buộc Lagrange",
     prompt: String.raw`(a) *(Đề cương OT23)* Cho hàm số $z = x^3 y^2 - 4xy^3$. Tính vi phân toàn phần cấp hai $d^2 z$.
 (b) *(Tối ưu KTKD UFM/Phenikaa)* Một doanh nghiệp sản xuất hai mặt hàng với hàm tổng chi phí $TC(Q_1, Q_2) = Q_1^2 + Q_1 Q_2 + Q_2^2 + 10$. Theo hợp đồng, tổng sản lượng bắt buộc là $Q_1 + Q_2 = 30$. Dùng phương pháp **nhân tử Lagrange** tìm $(Q_1; Q_2)$ để chi phí tối thiểu và tính $TC_{\min}$.`,
@@ -290,12 +330,14 @@ $f'_x = 5x^4 + 20y^2 - 40y + 15 = 0$ và $f'_y = 40xy - 40x = 40x(y - 1) = 0$.
   },
 
   // ========================
-  // DẠNG 7 & 8: TÍCH PHÂN XÁC ĐỊNH (~18 phút)
+  // SLOT 4 — DẠNG 7 & 8: TÍCH PHÂN XÁC ĐỊNH (15 phút)
   // ========================
   {
     id: "D1.4",
+    slot: 4,
+    isChan10: false,
     topic: "Tích phân xác định",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Tích phân từng phần & phân thức hữu tỉ (Đề 1)",
     prompt: String.raw`Tính các tích phân sau:
 (a) $\displaystyle \int_1^e (x^3 + 1)\ln x \, dx$
@@ -307,8 +349,10 @@ $f'_x = 5x^4 + 20y^2 - 40y + 15 = 0$ và $f'_y = 40xy - 40x = 40x(y - 1) = 0$.
   },
   {
     id: "D2.4",
+    slot: 4,
+    isChan10: false,
     topic: "Tích phân xác định",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Tích phân đổi biến kết hợp từng phần (Đề 2)",
     prompt: String.raw`Tính tích phân sau:
 $$\int_0^1 x^5 e^{x^2} \, dx$$`,
@@ -317,8 +361,10 @@ $$\int_0^1 x^5 e^{x^2} \, dx$$`,
   },
   {
     id: "OT38+OT40",
+    slot: 4,
+    isChan10: false,
     topic: "Tích phân xác định",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "Tích phân từng phần & đổi biến (OT38 & OT40)",
     prompt: String.raw`Tính các tích phân sau:
 (a) $\displaystyle \int_0^1 x^2 e^{3x} \, dx$
@@ -330,8 +376,10 @@ $$\int_0^1 x^5 e^{x^2} \, dx$$`,
   },
   {
     id: "OT33+OT43",
+    slot: 4,
+    isChan10: true,
     topic: "Chặn 10 — Đề cương & KTKD",
-    expectedMinutes: 18,
+    expectedMinutes: 15,
     title: "[Chặn 10 - Đề cương OT33 & OT43] Tích phân ẩn arctan & Từng phần lặp vòng tuần hoàn",
     prompt: String.raw`Tính các tích phân sau (trong Đề cương ôn tập cuối kì):
 (a) *(OT33)* $\displaystyle I_1 = \int_0^1 \frac{x^2}{x^6 + 1} \, dx$
@@ -346,12 +394,14 @@ $$\int_0^1 x^5 e^{x^2} \, dx$$`,
   },
 
   // ========================
-  // DẠNG 9 & 10: PHƯƠNG TRÌNH VI PHÂN (~21 phút)
+  // SLOT 5 — DẠNG 9 & 10: PHƯƠNG TRÌNH VI PHÂN (17 phút)
   // ========================
   {
     id: "D1.5",
+    slot: 5,
+    isChan10: false,
     topic: "Phương trình vi phân",
-    expectedMinutes: 21,
+    expectedMinutes: 17,
     title: "PTVP tuyến tính cấp 1 & cấp 2 hệ số hằng (Đề 1)",
     prompt: String.raw`Giải các phương trình vi phân sau:
 (a) $y' + 8xy = (x^3 + x)e^{-3x^2}$
@@ -363,8 +413,10 @@ $$\int_0^1 x^5 e^{x^2} \, dx$$`,
   },
   {
     id: "D2.5",
+    slot: 5,
+    isChan10: false,
     topic: "Phương trình vi phân",
-    expectedMinutes: 21,
+    expectedMinutes: 17,
     title: "PTVP cấp 2 hệ số hằng có cộng hưởng nghiệm đơn (Đề 2)",
     prompt: String.raw`Giải phương trình vi phân sau:
 $$y'' + 5y' + 6y = (4x - 7)e^{-3x}$$`,
@@ -373,8 +425,10 @@ $$y'' + 5y' + 6y = (4x - 7)e^{-3x}$$`,
   },
   {
     id: "D3.4",
+    slot: 5,
+    isChan10: false,
     topic: "Phương trình vi phân",
-    expectedMinutes: 21,
+    expectedMinutes: 17,
     title: "PTVP cấp 1 & cấp 2 hệ số hằng (Đề 3)",
     prompt: String.raw`Giải các phương trình vi phân sau:
 (a) $y' + 3x^2 y = (3x + 4)e^{x - x^3}$
@@ -386,8 +440,10 @@ $$y'' + 5y' + 6y = (4x - 7)e^{-3x}$$`,
   },
   {
     id: "OT46+OT62",
+    slot: 5,
+    isChan10: true,
     topic: "Chặn 10 — Đề cương & KTKD",
-    expectedMinutes: 21,
+    expectedMinutes: 17,
     title: "[Chặn 10 - Đề cương OT46 & OT62] PTVP bẫy nghiệm kỳ dị y = 0 & Cộng hưởng lượng giác",
     prompt: String.raw`Giải các phương trình vi phân sau (trong Đề cương ôn tập cuối kì):
 (a) *(OT46)* $y\,dx = (x^2 - 4)(y + 1)\,dy$
@@ -399,67 +455,90 @@ $$y'' + 5y' + 6y = (4x - 7)e^{-3x}$$`,
   }
 ];
 
-// Preset 90-minute exams (5 questions each, totaling 18 + 15 + 18 + 18 + 21 = 90 minutes)
+// Preset 75-minute exams: 5 câu (15 + 13 + 15 + 15 + 17 = 75 phút), mỗi đề có đúng 4 câu chuẩn + 1 câu Chặn 10!
 window.TCC_EXAM_PRESETS = [
   {
+    id: "random-cramer-gauss",
+    name: "Đề Ngẫu Nhiên Chuẩn 75' (4 câu chuẩn + 1 câu Chặn 10 bất kỳ)",
+    description: "75 phút (5 câu): Bốc đủ 5 dạng (Gauss/Cramer, Ma trận, Vi phân/Cực trị, Tích phân, PTVP) và gài ngẫu nhiên đúng 1 câu Chặn 10.",
+    questionIds: []
+  },
+  {
     id: "de-1",
-    name: "Đề Số 1 — Khử Gauss & Chuẩn 90 Phút",
-    description: "5 câu (90p): Hệ khử Gauss (Đ1.1) + Ma trận nghịch đảo + Cực trị 2 biến + Tích phân + PTVP.",
-    questionIds: ["D1.1", "D1.2", "D1.3", "D1.4", "D1.5"]
+    name: "Đề Số 1 — Khử Gauss & Chặn 10 PTVP (75')",
+    description: "75 phút: Hệ Gauss (Đ1.1) + Ma trận (Đ1.2) + Cực trị (Đ1.3) + Tích phân (Đ1.4) + [Chặn 10] PTVP kỳ dị & cộng hưởng (OT46, OT62).",
+    questionIds: ["D1.1", "D1.2", "D1.3", "D1.4", "OT46+OT62"]
   },
   {
     id: "de-2-cramer",
-    name: "Đề Số 2 — Công Thức Cramer & Chuẩn 90 Phút",
-    description: "5 câu (90p): Hệ Cramer tham số m (OT17) + Ma trận (Đ2.1) + Cực trị + Tích phân + PTVP.",
-    questionIds: ["OT17", "D2.1", "D2.3", "D2.4", "D2.5"]
+    name: "Đề Số 2 — Công Thức Cramer & Chặn 10 Cực Trị Bậc 5 (75')",
+    description: "75 phút: Hệ Cramer (OT17) + Ma trận (Đ2.1) + [Chặn 10] Cực trị bậc 5 (OT28) + Tích phân (Đ2.4) + PTVP (Đ2.5).",
+    questionIds: ["OT17", "D2.1", "OT28", "D2.4", "D2.5"]
   },
   {
     id: "de-3-cramer-kt",
-    name: "Đề Số 3 — Cramer Kinh Tế (UFM / Phenikaa) 90 Phút",
-    description: "5 câu (90p): Hệ Cramer cân bằng thị trường 3 hàng hóa + Định thức (OT1, OT3) + Vi phân toàn phần (OT21, OT24) + Tích phân + PTVP.",
-    questionIds: ["CRAMER_KT1", "OT1+OT3", "OT21+OT24", "OT38+OT40", "D3.4"]
+    name: "Đề Số 3 — Cramer Kinh Tế & Chặn 10 Tích Phân Lặp Vòng (75')",
+    description: "75 phút: Hệ Cramer thị trường + Định thức (OT1, OT3) + Vi phân (OT21, OT24) + [Chặn 10] Tích phân arctan & lặp vòng (OT33, OT43) + PTVP (Đ3.4).",
+    questionIds: ["CRAMER_KT1", "OT1+OT3", "OT21+OT24", "OT33+OT43", "D3.4"]
   },
   {
     id: "de-4-mix",
-    name: "Đề Số 4 — Hệ Cramer OT18 & Tổng Hợp 90 Phút",
-    description: "5 câu (90p): Hệ Cramer (OT18) + Ma trận khả nghịch (Đ3.1) + Cực trị (Đ3.3) + Tích phân + PTVP.",
-    questionIds: ["OT18", "D3.1", "D3.3", "D1.4", "D1.5"]
+    name: "Đề Số 4 — Cramer OT18 & Chặn 10 Ma Trận Tham Số (75')",
+    description: "75 phút: Hệ Cramer (OT18) + [Chặn 10] Nghịch đảo chứa m (OT6) + Cực trị (Đ3.3) + Tích phân (OT38, OT40) + PTVP (Đ1.5).",
+    questionIds: ["OT18", "OT6", "D3.3", "OT38+OT40", "D1.5"]
   },
   {
-    id: "de-5-chan10-decuong",
-    name: "Đề Số 5 — Chặn Điểm 10 (100% Câu Khó & Bẫy Trong Đề Cương, 90 Phút)",
-    description: "5 câu phân loại điểm 10 (90p): Biện luận Cramer+Suy biến Δ=0 + Nghịch đảo tham số m (OT6) + Cực trị bậc 5 nghiệm phân số (OT28) + Tích phân arctan & lặp vòng (OT33, OT43) + PTVP nghiệm kỳ dị y=0 & cộng hưởng (OT46, OT62).",
-    questionIds: ["CHAN10_CRAMER_GAUSS", "OT6", "OT28", "OT33+OT43", "OT46+OT62"]
+    id: "de-5-chan10-he",
+    name: "Đề Số 5 — Chặn 10 Biện Luận Hệ Suy Biến Δ = 0 (75')",
+    description: "75 phút: [Chặn 10] Biện luận Cramer & Δ=0 + Ma trận (OT10) + Cực trị (OT25) + Tích phân (Đ1.4) + PTVP (Đ3.4).",
+    questionIds: ["CHAN10_CRAMER_GAUSS", "OT10", "OT25", "D1.4", "D3.4"]
   },
   {
     id: "de-6-chan10-ktkd",
-    name: "Đề Số 6 — Chặn Điểm 10 KTKD (Lagrange, Vi Phân Cấp 2 OT23 & Bẫy Đề Cương)",
-    description: "5 câu (90p): Biện luận hệ theo m + Ma trận tham số OT6 + Vi phân cấp 2 (OT23) & Cực trị Lagrange KTKD + Tích phân lặp vòng (OT43) + PTVP cộng hưởng (OT62).",
-    questionIds: ["CHAN10_CRAMER_GAUSS", "OT6", "OT23+LAGRANGE", "OT33+OT43", "OT46+OT62"]
-  },
-  {
-    id: "random-cramer-gauss",
-    name: "Đề Ngẫu Nhiên 90 Phút (Random đủ 5 nhóm — cả Gauss, Cramer & Chặn 10)",
-    description: "Bốc ngẫu nhiên 5 câu (90 phút) bao phủ đủ Hệ PTTT, Định thức/Ma trận, Vi phân/Cực trị, Tích phân, PTVP.",
-    questionIds: []
+    name: "Đề Số 6 — Khử Gauss & Chặn 10 Lagrange KTKD (75')",
+    description: "75 phút: Hệ Gauss (Đ2.2) + Ma trận (Đ3.1) + [Chặn 10] Vi phân cấp 2 & Lagrange (OT23) + Tích phân (Đ2.4) + PTVP (Đ2.5).",
+    questionIds: ["D2.2", "D3.1", "OT23+LAGRANGE", "D2.4", "D2.5"]
   }
 ];
+
+function inferSlot(q) {
+  if (q.slot >= 1 && q.slot <= 5) return q.slot;
+  const t = q.topic || "";
+  if (t.includes("Hệ")) return 1;
+  if (t.includes("Định thức") || t.includes("Ma trận")) return 2;
+  if (t.includes("Cực trị") || t.includes("Vi phân")) return 3;
+  if (t.includes("Tích phân")) return 4;
+  if (t.includes("Phương trình vi phân")) return 5;
+  if (q.expectedMinutes <= 13) return 2;
+  if (q.expectedMinutes >= 17) return 5;
+  return 3;
+}
+
+function isBossQuestion(q) {
+  return Boolean(q.isChan10 || (q.topic && q.topic.includes("Chặn 10")));
+}
 
 window.buildExamQuestions = function (presetId, customBank) {
   const bank = customBank && customBank.length ? customBank : window.TCC_QUESTION_BANK;
   const preset = window.TCC_EXAM_PRESETS.find((p) => p.id === presetId) || window.TCC_EXAM_PRESETS[0];
 
   if (preset.id === "random-cramer-gauss" || preset.id === "random") {
-    const slotPools = [
-      (q) => ["Hệ PTTT — Khử Gauss", "Hệ PTTT — Công thức Cramer", "Hệ phương trình tuyến tính"].includes(q.topic) || q.id === "CHAN10_CRAMER_GAUSS",
-      (q) => ["Định thức & Ma trận khả nghịch", "Ma trận khả nghịch & Định thức"].includes(q.topic) || q.id === "OT6",
-      (q) => ["Đạo hàm riêng, Vi phân & Cực trị", "Cực trị hàm hai biến"].includes(q.topic) || ["OT28", "OT23+LAGRANGE"].includes(q.id),
-      (q) => q.topic === "Tích phân xác định" || q.id === "OT33+OT43",
-      (q) => q.topic === "Phương trình vi phân" || q.id === "OT46+OT62"
-    ];
-    return slotPools
-      .map((matchFn) => {
-        const pool = bank.filter(matchFn);
+    // Find which slots have at least 1 Chặn 10 question available
+    const slotsWithBoss = [1, 2, 3, 4, 5].filter((slotNum) =>
+      bank.some((q) => inferSlot(q) === slotNum && isBossQuestion(q))
+    );
+    const chosenBossSlot =
+      slotsWithBoss.length > 0
+        ? slotsWithBoss[Math.floor(Math.random() * slotsWithBoss.length)]
+        : -1;
+
+    return [1, 2, 3, 4, 5]
+      .map((slotNum) => {
+        const wantBoss = slotNum === chosenBossSlot;
+        let pool = bank.filter((q) => inferSlot(q) === slotNum && isBossQuestion(q) === wantBoss);
+        if (!pool.length) {
+          pool = bank.filter((q) => inferSlot(q) === slotNum);
+        }
         if (!pool.length) return null;
         return pool[Math.floor(Math.random() * pool.length)];
       })
