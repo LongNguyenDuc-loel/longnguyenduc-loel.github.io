@@ -73,6 +73,19 @@ $$A = \begin{pmatrix} 1 & 2 & 3 \\ 1 & m+1 & 1 \\ 1 & 2 & m \end{pmatrix}$$
 (b) Khi $m=2$, $\det(A) = -1$, $A^{-1} = \begin{pmatrix} -4 & 2 & 7 \\ 1 & 1 & -2 \\ 1 & 0 & -1 \end{pmatrix}$ — lưu ý kiểm tra dấu $A_{12}$: $A^{-1} = \begin{pmatrix} -4 & -2 & 7 \\ 1 & 1 & -2 \\ 1 & 0 & -1 \end{pmatrix}$.`,
     reason: String.raw`Lấy $h_2 - h_1 = (0, m-1, -2)$ và $h_3 - h_1 = (0, 0, m-3) \Rightarrow \det(A) = (m-1)(m-3)$. Thay $m=2$ có $A = \begin{pmatrix}1&2&3\\1&3&1\\1&2&2\end{pmatrix}$, nhân thử $A \cdot A^{-1} = I_3$ với $A^{-1} = \begin{pmatrix} -4 & -2 & 7 \\ 1 & 1 & -2 \\ 1 & 0 & -1 \end{pmatrix}$.`
   },
+  {
+    id: "OT6",
+    topic: "Chặn 10 — Đề cương & KTKD",
+    expectedMinutes: 15,
+    title: "[Chặn 10 - Đề cương OT6] Ma trận nghịch đảo chứa tham số tổng quát m bằng phụ hợp",
+    prompt: String.raw`Cho ma trận phụ thuộc tham số $m \in \mathbb{R}$:
+$$C = \begin{pmatrix} 1 & m & m \\ 3 & 2m + 1 & 2m \\ 2 & 4m & 4m + 2 \end{pmatrix}$$
+Chứng minh $C$ luôn khả nghịch với mọi $m \in \mathbb{R}$ và tính ma trận nghịch đảo $C^{-1}$ theo $m$ bằng phương pháp ma trận phụ hợp.`,
+    answer: String.raw`$\det(C) = 2 \neq 0,\;\forall m \in \mathbb{R}$, nên $C$ luôn khả nghịch.
+$$C^{-1} = \dfrac{1}{2}\begin{pmatrix} 8m + 2 & -2m & -m \\ -8m - 6 & 2m + 2 & m \\ 8m - 2 & -2m & 1 - m \end{pmatrix}$$`,
+    reason: String.raw`1. Bẫy chặn 10: Sinh viên khai triển trực tiếp rất dễ nhầm dấu bậc 2 của $m^2$. Nếu lấy $c_3 - c_2 = (0, 0, 2)^T$ rồi khai triển cột 3: $\det(C) = 2 \cdot \begin{vmatrix} 1 & m \\ 3 & 2m+1 \end{vmatrix}$? Chú ý cột 2 là $(m, 2m+1, 4m)^T$, cột 3 là $(m, 2m, 4m+2)^T \Rightarrow c_3 - c_2 = (0, -1, 2)^T$. Khai triển ra các số hạng $m^2$ triệt tiêu sạch, còn $\det(C) = 2 \neq 0$ với mọi $m$.
+2. Tính 9 phần bù đại số $C_{ij}$ (mọi số hạng $m^2$ trong $C_{11}, C_{21}, C_{31}$ cũng triệt tiêu thành bậc nhất theo $m$), chuyển vị ma trận phụ hợp rồi chia cho $\det(C) = 2$.`
+  },
 
   // ========================
   // DẠNG 3: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH — KHỬ GAUSS / GAUSS-JORDAN (~18 phút)
@@ -158,6 +171,22 @@ $\Delta = 65,\; \Delta_1 = 1300,\; \Delta_2 = 975,\; \Delta_3 = 975 \Rightarrow 
 2. Tính $\Delta = \det(A) = 4(20 - 1) + 1(-4 - 1) - 1(1 + 5) = 76 - 5 - 6 = 65 \neq 0$.
 3. Tính $\Delta_1 = 1300, \Delta_2 = 975, \Delta_3 = 975$. Theo Cramer: $P_1 = \frac{1300}{65} = 20$, $P_2 = \frac{975}{65} = 15$, $P_3 = \frac{975}{65} = 15$.`
   },
+  {
+    id: "CHAN10_CRAMER_GAUSS",
+    topic: "Chặn 10 — Đề cương & KTKD",
+    expectedMinutes: 18,
+    title: "[Chặn 10] Giải và biện luận trọn vẹn hệ PTTT theo m (Cramer + Suy biến Δ = 0)",
+    prompt: String.raw`Giải và biện luận hệ phương trình tuyến tính sau theo tham số thực $m$:
+$$\begin{cases} m x_1 + x_2 + x_3 = 1 \\ x_1 + m x_2 + x_3 = m \\ x_1 + x_2 + m x_3 = m^2 \end{cases}$$`,
+    answer: String.raw`- Khi $m \neq 1$ và $m \neq -2$: hệ có nghiệm duy nhất $\left(x_1;\; x_2;\; x_3\right) = \left(-\dfrac{m+1}{m+2};\; \dfrac{1}{m+2};\; \dfrac{(m+1)^2}{m+2}\right)$.
+- Khi $m = 1$: hệ có vô số nghiệm phụ thuộc 2 tham số $(1 - a - b;\; a;\; b)$ với $a, b \in \mathbb{R}$.
+- Khi $m = -2$: hệ **vô nghiệm**.`,
+    reason: String.raw`1. Tính định thức chính (cộng 3 cột vào cột 1 rồi rút $m+2$): $\Delta = (m - 1)^2 (m + 2)$.
+2. Bẫy chặn 10: Đa số sinh viên chỉ giải trường hợp Cramer $\Delta \neq 0 \Leftrightarrow m \neq 1, -2$ mà bỏ sót hoặc kết luận bừa khi $\Delta = 0$:
+- Với $m \neq 1, -2$: tính $\Delta_1 = -(m-1)^2(m+1)$, $\Delta_2 = (m-1)^2$, $\Delta_3 = (m-1)^2(m+1)^2$, chia cho $\Delta$ rút gọn $(m-1)^2$.
+- Với $m = 1$: thế trực tiếp vào hệ được 3 phương trình giống hệt nhau $x_1 + x_2 + x_3 = 1$, hạng $r(A) = r(A\mid b) = 1 < 3 \Rightarrow$ vô số nghiệm 2 tham số tự do.
+- Với $m = -2$: cộng 3 phương trình vế theo vế được $0 = 1 + (-2) + 4 = 3$ (vô lý), tức $r(A) = 2 < r(A\mid b) = 3 \Rightarrow$ hệ vô nghiệm.`
+  },
 
   // ========================
   // DẠNG 5 & 6: ĐẠO HÀM RIÊNG, VI PHÂN & CỰC TRỊ HÀM HAI BIẾN (~18 phút)
@@ -227,6 +256,38 @@ $$f(x; y) = x^3 + y^3 - 6xy$$`,
     answer: String.raw`Điểm cực tiểu: $(2; 2)$ với $f_{\text{CT}} = -8$. Điểm $(0; 0)$ là điểm yên ngựa.`,
     reason: String.raw`$f'_x = 3x^2 - 6y = 0, f'_y = 3y^2 - 6x = 0 \Rightarrow (0;0)$ và $(2;2)$. Tại $(0;0)$, $AC - B^2 = -36 < 0$ (yên ngựa). Tại $(2;2)$, $AC - B^2 = 108 > 0$ và $A = 12 > 0$ (cực tiểu).`
   },
+  {
+    id: "OT28",
+    topic: "Chặn 10 — Đề cương & KTKD",
+    expectedMinutes: 18,
+    title: "[Chặn 10 - Đề cương OT28] Cực trị hàm 2 biến bậc 5 có nghiệm dừng phân số & A = C = 0",
+    prompt: String.raw`Tìm cực trị của hàm số hai biến (câu cuối Dạng 6 trong đề cương):
+$$f(x; y) = x^5 + 20xy^2 - 40xy + 15x$$`,
+    answer: String.raw`- Điểm cực đại: $(-1; 1),\; f_{\text{CĐ}} = 4$.
+- Điểm cực tiểu: $(1; 1),\; f_{\text{CT}} = -4$.
+- Hai điểm yên ngựa (không đạt cực trị): $\left(0; \dfrac{1}{2}\right)$ và $\left(0; \dfrac{3}{2}\right)$.`,
+    reason: String.raw`1. Đạo hàm riêng cấp 1:
+$f'_x = 5x^4 + 20y^2 - 40y + 15 = 0$ và $f'_y = 40xy - 40x = 40x(y - 1) = 0$.
+2. Bẫy chặn 10: Từ $f'_y = 0$ tách 2 nhánh:
+- Nhánh $y = 1 \Rightarrow 5x^4 - 5 = 0 \Rightarrow x = \pm 1 \Rightarrow (1; 1)$ và $(-1; 1)$.
+- Nhánh $x = 0$ (rất nhiều bạn quên thế ngược $x=0$ vào $f'_x = 0$!): $20y^2 - 40y + 15 = 0 \Leftrightarrow 4y^2 - 8y + 3 = 0 \Rightarrow y = \frac{1}{2}$ hoặc $y = \frac{3}{2}$.
+3. Đạo hàm cấp 2: $A = f''_{xx} = 20x^3,\; B = f''_{xy} = 40(y - 1),\; C = f''_{yy} = 40x$.
+- Tại $(1;1)$: $A = 20 > 0, B = 0, C = 40 \Rightarrow AC - B^2 = 800 > 0 \Rightarrow$ Cực tiểu ($f = -4$).
+- Tại $(-1;1)$: $A = -20 < 0, B = 0, C = -40 \Rightarrow AC - B^2 = 800 > 0 \Rightarrow$ Cực đại ($f = 4$).
+- Tại $(0; 1/2)$ và $(0; 3/2)$: $A = 0, C = 0, B = \pm 20 \Rightarrow AC - B^2 = -400 < 0 \Rightarrow$ Điểm yên ngựa.`
+  },
+  {
+    id: "OT23+LAGRANGE",
+    topic: "Chặn 10 — Đề cương & KTKD",
+    expectedMinutes: 18,
+    title: "[Chặn 10 - OT23 & KTKD] Vi phân toàn phần cấp 2 & Cực trị ràng buộc Lagrange",
+    prompt: String.raw`(a) *(Đề cương OT23)* Cho hàm số $z = x^3 y^2 - 4xy^3$. Tính vi phân toàn phần cấp hai $d^2 z$.
+(b) *(Tối ưu KTKD UFM/Phenikaa)* Một doanh nghiệp sản xuất hai mặt hàng với hàm tổng chi phí $TC(Q_1, Q_2) = Q_1^2 + Q_1 Q_2 + Q_2^2 + 10$. Theo hợp đồng, tổng sản lượng bắt buộc là $Q_1 + Q_2 = 30$. Dùng phương pháp **nhân tử Lagrange** tìm $(Q_1; Q_2)$ để chi phí tối thiểu và tính $TC_{\min}$.`,
+    answer: String.raw`(a) $d^2 z = 6xy^2\,dx^2 + 12(x^2 y - 2y^2)\,dx\,dy + (2x^3 - 24xy)\,dy^2$.
+(b) $(Q_1; Q_2) = (15;\; 15)$ và $TC_{\min} = 685$.`,
+    reason: String.raw`(a) $z'_x = 3x^2 y^2 - 4y^3,\; z'_y = 2x^3 y - 12xy^2 \Rightarrow z''_{xx} = 6xy^2,\; z''_{xy} = 6x^2 y - 12y^2,\; z''_{yy} = 2x^3 - 24xy$. Bẫy hay sai: quên hệ số $2$ trước $z''_{xy} dx\,dy$ trong công thức $d^2 z = z''_{xx} dx^2 + 2z''_{xy} dx\,dy + z''_{yy} dy^2$.
+(b) Lập hàm Lagrange $L(Q_1, Q_2, \lambda) = Q_1^2 + Q_1 Q_2 + Q_2^2 + 10 + \lambda(30 - Q_1 - Q_2)$. Giải hệ $L'_{Q_1} = 2Q_1 + Q_2 - \lambda = 0$, $L'_{Q_2} = Q_1 + 2Q_2 - \lambda = 0$, $Q_1 + Q_2 = 30 \Rightarrow Q_1 = Q_2 = 15, \lambda = 45$. Kiểm tra điều kiện đủ: $d^2 L = 2\,dQ_1^2 + 2\,dQ_1 dQ_2 + 2\,dQ_2^2 > 0$ (hoặc định thức Hessian bao viền $|\bar{H}| = -2 < 0$) $\Rightarrow$ đạt cực tiểu tại $(15; 15)$, $TC_{\min} = 685$.`
+  },
 
   // ========================
   // DẠNG 7 & 8: TÍCH PHÂN XÁC ĐỊNH (~18 phút)
@@ -267,6 +328,22 @@ $$\int_0^1 x^5 e^{x^2} \, dx$$`,
     reason: String.raw`(a) Từng phần 2 lần với $u = x^2, dv = e^{3x}dx$.
 (b) Đổi biến $t = x^2 + 1 \Rightarrow dt = 2x\,dx$, rồi từng phần $\frac{1}{2}\int_1^2 \ln t \, dt$.`
   },
+  {
+    id: "OT33+OT43",
+    topic: "Chặn 10 — Đề cương & KTKD",
+    expectedMinutes: 18,
+    title: "[Chặn 10 - Đề cương OT33 & OT43] Tích phân ẩn arctan & Từng phần lặp vòng tuần hoàn",
+    prompt: String.raw`Tính các tích phân sau (trong Đề cương ôn tập cuối kì):
+(a) *(OT33)* $\displaystyle I_1 = \int_0^1 \frac{x^2}{x^6 + 1} \, dx$
+(b) *(OT43)* $\displaystyle I_2 = \int_0^\pi e^{-x} \sin 2x \, dx$`,
+    answer: String.raw`(a) $I_1 = \dfrac{\pi}{12}$
+(b) $I_2 = \dfrac{2}{5}\left(1 - e^{-\pi}\right)$`,
+    reason: String.raw`(a) Bẫy đổi biến bậc cao: viết $x^6 + 1 = (x^3)^2 + 1$, đặt $t = x^3 \Rightarrow dt = 3x^2 dx$, cận $0 \to 1$. Khi đó $I_1 = \frac{1}{3}\int_0^1 \frac{dt}{t^2 + 1} = \frac{1}{3}\big[\arctan t\big]_0^1 = \frac{1}{3}\cdot\frac{\pi}{4} = \frac{\pi}{12}$.
+(b) Tích phân từng phần **lặp vòng 2 lần**:
+- Lần 1 ($u = \sin 2x, dv = e^{-x}dx$): $I_2 = \big[-e^{-x}\sin 2x\big]_0^\pi + 2\int_0^\pi e^{-x}\cos 2x\,dx = 2\int_0^\pi e^{-x}\cos 2x\,dx$.
+- Lần 2 ($u = \cos 2x, dv = e^{-x}dx$): $\int_0^\pi e^{-x}\cos 2x\,dx = \big[-e^{-x}\cos 2x\big]_0^\pi - 2\int_0^\pi e^{-x}\sin 2x\,dx = (1 - e^{-\pi}) - 2I_2$.
+- Suy ra $I_2 = 2(1 - e^{-\pi}) - 4I_2 \Leftrightarrow 5I_2 = 2(1 - e^{-\pi}) \Rightarrow I_2 = \frac{2}{5}(1 - e^{-\pi})$ (cực dễ nhầm dấu cộng/trừ thành $-3I_2$!).`
+  },
 
   // ========================
   // DẠNG 9 & 10: PHƯƠNG TRÌNH VI PHÂN (~21 phút)
@@ -306,6 +383,19 @@ $$y'' + 5y' + 6y = (4x - 7)e^{-3x}$$`,
 (b) $y = C_1 e^{3x} + C_2 e^{4x} + (x + 4)e^x,\; (C_1, C_2 \in \mathbb{R})$`,
     reason: String.raw`(a) Thừa số tích phân $e^{\int 3x^2 dx} = e^{x^3}$, đưa về $(y e^{x^3})' = (3x+4)e^x$, từng phần ra $(3x+1)e^x + C$.
 (b) PT đặc trưng $k^2 - 7k + 12 = 0 \Rightarrow k = 3, 4$. $\alpha = 1$ không trùng nghiệm nên $y_r = (Ax + B)e^x \Rightarrow A = 1, B = 4$.`
+  },
+  {
+    id: "OT46+OT62",
+    topic: "Chặn 10 — Đề cương & KTKD",
+    expectedMinutes: 21,
+    title: "[Chặn 10 - Đề cương OT46 & OT62] PTVP bẫy nghiệm kỳ dị y = 0 & Cộng hưởng lượng giác",
+    prompt: String.raw`Giải các phương trình vi phân sau (trong Đề cương ôn tập cuối kì):
+(a) *(OT46)* $y\,dx = (x^2 - 4)(y + 1)\,dy$
+(b) *(OT62)* $y'' + y = \cos x + \sin x$`,
+    answer: String.raw`(a) $\dfrac{1}{4}\ln\left|\dfrac{x - 2}{x + 2}\right| = y + \ln|y| + C$ ($C \in \mathbb{R}$), **và nghiệm kỳ dị $y = 0$** (cùng $x = \pm 2$ nếu xét $x$ theo $y$).
+(b) $y = C_1 \cos x + C_2 \sin x + \dfrac{x}{2}(\sin x - \cos x),\; (C_1, C_2 \in \mathbb{R})$.`,
+    reason: String.raw`(a) **Bẫy chặn 10 trong đáp số đề cương OT46:** Trước khi chia hai vế cho $y(x^2 - 4)$ để tách biến, phải xét riêng $y = 0 \Rightarrow dy = 0$, thay vào PT gốc thấy $0 = 0$ thỏa mãn $\Rightarrow y = 0$ là nghiệm! Nếu không ghi $y = 0$ sẽ bị trừ 0.25–0.5đ chặn 10. Khi $y \neq 0, x \neq \pm 2$: $\int \frac{dx}{x^2 - 4} = \int \frac{y + 1}{y} dy \Leftrightarrow \frac{1}{4}\ln\left|\frac{x-2}{x+2}\right| = y + \ln|y| + C$.
+(b) **Bẫy cộng hưởng lượng giác (câu chốt OT62 của đề cương):** PT đặc trưng $k^2 + 1 = 0 \Rightarrow k = \pm i$. Vế phải dạng $e^{0x}(\cos x + \sin x)$ có $\alpha \pm i\beta = \pm i$ **trùng đúng nghiệm đặc trưng**, nên nghiệm riêng bắt buộc phải nhân thêm $x$: $y_r = x(A\cos x + B\sin x)$. Đạo hàm cấp 2 thế vào $y''_r + y_r = -2A\sin x + 2B\cos x = \cos x + \sin x \Rightarrow A = -\frac{1}{2}, B = \frac{1}{2}$.`
   }
 ];
 
@@ -336,9 +426,21 @@ window.TCC_EXAM_PRESETS = [
     questionIds: ["OT18", "D3.1", "D3.3", "D1.4", "D1.5"]
   },
   {
+    id: "de-5-chan10-decuong",
+    name: "Đề Số 5 — Chặn Điểm 10 (100% Câu Khó & Bẫy Trong Đề Cương, 90 Phút)",
+    description: "5 câu phân loại điểm 10 (90p): Biện luận Cramer+Suy biến Δ=0 + Nghịch đảo tham số m (OT6) + Cực trị bậc 5 nghiệm phân số (OT28) + Tích phân arctan & lặp vòng (OT33, OT43) + PTVP nghiệm kỳ dị y=0 & cộng hưởng (OT46, OT62).",
+    questionIds: ["CHAN10_CRAMER_GAUSS", "OT6", "OT28", "OT33+OT43", "OT46+OT62"]
+  },
+  {
+    id: "de-6-chan10-ktkd",
+    name: "Đề Số 6 — Chặn Điểm 10 KTKD (Lagrange, Vi Phân Cấp 2 OT23 & Bẫy Đề Cương)",
+    description: "5 câu (90p): Biện luận hệ theo m + Ma trận tham số OT6 + Vi phân cấp 2 (OT23) & Cực trị Lagrange KTKD + Tích phân lặp vòng (OT43) + PTVP cộng hưởng (OT62).",
+    questionIds: ["CHAN10_CRAMER_GAUSS", "OT6", "OT23+LAGRANGE", "OT33+OT43", "OT46+OT62"]
+  },
+  {
     id: "random-cramer-gauss",
-    name: "Đề Ngẫu Nhiên 90 Phút (Random đủ 5 nhóm — cả Gauss & Cramer)",
-    description: "Bốc ngẫu nhiên 1 câu Hệ PTTT (Gauss hoặc Cramer), 1 câu Định thức/Ma trận, 1 câu Vi phân/Cực trị, 1 câu Tích phân, 1 câu PTVP.",
+    name: "Đề Ngẫu Nhiên 90 Phút (Random đủ 5 nhóm — cả Gauss, Cramer & Chặn 10)",
+    description: "Bốc ngẫu nhiên 5 câu (90 phút) bao phủ đủ Hệ PTTT, Định thức/Ma trận, Vi phân/Cực trị, Tích phân, PTVP.",
     questionIds: []
   }
 ];
@@ -348,16 +450,16 @@ window.buildExamQuestions = function (presetId, customBank) {
   const preset = window.TCC_EXAM_PRESETS.find((p) => p.id === presetId) || window.TCC_EXAM_PRESETS[0];
 
   if (preset.id === "random-cramer-gauss" || preset.id === "random") {
-    const slotGroups = [
-      ["Hệ PTTT — Khử Gauss", "Hệ PTTT — Công thức Cramer", "Hệ phương trình tuyến tính"],
-      ["Định thức & Ma trận khả nghịch", "Ma trận khả nghịch & Định thức"],
-      ["Đạo hàm riêng, Vi phân & Cực trị", "Cực trị hàm hai biến"],
-      ["Tích phân xác định"],
-      ["Phương trình vi phân"]
+    const slotPools = [
+      (q) => ["Hệ PTTT — Khử Gauss", "Hệ PTTT — Công thức Cramer", "Hệ phương trình tuyến tính"].includes(q.topic) || q.id === "CHAN10_CRAMER_GAUSS",
+      (q) => ["Định thức & Ma trận khả nghịch", "Ma trận khả nghịch & Định thức"].includes(q.topic) || q.id === "OT6",
+      (q) => ["Đạo hàm riêng, Vi phân & Cực trị", "Cực trị hàm hai biến"].includes(q.topic) || ["OT28", "OT23+LAGRANGE"].includes(q.id),
+      (q) => q.topic === "Tích phân xác định" || q.id === "OT33+OT43",
+      (q) => q.topic === "Phương trình vi phân" || q.id === "OT46+OT62"
     ];
-    return slotGroups
-      .map((topics) => {
-        const pool = bank.filter((q) => topics.includes(q.topic));
+    return slotPools
+      .map((matchFn) => {
+        const pool = bank.filter(matchFn);
         if (!pool.length) return null;
         return pool[Math.floor(Math.random() * pool.length)];
       })
