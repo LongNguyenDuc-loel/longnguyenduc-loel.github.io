@@ -86,6 +86,12 @@
     };
   }
 
+  function fetchWithTimeout(url, options = {}, timeoutMs = 9000) {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), timeoutMs);
+    return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(id));
+  }
+
   async function verifyAccessCode(code) {
     const settings = await getSettings();
     if (!isCloudConfigured(settings)) {
@@ -94,7 +100,7 @@
     }
     try {
       const url = settings.supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/verify_access_code";
-      const resp = await fetch(url, {
+      const resp = await fetchWithTimeout(url, {
         method: "POST",
         headers: baseHeaders(settings, {
           "Content-Type": "application/json",
@@ -119,7 +125,7 @@
     }
     try {
       const url = settings.supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/verify_admin_pin";
-      const resp = await fetch(url, {
+      const resp = await fetchWithTimeout(url, {
         method: "POST",
         headers: baseHeaders(settings, {
           "Content-Type": "application/json",
@@ -131,7 +137,7 @@
       const valid = await resp.json();
       return { ok: valid === true };
     } catch (err) {
-      return { ok: false, error: err.message || String(err) };
+      return { ok: false, error: err.name === "AbortError" ? "Quá thời gian kết nối (Timeout)" : (err.message || String(err)) };
     }
   }
 

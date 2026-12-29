@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Luyện Thi Toán Cao Cấp — 90 Phút</title>
-  <link rel="stylesheet" href="./shared/styles.css" />
+  <link rel="stylesheet" href="./shared/styles.css?v=20261229-2" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -34,8 +34,8 @@
       </p>
 
       <div class="form-group">
-        <label class="field-label" for="studentName">Tên / Nickname của bạn</label>
-        <input type="text" id="studentName" placeholder="VD: Minh, Bạn của Loel..." maxlength="50" autocomplete="off" />
+        <label class="field-label" for="studentName">Tên ở đây nè</label>
+        <input type="text" id="studentName" placeholder="Tên cu êi" maxlength="50" autocomplete="off" />
       </div>
 
       <div class="form-group">
@@ -197,9 +197,9 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="./shared/config.js"></script>
-  <script src="./shared/questions.js"></script>
-  <script src="./shared/db.js"></script>
+  <script src="./shared/config.js?v=20261229-2"></script>
+  <script src="./shared/questions.js?v=20261229-2"></script>
+  <script src="./shared/db.js?v=20261229-2"></script>
   <script>
     (function () {
       const TOTAL_EXAM_SECONDS = 90 * 60; // 90 mins
@@ -445,8 +445,15 @@
             return;
           }
           el("btnStartWarmup").disabled = true;
-          const check = await window.TCC_DB.verifyAccessCode(code);
-          el("btnStartWarmup").disabled = false;
+          let check = { ok: false };
+          try {
+            check = await window.TCC_DB.verifyAccessCode(code);
+          } catch (err) {
+            showToast("Lỗi kiểm tra mã phòng: " + err.message);
+            return;
+          } finally {
+            el("btnStartWarmup").disabled = false;
+          }
           if (!check.ok) {
             showToast("Mã phòng thi chưa đúng!");
             el("accessCodeInput").focus();
