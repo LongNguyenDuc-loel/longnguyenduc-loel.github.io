@@ -35,12 +35,12 @@
   }
 
   const DEFAULT_SETTINGS = {
-    accessCode: "TOAN2026",
+    accessCode: "",
     requireAccessCode:
       window.TCC_CLOUD_CONFIG && typeof window.TCC_CLOUD_CONFIG.requireAccessCode === "boolean"
         ? window.TCC_CLOUD_CONFIG.requireAccessCode
         : true,
-    adminPin: "admin123",
+    adminPin: "",
     supabaseUrl: (window.TCC_CLOUD_CONFIG && window.TCC_CLOUD_CONFIG.supabaseUrl) || "",
     supabaseAnonKey: (window.TCC_CLOUD_CONFIG && window.TCC_CLOUD_CONFIG.supabaseAnonKey) || ""
   };
@@ -55,7 +55,6 @@
         merged[item.key] = item.value;
       }
     }
-    // Always prefer shared/config.js cloud credentials if local override is blank
     if (!merged.supabaseUrl && window.TCC_CLOUD_CONFIG?.supabaseUrl) {
       merged.supabaseUrl = window.TCC_CLOUD_CONFIG.supabaseUrl;
     }
@@ -76,10 +75,67 @@
   }
 
   function isCloudConfigured(settings) {
-    return Boolean(settings.supabaseUrl && settings.supabaseAnonKey);
+    return Boolean(settings && settings.supabaseUrl && settings.supabaseAnonKey);
   }
 
-  // Save attempt locally AND push to Supabase (if configured)
+  function baseHeaders(settings, extra = {}) {
+    return {
+      apikey: settings.supabaseAnonKey,
+      Authorization: "Bearer " + settings.supabaseAnonKey,
+      ...extra
+    };
+  }
+
+  async function verifyAccessCode(code) {
+    const settings = await getSettings();
+    if (!isCloudConfigured(settings)) {
+      const expected = settings.accessCode || "TOAN2026";
+      return { ok: code.trim().toUpperCase() === expected.trim().toUpperCase() };
+    }
+    try {
+      const url = settings.supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/verify_access_code";
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: baseHeaders(settings, {
+          "Content-Type": "application/json",
+          "x-access-code": code.trim()
+        }),
+        body: "{}"
+      });
+      if (!resp.ok) return { ok: false, error: `HTTP ${resp.status}` };
+      const valid = await resp.json();
+      return { ok: valid === true };
+    } catch (err) {
+      // Allow offline exam taking if network temporarily drops
+      return { ok: true, offlineFallback: true, error: err.message };
+    }
+  }
+
+  async function verifyAdminPin(pin) {
+    const settings = await getSettings();
+    if (!isCloudConfigured(settings)) {
+      const expected = settings.adminPin || "admin123";
+      return { ok: pin === expected };
+    }
+    try {
+      const url = settings.supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/verify_admin_pin";
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: baseHeaders(settings, {
+          "Content-Type": "application/json",
+          "x-admin-pin": pin
+        }),
+        body: "{}"
+      });
+      if (!resp.ok) return { ok: false, error: `HTTP ${resp.status}` };
+      const valid = await resp.json();
+      return { ok: valid === true };
+    } catch (err) {
+      return { ok: false, error: err.message || String(err) };
+    }
+  }
+
+  // Save attempt locally AND push to Supabase
   async function saveAttempt(attempt, authHeaders = {}) {
     const db = await openDB();
     const tr = db.transaction(STORE_ATTEMPTS, "readwrite");
@@ -97,44 +153,24 @@
       try {
         const baseUrl = settings.supabaseUrl.replace(/\/$/, "");
         const isAdminUpdate = Boolean(authHeaders.adminPin);
-        const headers = {
+        const headers = baseHeaders(settings, {
           "Content-Type": "application/json",
-          apikey: settings.supabaseAnonKey,
-          Authorization: "Bearer " + settings.supabaseAnonKey
-        };
+          Prefer: isAdminUpdate ? "resolution=merge-duplicates,return=minimal" : "return=minimal"
+        });
         if (authHeaders.accessCode) headers["x-access-code"] = authHeaders.accessCode;
         if (authHeaders.adminPin) headers["x-admin-pin"] = authHeaders.adminPin;
 
-        let resp;
-        if (isAdminUpdate) {
-          // Upsert when admin saves grading
-          headers["Prefer"] = "resolution=merge-duplicates";
-          resp = await fetch(baseUrl + "/rest/v1/tcc_attempts", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-              id: attempt.id,
-              student_name: attempt.studentName,
-              preset_name: attempt.presetName,
-              created_at: attempt.createdAt,
-              payload: attempt
-            })
-          });
-        } else {
-          // Student insert
-          headers["Prefer"] = "return=minimal";
-          resp = await fetch(baseUrl + "/rest/v1/tcc_attempts", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-              id: attempt.id,
-              student_name: attempt.studentName,
-              preset_name: attempt.presetName,
-              created_at: attempt.createdAt,
-              payload: attempt
-            })
-          });
-        }
+        const resp = await fetch(baseUrl + "/rest/v1/tcc_attempts", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            id: attempt.id,
+            student_name: attempt.studentName,
+            preset_name: attempt.presetName,
+            created_at: attempt.createdAt,
+            payload: attempt
+          })
+        });
 
         if (!resp.ok) {
           const txt = await resp.text();
@@ -166,11 +202,10 @@
         const url =
           settings.supabaseUrl.replace(/\/$/, "") +
           "/rest/v1/tcc_attempts?select=payload&order=created_at.desc";
-        const headers = {
-          apikey: settings.supabaseAnonKey,
-          Authorization: "Bearer " + settings.supabaseAnonKey
-        };
-        if (adminPin) headers["x-admin-pin"] = adminPin;
+        const headers = baseHeaders(
+          settings,
+          adminPin ? { "x-admin-pin": adminPin } : {}
+        );
 
         const resp = await fetch(url, { headers });
         if (resp.ok) {
@@ -183,7 +218,6 @@
               const existing = map.get(row.payload.id);
               if (!existing || (row.payload.updatedAt || 0) >= (existing.updatedAt || 0)) {
                 map.set(row.payload.id, row.payload);
-                // Cache locally too
                 const cacheTx = db.transaction(STORE_ATTEMPTS, "readwrite");
                 cacheTx.objectStore(STORE_ATTEMPTS).put(row.payload);
               }
@@ -225,12 +259,10 @@
           settings.supabaseUrl.replace(/\/$/, "") +
           "/rest/v1/tcc_attempts?id=eq." +
           encodeURIComponent(id);
-        const headers = {
-          apikey: settings.supabaseAnonKey,
-          Authorization: "Bearer " + settings.supabaseAnonKey
-        };
-        if (adminPin) headers["x-admin-pin"] = adminPin;
-        await fetch(url, { method: "DELETE", headers });
+        await fetch(url, {
+          method: "DELETE",
+          headers: baseHeaders(settings, adminPin ? { "x-admin-pin": adminPin } : {})
+        });
       } catch (e) {
         console.warn("Supabase delete failed:", e);
       }
@@ -241,20 +273,68 @@
   async function getCustomQuestions() {
     const db = await openDB();
     const tr = db.transaction(STORE_QUESTIONS, "readonly");
-    return reqToPromise(tr.objectStore(STORE_QUESTIONS).getAll());
+    const local = await reqToPromise(tr.objectStore(STORE_QUESTIONS).getAll());
+
+    const settings = await getSettings();
+    if (isCloudConfigured(settings)) {
+      try {
+        const url =
+          settings.supabaseUrl.replace(/\/$/, "") +
+          "/rest/v1/tcc_custom_questions?select=payload";
+        const resp = await fetch(url, { headers: baseHeaders(settings) });
+        if (resp.ok) {
+          const rows = await resp.json();
+          const map = new Map();
+          for (const q of local) map.set(q.id, q);
+          for (const row of rows) {
+            if (row.payload && row.payload.id) {
+              map.set(row.payload.id, row.payload);
+              const cacheTx = db.transaction(STORE_QUESTIONS, "readwrite");
+              cacheTx.objectStore(STORE_QUESTIONS).put(row.payload);
+            }
+          }
+          return Array.from(map.values());
+        }
+      } catch (e) {
+        console.warn("Custom questions cloud fetch fallback to local:", e);
+      }
+    }
+    return local;
   }
 
-  async function saveCustomQuestion(q) {
+  async function saveCustomQuestion(q, adminPin = "") {
     const db = await openDB();
     const tr = db.transaction(STORE_QUESTIONS, "readwrite");
     tr.objectStore(STORE_QUESTIONS).put(q);
-    return new Promise((res, rej) => {
+    await new Promise((res, rej) => {
       tr.oncomplete = () => res(true);
       tr.onerror = () => rej(tr.error);
     });
+
+    const settings = await getSettings();
+    if (isCloudConfigured(settings) && adminPin) {
+      try {
+        const url = settings.supabaseUrl.replace(/\/$/, "") + "/rest/v1/tcc_custom_questions";
+        await fetch(url, {
+          method: "POST",
+          headers: baseHeaders(settings, {
+            "Content-Type": "application/json",
+            Prefer: "resolution=merge-duplicates,return=minimal",
+            "x-admin-pin": adminPin
+          }),
+          body: JSON.stringify({
+            id: q.id,
+            updated_at: Date.now(),
+            payload: q
+          })
+        });
+      } catch (e) {
+        console.warn("Custom question cloud sync failed:", e);
+      }
+    }
+    return true;
   }
 
-  // Compress mobile camera photos (~120-200KB each) so free 500MB Supabase holds thousands of exams
   function compressImage(file, maxWidth = 1350, quality = 0.76) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -297,6 +377,8 @@
     getSettings,
     saveSetting,
     isCloudConfigured,
+    verifyAccessCode,
+    verifyAdminPin,
     saveAttempt,
     getAllAttempts,
     deleteAttempt,

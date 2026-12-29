@@ -46,7 +46,7 @@
 
       <div id="accessCodeGroup" class="form-group">
         <label class="field-label" for="accessCodeInput">Mã phòng thi (chống bot spam)</label>
-        <input type="text" id="accessCodeInput" placeholder="Nhập mã phòng (mặc định: TOAN2026)" maxlength="40" autocomplete="off" />
+        <input type="text" id="accessCodeInput" placeholder="Nhập mã phòng do chủ phòng cấp..." maxlength="40" autocomplete="off" />
       </div>
 
       <!-- Lightweight anti-bot honeypot + quick arithmetic check -->
@@ -412,7 +412,7 @@
         });
       }
 
-      function onStartWarmup() {
+      async function onStartWarmup() {
         // Honeypot check
         if (el("websiteHp").value.trim() !== "") return;
 
@@ -430,6 +430,13 @@
           return;
         }
 
+        const ans = Number(el("humanCheckInput").value);
+        if (ans !== humanA + humanB) {
+          showToast("Kết quả phép cộng chống bot chưa đúng!");
+          el("humanCheckInput").focus();
+          return;
+        }
+
         if (settings.requireAccessCode) {
           const code = el("accessCodeInput").value.trim();
           if (!code) {
@@ -437,20 +444,15 @@
             el("accessCodeInput").focus();
             return;
           }
-          // When offline (no Supabase RLS), check against local setting
-          if (!window.TCC_DB.isCloudConfigured(settings) && code !== settings.accessCode) {
+          el("btnStartWarmup").disabled = true;
+          const check = await window.TCC_DB.verifyAccessCode(code);
+          el("btnStartWarmup").disabled = false;
+          if (!check.ok) {
             showToast("Mã phòng thi chưa đúng!");
             el("accessCodeInput").focus();
             return;
           }
           state.accessCodeUsed = code;
-        }
-
-        const ans = Number(el("humanCheckInput").value);
-        if (ans !== humanA + humanB) {
-          showToast("Kết quả phép cộng chống bot chưa đúng!");
-          el("humanCheckInput").focus();
-          return;
         }
 
         const presetId = el("examPreset").value;

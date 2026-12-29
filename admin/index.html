@@ -28,7 +28,6 @@
       <h2>Đăng nhập /admin</h2>
       <p class="muted" style="margin-bottom:14px;">
         Nhập mã PIN quản trị để xem bài làm, đáp án chi tiết và chấm điểm.
-        (Mặc định lần đầu: <code>admin123</code> — có thể đổi trong Cài đặt / RLS).
       </p>
       <div class="form-group">
         <label class="field-label" for="adminPinInput">Admin PIN</label>
@@ -284,14 +283,16 @@
           return;
         }
 
-        // If cloud is configured, verify against cloud or local setting
-        if (!window.TCC_DB.isCloudConfigured(settings) && pin !== settings.adminPin) {
+        el("btnUnlockAdmin").disabled = true;
+        const check = await window.TCC_DB.verifyAdminPin(pin);
+        el("btnUnlockAdmin").disabled = false;
+        if (!check.ok) {
           failedPinCount += 1;
           if (failedPinCount >= 5) {
             lockUntilTs = Date.now() + 15000;
             failedPinCount = 0;
           }
-          showToast("Sai mã PIN!");
+          showToast(check.error ? "Lỗi xác thực Cloud: " + check.error : "Sai mã PIN!");
           return;
         }
 
@@ -763,15 +764,18 @@ with check (
           return;
         }
 
-        await window.TCC_DB.saveCustomQuestion({
-          id,
-          topic,
-          title,
-          expectedMinutes,
-          prompt,
-          answer,
-          reason
-        });
+        await window.TCC_DB.saveCustomQuestion(
+          {
+            id,
+            topic,
+            title,
+            expectedMinutes,
+            prompt,
+            answer,
+            reason
+          },
+          activeAdminPin
+        );
 
         showToast("Đã lưu câu hỏi " + id + "!");
         await renderQuestionBank();
