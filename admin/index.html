@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin — Chấm Bài &amp; Phân Tích Thời Gian (Toán Cao Cấp)</title>
+  <title>Góc Soi Nháp &amp; Chấm Bài (/admin)</title>
   <link rel="stylesheet" href="../shared/styles.css?v=20261229-4" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -13,7 +13,7 @@
   <header class="topbar">
     <div class="topbar-inner topbar-wide">
       <div class="brand">
-        <span>/admin — Chấm Bài Toán Cao Cấp</span>
+        <span>/admin — Trạm Soi Nháp &amp; Chấm Điểm</span>
         <span id="dbStatusBadge" class="pill">Local DB</span>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
@@ -25,15 +25,15 @@
   <main class="container container-wide">
     <!-- ADMIN PIN GATE -->
     <section id="adminLockScreen" class="card" style="max-width:460px; margin: 32px auto;">
-      <h2>Đăng nhập /admin</h2>
+      <h2>Cổng /admin :b</h2>
       <p class="muted" style="margin-bottom:14px;">
-        Nhập mã PIN quản trị để xem bài làm, đáp án chi tiết và chấm điểm.
+        Gõ PIN vô để soi ảnh nháp, check thời gian từng câu và chấm điểm.
       </p>
       <div class="form-group">
-        <label class="field-label" for="adminPinInput">Admin PIN</label>
-        <input type="password" id="adminPinInput" placeholder="Nhập PIN..." autocomplete="current-password" />
+        <label class="field-label" for="adminPinInput">PIN của bro</label>
+        <input type="password" id="adminPinInput" placeholder="Gõ PIN vô..." autocomplete="current-password" />
       </div>
-      <button id="btnUnlockAdmin" class="btn btn-primary btn-block">Mở bảng chấm bài</button>
+      <button id="btnUnlockAdmin" class="btn btn-primary btn-block">Mở sổ chấm bài</button>
     </section>
 
     <!-- MAIN ADMIN DASHBOARD -->
@@ -423,7 +423,7 @@ with check (
           }
           await window.TCC_DB.saveAttempt(data, { adminPin: activeAdminPin });
           selectedAttemptId = data.id;
-          showToast("Đã nhập bài làm của " + (data.studentName || "thí sinh") + "!");
+          showToast("Đã nạp bài của " + (data.studentName || "khứa này") + "!");
           await loadAttempts();
         } catch (err) {
           showToast("Lỗi đọc file JSON: " + err.message);
@@ -513,26 +513,26 @@ with check (
         const expSec = (expectedMin || 18) * 60;
         const ratio = spentSec / expSec;
         if (spentSec === 0) {
-          return { label: "Bỏ qua / 00:00", cls: "pill-danger", tip: "Chưa dành thời gian làm câu này." };
+          return { label: "Skip / 00:00", cls: "pill-danger", tip: "Chưa đụng vô câu này luôn." };
         }
         if (ratio <= 1.0) {
           return {
-            label: `Tốc độ Tốt (${formatTime(spentSec)} / ${expectedMin}p)`,
+            label: `Ngon lành (${formatTime(spentSec)} / ${expectedMin}p)`,
             cls: "pill-success",
-            tip: "Nằm trong ngân sách thời gian chuẩn của đề 90 phút."
+            tip: "Tốc độ ổn áp, nằm gọn trong khung 90p."
           };
         }
         if (ratio <= 1.25) {
           return {
-            label: `Hơi sát giờ (${formatTime(spentSec)} / ${expectedMin}p)`,
+            label: `Hơi cấn giờ (${formatTime(spentSec)} / ${expectedMin}p)`,
             cls: "pill-warn",
-            tip: "Lố nhẹ so với dự kiến (~1–4 phút), cần rút gọn bước biến đổi."
+            tip: "Lố nhẹ 1–4p, coi thử bước biến đổi nào hơi rườm rà thì gọt bớt."
           };
         }
         return {
-          label: `Quá chậm (${formatTime(spentSec)} / ${expectedMin}p)`,
+          label: `Ngâm hơi lâu (${formatTime(spentSec)} / ${expectedMin}p)`,
           cls: "pill-danger",
-          tip: "Ngốn quá nhiều thời gian, dễ làm hụt giờ các câu sau — hãy soi kỹ ảnh nháp xem kẹt ở bước nào!"
+          tip: "Đốt hơi nhiều giờ ở câu này, dễ cháy giờ mấy câu cuối — zoom ảnh nháp lên coi kẹt khúc nào!"
         };
       }
 

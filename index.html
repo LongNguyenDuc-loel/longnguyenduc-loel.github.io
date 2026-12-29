@@ -38,14 +38,14 @@
       </div>
 
       <div class="form-group">
-        <label class="field-label" for="examPreset">Chọn đề luyện tập</label>
+        <label class="field-label" for="examPreset">Chọn đề muốn chiến</label>
         <select id="examPreset"></select>
         <div id="presetDesc" class="muted" style="margin-top: 6px; font-size: 0.84rem;"></div>
       </div>
 
       <div id="accessCodeGroup" class="form-group">
-        <label class="field-label" for="accessCodeInput">Mã phòng thi (chống bot spam)</label>
-        <input type="text" id="accessCodeInput" placeholder="Nhập mã phòng do chủ phòng cấp..." maxlength="40" autocomplete="off" />
+        <label class="field-label" for="accessCodeInput">Pass vào phòng (chống bot phá)</label>
+        <input type="text" id="accessCodeInput" placeholder="Pass tui đưa á..." maxlength="40" autocomplete="off" />
       </div>
 
       <!-- Lightweight anti-bot honeypot + quick arithmetic check -->
@@ -54,12 +54,12 @@
       </div>
 
       <div class="form-group">
-        <label class="field-label" for="humanCheckInput" id="humanCheckLabel">Xác nhận không phải bot: 3 + 4 = ?</label>
-        <input type="number" id="humanCheckInput" inputmode="numeric" placeholder="Nhập kết quả" />
+        <label class="field-label" for="humanCheckInput" id="humanCheckLabel">Check xem phải bot ko: 3 + 4 = ?</label>
+        <input type="number" id="humanCheckInput" inputmode="numeric" placeholder="Gõ số vô" />
       </div>
 
       <button id="btnStartWarmup" class="btn btn-primary btn-block" style="margin-top: 8px; font-size: 1.05rem;">
-        Bắt đầu (1 phút chuẩn bị &rarr; 90 phút làm bài)
+        Vô việc luôn (1p thở &rarr; 90p cày đề)
       </button>
 
       <div style="margin-top: 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -104,32 +104,32 @@
           <input type="checkbox" id="pauseCheckbox" />
           <div>
             <div id="unlockTitle" style="font-weight:700; font-size:0.98rem;">
-              Đã giải xong trên giấy — Dừng đồng hồ 90 phút để nhập đáp án &amp; tải ảnh bài làm
+              Giải xong trên giấy r — Dừng đồng hồ 90p để gõ đáp án &amp; chụp ảnh nháp
             </div>
             <div class="muted" style="font-size:0.84rem; margin-top:2px;">
-              Khi chưa tick ô này, đồng hồ 90 phút vẫn chạy và ô đáp án / tải ảnh sẽ bị khóa.
+              Chưa tick ô này thì đồng hồ vẫn chạy và ô đáp án / úp ảnh bị khóa nha :b
             </div>
           </div>
         </label>
 
         <!-- LOCKED ANSWER TEXTBOX -->
         <div class="form-group">
-          <label class="field-label" for="answerText">Đáp số cuối cùng / Tóm tắt hướng giải</label>
+          <label class="field-label" for="answerText">Đáp số chốt / ghi chú nhanh</label>
           <div id="answerLockWrap" class="locked-wrapper is-locked">
-            <div id="answerOverlay" class="locked-overlay" title="Tick vào ô dừng đồng hồ ở trên trước"></div>
+            <div id="answerOverlay" class="locked-overlay" title="Tick ô dừng đồng hồ ở trên trước đã!"></div>
             <textarea
               id="answerText"
               disabled
-              placeholder="Nhập đáp số của bạn (VD: x1 = 3 - 13a, m != 4 và m != 6, cực đại tại (0;0)...)"
+              placeholder="Giải nnao viết vô đây  (VD: x1 = 3 - 13a, m != 4 và m != 6, cực đại tại (0;0)...)"
             ></textarea>
           </div>
         </div>
 
         <!-- LOCKED FILE / CAMERA UPLOAD -->
         <div class="form-group">
-          <label class="field-label">Ảnh chụp bài giải trên giấy (có thể chụp nhiều trang)</label>
+          <label class="field-label">Ảnh chụp giấy nháp / bài giải (chụp mấy tờ cũng đc)</label>
           <div id="uploadLockWrap" class="locked-wrapper is-locked">
-            <div id="uploadOverlay" class="locked-overlay" title="Tick vào ô dừng đồng hồ ở trên trước"></div>
+            <div id="uploadOverlay" class="locked-overlay" title="Tick ô dừng đồng hồ ở trên trước đã!"></div>
             <div class="upload-zone">
               <input
                 type="file"
@@ -141,11 +141,11 @@
               />
               <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
                 <button type="button" id="btnPickImage" class="btn btn-secondary btn-sm" disabled>
-                  Chụp ảnh / Chọn ảnh bài làm
+                  Chụp bài / Chọn ảnh từ máy
                 </button>
               </div>
               <p class="muted" style="font-size:0.82rem; margin-top:8px;">
-                Hỗ trợ chụp trực tiếp bằng camera điện thoại hoặc tải ảnh chụp màn hình.
+                Bấm trên đt là mở cam chụp thẳng tờ giấy giải luôn cho lẹ.
               </p>
             </div>
           </div>
@@ -155,10 +155,10 @@
         <!-- NAVIGATION -->
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:20px; flex-wrap:wrap;">
           <button type="button" id="btnPrevQ" class="btn btn-secondary btn-sm">
-            &larr; Câu trước
+            &larr; Quay lại câu trước
           </button>
           <button type="button" id="btnNextQ" class="btn btn-primary">
-            Lưu &amp; Sang câu tiếp theo &rarr;
+            Lưu &amp; Qua câu tiếp &rarr;
           </button>
         </div>
       </div>
@@ -166,21 +166,18 @@
 
     <!-- SCREEN 4: COMPLETED SUMMARY -->
     <section id="screenDone" class="card hidden">
-      <span class="pill pill-success">Hoàn thành bài thi</span>
-      <h1 style="margin-top:10px;">Đã lưu bài làm thành công!</h1>
+      <span class="pill pill-success">Xong kèo</span>
+      <h1 style="margin-top:10px;">Nộp bài xong xuôi r nha :D</h1>
       <p id="doneSyncStatus" class="muted" style="margin-bottom:16px;"></p>
 
       <div id="doneSummaryBox" class="math-box" style="font-size:0.94rem;"></div>
 
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
         <button id="btnDownloadAttempt" class="btn btn-primary">
-          Tải file bài làm (.json) gửi chấm điểm
+          Tải file dự phòng (.json)
         </button>
-        <a href="./admin/" class="btn btn-secondary">
-          Xem trong /admin
-        </a>
         <button id="btnRestart" class="btn btn-secondary">
-          Làm đề khác
+          Chiến thêm đề nữa
         </button>
       </div>
     </section>
@@ -281,12 +278,12 @@
           el("accessCodeGroup").classList.add("hidden");
         }
 
-        el("humanCheckLabel").textContent = `Xác nhận không phải bot: ${humanA} + ${humanB} = ?`;
+        el("humanCheckLabel").textContent = `Check xem phải bot ko: ${humanA} + ${humanB} = ?`;
 
         const cloudReady = window.TCC_DB.isCloudConfigured(settings);
         el("cloudStatusHint").textContent = cloudReady
-          ? "DB Cloud: Đã kết nối Supabase (tự động đồng bộ sang /admin)."
-          : "DB Local: Lưu trên trình duyệt + xuất file .json gửi chấm (có thể bật Supabase miễn phí trong /admin).";
+          ? "Đã nối thẳng lên DB Cloud r, nộp phát là bên kia thấy luôn :b"
+          : "Đang lưu tạm trên máy — xong nhớ tải file .json gửi qua nha.";
 
         bindEvents();
       }
@@ -298,7 +295,7 @@
         void box.offsetWidth;
         box.classList.add("highlight-pulse");
         box.scrollIntoView({ behavior: "smooth", block: "center" });
-        showToast("Hãy tick vào ô 'Dừng đồng hồ 90 phút' trước khi nhập đáp án hoặc tải ảnh!");
+        showToast("Ê tick vô cái ô dừng đồng hồ ở trên trước mới gõ chữ / úp ảnh đc nha!");
       }
 
       function updateLockUI() {
@@ -416,20 +413,20 @@
         // Rate limit check
         const lastSubmit = Number(localStorage.getItem("tcc_last_submit_ts") || "0");
         if (Date.now() - lastSubmit < COOLDOWN_MS) {
-          showToast("Vui lòng đợi vài giây trước khi bắt đầu lượt mới.");
+          showToast("Từ từ thui, đợi vài giây r bấm lại :b");
           return;
         }
 
         const name = el("studentName").value.trim();
         if (!name) {
-          showToast("Vui lòng nhập tên / nickname của bạn!");
+          showToast("Điền cái tên vô đã êi!");
           el("studentName").focus();
           return;
         }
 
         const ans = Number(el("humanCheckInput").value);
         if (ans !== humanA + humanB) {
-          showToast("Kết quả phép cộng chống bot chưa đúng!");
+          showToast("Cộng nhẩm cũng sai nữa hả trời, tính lại đê :D");
           el("humanCheckInput").focus();
           return;
         }
@@ -437,7 +434,7 @@
         if (settings.requireAccessCode) {
           const code = el("accessCodeInput").value.trim();
           if (!code) {
-            showToast("Vui lòng nhập mã phòng thi!");
+            showToast("Chưa nhập pass vào phòng kìa!");
             el("accessCodeInput").focus();
             return;
           }
@@ -446,13 +443,13 @@
           try {
             check = await window.TCC_DB.verifyAccessCode(code);
           } catch (err) {
-            showToast("Lỗi kiểm tra mã phòng: " + err.message);
+            showToast("Lỗi check pass: " + err.message);
             return;
           } finally {
             el("btnStartWarmup").disabled = false;
           }
           if (!check.ok) {
-            showToast("Mã phòng thi chưa đúng!");
+            showToast("Sai pass r bro, hỏi lại tui đi!");
             el("accessCodeInput").focus();
             return;
           }
@@ -539,10 +536,10 @@
 
         el("btnPrevQ").disabled = index === 0;
         if (index === state.questions.length - 1) {
-          el("btnNextQ").textContent = "Nộp bài thi hoàn tất";
+          el("btnNextQ").textContent = "Chốt sổ nộp bài luôn";
           el("btnNextQ").className = "btn btn-success";
         } else {
-          el("btnNextQ").innerHTML = "Lưu &amp; Sang câu tiếp theo &rarr;";
+          el("btnNextQ").innerHTML = "Lưu &amp; Qua câu tiếp &rarr;";
           el("btnNextQ").className = "btn btn-primary";
         }
 
@@ -622,7 +619,7 @@
           const unanswered = state.responses.filter((r) => !r.answerText.trim() && r.images.length === 0).length;
           if (unanswered > 0) {
             const ok = confirm(
-              `Còn ${unanswered} câu chưa có đáp số hoặc ảnh chụp bài làm. Bạn vẫn muốn nộp bài chứ?`
+              `Còn ${unanswered} câu bỏ trắng chưa gõ chữ hay chụp ảnh gì hết. Chắc chắn nộp luôn ko?`
             );
             if (!ok) return;
           }
@@ -664,15 +661,15 @@
 
         if (res.cloudSynced) {
           el("doneSyncStatus").textContent =
-            "Đã đồng bộ trực tiếp lên Cloud DB (Supabase)! Chủ phòng có thể mở /admin để chấm ngay.";
+            "Đã bắn bài thẳng lên Supabase r nha! Nhắn tui vô /admin chấm cho :b";
         } else if (res.cloudConfigured && res.cloudError) {
           el("doneSyncStatus").textContent =
-            "Lưu trên thiết bị thành công, nhưng Cloud báo lỗi (" +
+            "Lưu trên máy r mà mạng/Cloud báo lỗi (" +
             res.cloudError +
-            "). Hãy bấm tải file .json bên dưới để gửi cho bạn mình nhé!";
+            "). Bấm nút tải file .json ở dưới quăng qua Mess/Zalo cho chắc cốp nha!";
         } else {
           el("doneSyncStatus").textContent =
-            "Đã lưu vào trình duyệt! Nếu bạn thi trên điện thoại khác máy chấm bài, hãy bấm 'Tải file bài làm (.json)' bên dưới rồi gửi qua Zalo/Messenger để import vào /admin.";
+            "Đã lưu trên máy! Bấm nút tải file .json ở dưới r quăng qua Zalo/Mess cho tui chấm nha.";
         }
 
         const rowsHtml = attempt.responses
@@ -681,18 +678,18 @@
             const diff = r.timeSpentSec - expSec;
             const tag =
               diff <= 0
-                ? `<span style="color:#4ade80;">Đạt tốc độ (${formatTime(r.timeSpentSec)} / ${r.expectedMinutes}p)</span>`
-                : `<span style="color:#f87171;">Quá giờ dự kiến (${formatTime(r.timeSpentSec)} / ${r.expectedMinutes}p)</span>`;
+                ? `<span style="color:#4ade80;">Ngon lành (${formatTime(r.timeSpentSec)} / ${r.expectedMinutes}p)</span>`
+                : `<span style="color:#f87171;">Hơi lố giờ (${formatTime(r.timeSpentSec)} / ${r.expectedMinutes}p)</span>`;
             return `<div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
-              <strong>Câu ${i + 1} (${r.questionId}):</strong> ${tag} — Ảnh đính kèm: ${r.images.length}
+              <strong>Câu ${i + 1} (${r.questionId}):</strong> ${tag} — Ảnh nháp: ${r.images.length} tấm
             </div>`;
           })
           .join("");
 
         el("doneSummaryBox").innerHTML = `
           <div style="margin-bottom:8px;">
-            <strong>Thí sinh:</strong> ${escapeHtml(attempt.studentName)} &nbsp;|&nbsp;
-            <strong>Tổng thời gian giải:</strong> ${formatTime(totalTimeUsedSec)} / 90:00
+            <strong>Người làm:</strong> ${escapeHtml(attempt.studentName)} &nbsp;|&nbsp;
+            <strong>Tổng giờ cày:</strong> ${formatTime(totalTimeUsedSec)} / 90:00
           </div>
           ${rowsHtml}
         `;
