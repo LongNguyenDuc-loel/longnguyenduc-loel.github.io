@@ -282,8 +282,8 @@
 
         const cloudReady = window.TCC_DB.isCloudConfigured(settings);
         el("cloudStatusHint").textContent = cloudReady
-          ? "Đã nối thẳng lên DB Cloud r, nộp phát là bên kia thấy luôn :b"
-          : "Đang lưu tạm trên máy — xong nhớ tải file .json gửi qua nha.";
+          ? "ngon lành t thấy luôn"
+          : "nếu m thấy đong này thì là t làm hỏng mẹ r.";
 
         bindEvents();
       }
@@ -449,7 +449,7 @@
             el("btnStartWarmup").disabled = false;
           }
           if (!check.ok) {
-            showToast("Sai pass r bro, hỏi lại tui đi!");
+            showToast("loz này k đọc tin nhắn t chắc");
             el("accessCodeInput").focus();
             return;
           }
