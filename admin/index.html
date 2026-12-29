@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Chấm Bài &amp; Phân Tích Thời Gian (Toán Cao Cấp)</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner topbar-wide">
+      <div class="brand">
+        <span>/admin — Chấm Bài Toán Cao Cấp</span>
+        <span id="dbStatusBadge" class="pill">Local DB</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a href="../" class="btn btn-secondary btn-sm">&larr; Về trang thi (/)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-wide">
+    <!-- ADMIN PIN GATE -->
+    <section id="adminLockScreen" class="card" style="max-width:460px; margin: 32px auto;">
+      <h2>Đăng nhập /admin</h2>
+      <p class="muted" style="margin-bottom:14px;">
+        Nhập mã PIN quản trị để xem bài làm, đáp án chi tiết và chấm điểm.
+        (Mặc định lần đầu: <code>admin123</code> — có thể đổi trong Cài đặt / RLS).
+      </p>
+      <div class="form-group">
+        <label class="field-label" for="adminPinInput">Admin PIN</label>
+        <input type="password" id="adminPinInput" placeholder="Nhập PIN..." autocomplete="current-password" />
+      </div>
+      <button id="btnUnlockAdmin" class="btn btn-primary btn-block">Mở bảng chấm bài</button>
+    </section>
+
+    <!-- MAIN ADMIN DASHBOARD -->
+    <div id="adminApp" class="hidden">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabAttempts">Bài làm &amp; Chấm điểm</button>
+        <button class="tab-btn" data-tab="tabBank">Ngân hàng câu hỏi</button>
+        <button class="tab-btn" data-tab="tabSettings">DB Free (Supabase) &amp; Chống Bot</button>
+      </div>
+
+      <!-- TAB 1: ATTEMPTS & GRADING -->
+      <section id="tabAttempts">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="margin-bottom:2px;">Danh sách lượt làm bài</h2>
+            <p class="muted" id="attemptsSubtitle">Chọn một lượt làm bài để xem thời gian từng câu, ảnh chụp nháp và chấm điểm.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="file" id="importJsonFile" accept=".json,application/json" class="hidden" />
+            <button id="btnImportJson" class="btn btn-secondary btn-sm">Nhập file .json bài làm</button>
+            <button id="btnRefreshAttempts" class="btn btn-primary btn-sm">Làm mới dữ liệu</button>
+          </div>
+        </div>
+
+        <div id="attemptsList"></div>
+
+        <!-- SELECTED ATTEMPT DETAIL -->
+        <div id="attemptDetail" class="hidden"></div>
+      </section>
+
+      <!-- TAB 2: QUESTION BANK -->
+      <section id="tabBank" class="hidden">
+        <div class="card">
+          <h2>Thêm / Cập nhật câu hỏi trong Ngân hàng</h2>
+          <p class="muted" style="margin-bottom:14px;">
+            Hỗ trợ công thức LaTeX kẹp giữa <code>$...$</code> hoặc <code>$$...$$</code>.
+          </p>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="field-label" for="qbId">Mã câu (VD: OT45, CUSTOM_1)</label>
+              <input type="text" id="qbId" placeholder="VD: CUSTOM_1" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="qbTopic">Dạng / Chủ đề</label>
+              <select id="qbTopic">
+                <option value="Hệ phương trình tuyến tính">Hệ phương trình tuyến tính</option>
+                <option value="Ma trận khả nghịch & Định thức">Ma trận khả nghịch &amp; Định thức</option>
+                <option value="Cực trị hàm hai biến">Cực trị hàm hai biến</option>
+                <option value="Tích phân xác định">Tích phân xác định</option>
+                <option value="Phương trình vi phân">Phương trình vi phân</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="field-label" for="qbTitle">Tiêu đề ngắn</label>
+              <input type="text" id="qbTitle" placeholder="VD: Giải PTVP tuyến tính cấp 1" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="qbMinutes">Thời gian dự kiến (phút)</label>
+              <input type="number" id="qbMinutes" value="18" min="1" max="90" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="qbPrompt">Đề bài (LaTeX)</label>
+            <textarea id="qbPrompt" placeholder="VD: Tính tích phân $$\int_0^1 x e^{x^2} dx$$"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="qbAnswer">Đáp số chuẩn (Actual Answer)</label>
+            <textarea id="qbAnswer" style="min-height:70px;" placeholder="VD: $\frac{e - 1}{2}$"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="qbReason">Lý do / Phương pháp giải chi tiết (Reason for grading)</label>
+            <textarea id="qbReason" style="min-height:80px;" placeholder="VD: Đặt $t = x^2 \Rightarrow dt = 2x dx$..."></textarea>
+          </div>
+          <button id="btnSaveQuestion" class="btn btn-primary">Lưu vào Ngân hàng câu hỏi</button>
+        </div>
+
+        <div id="bankList"></div>
+      </section>
+
+      <!-- TAB 3: FREE CLOUD DB & ANTI-BOT SETTINGS -->
+      <section id="tabSettings" class="hidden">
+        <div class="card">
+          <h2>Kết nối Free Cloud DB (Supabase) cho GitHub Pages</h2>
+          <p class="muted" style="margin-bottom:14px;">
+            Vì GitHub Pages chỉ host file tĩnh, muốn bạn của bạn làm trên điện thoại mà máy bạn tự hiện bài trong <code>/admin</code> (không cần gửi file <code>.json</code> thủ công), cách tốt nhất &amp; <strong>miễn phí 100%</strong> là gắn <strong>Supabase Free Tier</strong> (500MB Postgres).
+          </p>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="field-label" for="setAccessCode">Mã phòng thi cho bạn bè (Access Code)</label>
+              <input type="text" id="setAccessCode" placeholder="TOAN2026" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="setAdminPin">Mã PIN trang /admin</label>
+              <input type="text" id="setAdminPin" placeholder="admin123" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="field-label" for="setSbUrl">Supabase Project URL</label>
+              <input type="text" id="setSbUrl" placeholder="https://xxxx.supabase.co" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="setSbKey">Supabase Anon Public Key</label>
+              <input type="text" id="setSbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI..." />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+            <button id="btnSaveSettings" class="btn btn-primary">Lưu cài đặt trên máy này</button>
+            <button id="btnCopyConfigJs" class="btn btn-secondary">Copy nội dung shared/config.js (để push GitHub)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>SQL tạo bảng + Chống Bot Raid (RLS Server-Side) trên Supabase</h3>
+          <p class="muted" style="margin-bottom:10px;">
+            Vào <strong>Supabase &rarr; SQL Editor &rarr; New Query</strong>, dán đoạn SQL dưới đây và bấm <strong>Run</strong>.
+            Policy này ép mọi lượt nộp bài phải gửi đúng header <code>x-access-code</code> (chặn bot spam vào DB dù lộ anon key) và chỉ ai có đúng <code>x-admin-pin</code> mới đọc/sửa/xóa được bài làm!
+          </p>
+          <pre id="sqlSnippetBox" class="math-box" style="font-size:0.84rem; white-space:pre-wrap; user-select:all;"></pre>
+          <button id="btnCopySql" class="btn btn-secondary btn-sm">Copy đoạn SQL</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="lightbox" class="lightbox">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Đóng">&times;</button>
+    <img id="lightboxImg" src="" alt="Screenshot bài làm" />
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/questions.js"></script>
+  <script src="../shared/db.js"></script>
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      let settings = null;
+      let activeAdminPin = "";
+      let attempts = [];
+      let selectedAttemptId = null;
+      let failedPinCount = 0;
+      let lockUntilTs = 0;
+
+      function showToast(msg) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function renderMathIn(container) {
+        if (window.renderMathInElement) {
+          window.renderMathInElement(container, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      async function init() {
+        settings = await window.TCC_DB.getSettings();
+        updateDbBadge(false);
+
+        el("btnUnlockAdmin").addEventListener("click", tryUnlock);
+        el("adminPinInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") tryUnlock();
+        });
+
+        // Tabs
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const target = btn.dataset.tab;
+            ["tabAttempts", "tabBank", "tabSettings"].forEach((id) => {
+              el(id).classList.toggle("hidden", id !== target);
+            });
+          });
+        });
+
+        el("btnRefreshAttempts").addEventListener("click", loadAttempts);
+        el("btnImportJson").addEventListener("click", () => el("importJsonFile").click());
+        el("importJsonFile").addEventListener("change", onImportJson);
+
+        el("btnSaveQuestion").addEventListener("click", onSaveQuestion);
+        el("btnSaveSettings").addEventListener("click", onSaveSettings);
+        el("btnCopyConfigJs").addEventListener("click", onCopyConfigJs);
+        el("btnCopySql").addEventListener("click", () => {
+          navigator.clipboard.writeText(el("sqlSnippetBox").textContent);
+          showToast("Đã copy SQL!");
+        });
+
+        el("lightboxClose").addEventListener("click", () => el("lightbox").classList.remove("open"));
+        el("lightbox").addEventListener("click", (e) => {
+          if (e.target === el("lightbox")) el("lightbox").classList.remove("open");
+        });
+      }
+
+      function updateDbBadge(cloudOk) {
+        const badge = el("dbStatusBadge");
+        if (cloudOk) {
+          badge.textContent = "Supabase Cloud Connected";
+          badge.className = "pill pill-success";
+        } else if (window.TCC_DB.isCloudConfigured(settings)) {
+          badge.textContent = "Supabase Configured";
+          badge.className = "pill pill-warn";
+        } else {
+          badge.textContent = "Local DB + JSON Import";
+          badge.className = "pill";
+        }
+      }
+
+      async function tryUnlock() {
+        if (Date.now() < lockUntilTs) {
+          showToast("Thử sai quá nhiều lần. Đợi 15 giây nhé!");
+          return;
+        }
+        const pin = el("adminPinInput").value.trim();
+        if (!pin) {
+          showToast("Vui lòng nhập PIN!");
+          return;
+        }
+
+        // If cloud is configured, verify against cloud or local setting
+        if (!window.TCC_DB.isCloudConfigured(settings) && pin !== settings.adminPin) {
+          failedPinCount += 1;
+          if (failedPinCount >= 5) {
+            lockUntilTs = Date.now() + 15000;
+            failedPinCount = 0;
+          }
+          showToast("Sai mã PIN!");
+          return;
+        }
+
+        activeAdminPin = pin;
+        el("adminLockScreen").classList.add("hidden");
+        el("adminApp").classList.remove("hidden");
+
+        populateSettingsTab();
+        await loadAttempts();
+        await renderQuestionBank();
+      }
+
+      function populateSettingsTab() {
+        el("setAccessCode").value = settings.accessCode || "TOAN2026";
+        el("setAdminPin").value = settings.adminPin || "admin123";
+        el("setSbUrl").value = settings.supabaseUrl || "";
+        el("setSbKey").value = settings.supabaseAnonKey || "";
+        refreshSqlSnippet();
+      }
+
+      function refreshSqlSnippet() {
+        const code = (el("setAccessCode").value.trim() || "TOAN2026").replace(/'/g, "''");
+        const pin = (el("setAdminPin").value.trim() || "admin123").replace(/'/g, "''");
+        el("sqlSnippetBox").textContent = `-- 1. Tạo bảng lưu kết quả thi Toán Cao Cấp
+create table if not exists public.tcc_attempts (
+  id text primary key,
+  student_name text not null,
+  preset_name text,
+  created_at bigint not null,
+  payload jsonb not null
+);
+
+-- 2. Bật Row-Level Security (Chống bot spam & bảo vệ bài làm)
+alter table public.tcc_attempts enable row level security;
+
+drop policy if exists "student_insert_with_code" on public.tcc_attempts;
+create policy "student_insert_with_code"
+on public.tcc_attempts for insert
+to anon
+with check (
+  (current_setting('request.headers', true)::json->>'x-access-code') = '${code}'
+  or (current_setting('request.headers', true)::json->>'x-admin-pin') = '${pin}'
+);
+
+drop policy if exists "admin_full_access" on public.tcc_attempts;
+create policy "admin_full_access"
+on public.tcc_attempts for all
+to anon
+using (
+  (current_setting('request.headers', true)::json->>'x-admin-pin') = '${pin}'
+)
+with check (
+  (current_setting('request.headers', true)::json->>'x-admin-pin') = '${pin}'
+);`;
+      }
+
+      async function onSaveSettings() {
+        const ac = el("setAccessCode").value.trim() || "TOAN2026";
+        const pin = el("setAdminPin").value.trim() || "admin123";
+        const url = el("setSbUrl").value.trim();
+        const key = el("setSbKey").value.trim();
+
+        await window.TCC_DB.saveSetting("accessCode", ac);
+        await window.TCC_DB.saveSetting("adminPin", pin);
+        await window.TCC_DB.saveSetting("supabaseUrl", url);
+        await window.TCC_DB.saveSetting("supabaseAnonKey", key);
+
+        settings = await window.TCC_DB.getSettings();
+        activeAdminPin = pin;
+        refreshSqlSnippet();
+        showToast("Đã lưu cài đặt!");
+        await loadAttempts();
+      }
+
+      function onCopyConfigJs() {
+        const url = el("setSbUrl").value.trim();
+        const key = el("setSbKey").value.trim();
+        const content = `window.TCC_CLOUD_CONFIG = {
+  supabaseUrl: "${url}",
+  supabaseAnonKey: "${key}",
+  requireAccessCode: true,
+  offlineAccessCodeHint: "Hỏi chủ phòng để lấy mã vào thi"
+};\n`;
+        navigator.clipboard.writeText(content);
+        showToast("Đã copy nội dung shared/config.js! Dán vào file và git push là xong.");
+      }
+
+      async function loadAttempts() {
+        const res = await window.TCC_DB.getAllAttempts(activeAdminPin);
+        attempts = res.attempts;
+        updateDbBadge(res.cloudConnected);
+        if (res.cloudError && window.TCC_DB.isCloudConfigured(settings)) {
+          showToast("Cloud báo lỗi (kiểm tra PIN hoặc RLS): " + res.cloudError);
+        }
+        renderAttemptsList();
+        if (selectedAttemptId) {
+          const found = attempts.find((a) => a.id === selectedAttemptId);
+          if (found) renderAttemptDetail(found);
+          else el("attemptDetail").classList.add("hidden");
+        }
+      }
+
+      async function onImportJson(e) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          if (!data || !data.id || !Array.isArray(data.responses)) {
+            showToast("File .json không đúng định dạng bài làm!");
+            return;
+          }
+          await window.TCC_DB.saveAttempt(data, { adminPin: activeAdminPin });
+          selectedAttemptId = data.id;
+          showToast("Đã nhập bài làm của " + (data.studentName || "thí sinh") + "!");
+          await loadAttempts();
+        } catch (err) {
+          showToast("Lỗi đọc file JSON: " + err.message);
+        } finally {
+          e.target.value = "";
+        }
+      }
+
+      function calcTotalScore(attempt) {
+        let sum = 0;
+        let gradedCount = 0;
+        for (const r of attempt.responses || []) {
+          if (r.gradeScore !== null && r.gradeScore !== undefined && r.gradeScore !== "") {
+            sum += Number(r.gradeScore) || 0;
+            gradedCount += 1;
+          }
+        }
+        return { sum: Math.round(sum * 100) / 100, gradedCount };
+      }
+
+      function renderAttemptsList() {
+        const box = el("attemptsList");
+        if (!attempts.length) {
+          box.innerHTML = `
+            <div class="card" style="text-align:center; padding:32px 16px;">
+              <h3>Chưa có lượt nộp bài nào</h3>
+              <p class="muted" style="margin-top:6px;">
+                Hãy mở trang <a href="../">/</a> làm thử 1 đề, hoặc bấm <strong>Nhập file .json bài làm</strong> ở góc trên, hoặc kết nối Supabase trong tab <strong>DB Free</strong>.
+              </p>
+            </div>`;
+          return;
+        }
+
+        box.innerHTML = attempts
+          .map((a) => {
+            const dateStr = new Date(a.createdAt || Date.now()).toLocaleString("vi-VN");
+            const { sum, gradedCount } = calcTotalScore(a);
+            const scoreBadge =
+              gradedCount > 0
+                ? `<span class="pill pill-success">Điểm: ${sum} / 10 (${gradedCount}/${a.responses.length} câu)</span>`
+                : `<span class="pill pill-warn">Chưa chấm</span>`;
+            const isSelected = a.id === selectedAttemptId;
+            return `
+              <div class="card" style="cursor:pointer; border-color:${isSelected ? "var(--accent)" : "var(--border)"};" data-attempt-id="${escapeHtml(a.id)}">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <div>
+                    <strong style="font-size:1.06rem;">${escapeHtml(a.studentName)}</strong>
+                    <span class="muted" style="margin-left:8px;">${escapeHtml(a.presetName || "")}</span>
+                    <div class="muted" style="font-size:0.82rem; margin-top:2px;">
+                      Nộp lúc: ${escapeHtml(dateStr)} &nbsp;|&nbsp; Tổng thời gian giải: <strong>${formatTime(a.totalTimeUsedSec)} / 90:00</strong>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:8px; align-items:center;">
+                    ${scoreBadge}
+                    <button type="button" class="btn btn-danger btn-sm" data-del-id="${escapeHtml(a.id)}">Xóa</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        box.querySelectorAll("[data-attempt-id]").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            if (e.target.closest("[data-del-id]")) return;
+            selectedAttemptId = card.dataset.attemptId;
+            renderAttemptsList();
+            const found = attempts.find((x) => x.id === selectedAttemptId);
+            if (found) renderAttemptDetail(found);
+          });
+        });
+
+        box.querySelectorAll("[data-del-id]").forEach((btn) => {
+          btn.addEventListener("click", async (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.delId;
+            if (!confirm("Xóa vĩnh viễn lượt làm bài này?")) return;
+            await window.TCC_DB.deleteAttempt(id, activeAdminPin);
+            if (selectedAttemptId === id) selectedAttemptId = null;
+            showToast("Đã xóa bài làm.");
+            await loadAttempts();
+          });
+        });
+      }
+
+      function getTimeEvaluation(spentSec, expectedMin) {
+        const expSec = (expectedMin || 18) * 60;
+        const ratio = spentSec / expSec;
+        if (spentSec === 0) {
+          return { label: "Bỏ qua / 00:00", cls: "pill-danger", tip: "Chưa dành thời gian làm câu này." };
+        }
+        if (ratio <= 1.0) {
+          return {
+            label: `Tốc độ Tốt (${formatTime(spentSec)} / ${expectedMin}p)`,
+            cls: "pill-success",
+            tip: "Nằm trong ngân sách thời gian chuẩn của đề 90 phút."
+          };
+        }
+        if (ratio <= 1.25) {
+          return {
+            label: `Hơi sát giờ (${formatTime(spentSec)} / ${expectedMin}p)`,
+            cls: "pill-warn",
+            tip: "Lố nhẹ so với dự kiến (~1–4 phút), cần rút gọn bước biến đổi."
+          };
+        }
+        return {
+          label: `Quá chậm (${formatTime(spentSec)} / ${expectedMin}p)`,
+          cls: "pill-danger",
+          tip: "Ngốn quá nhiều thời gian, dễ làm hụt giờ các câu sau — hãy soi kỹ ảnh nháp xem kẹt ở bước nào!"
+        };
+      }
+
+      function renderAttemptDetail(attempt) {
+        const detail = el("attemptDetail");
+        detail.classList.remove("hidden");
+
+        const { sum } = calcTotalScore(attempt);
+
+        const questionsHtml = (attempt.responses || [])
+          .map((r, idx) => {
+            const timeEval = getTimeEvaluation(r.timeSpentSec, r.expectedMinutes);
+            const imgsHtml =
+              r.images && r.images.length
+                ? `<div class="thumb-grid" style="margin-bottom:12px;">
+                    ${r.images
+                      .map(
+                        (img, imgIdx) => `
+                        <div class="thumb-item">
+                          <img src="${img.dataUrl}" alt="Ảnh bài làm ${imgIdx + 1}" data-zoom-src="${img.dataUrl}" />
+                        </div>`
+                      )
+                      .join("")}
+                   </div>`
+                : `<p class="muted" style="margin-bottom:12px; font-style:italic;">(Không có ảnh chụp bài giải)</p>`;
+
+            return `
+              <div class="card" style="border-left: 4px solid var(--accent);">
+                <div class="question-meta">
+                  <div>
+                    <span class="pill">Câu ${idx + 1}: ${escapeHtml(r.questionId)}</span>
+                    <strong style="margin-left:6px;">${escapeHtml(r.title || "")}</strong>
+                  </div>
+                  <span class="pill ${timeEval.cls}" title="${escapeHtml(timeEval.tip)}">${escapeHtml(timeEval.label)}</span>
+                </div>
+
+                <div class="muted" style="font-size:0.83rem; margin-bottom:8px;">
+                  Nhận định tốc độ: ${escapeHtml(timeEval.tip)} (Số lần tick dừng đồng hồ: ${r.pausedCount || 0})
+                </div>
+
+                <details style="margin-bottom:10px;">
+                  <summary style="cursor:pointer; font-weight:600; color:var(--accent);">Xem đề bài gốc</summary>
+                  <div class="math-box js-math">${(r.prompt || "").split("\n").join("<br/>")}</div>
+                </details>
+
+                <!-- ACTUAL ANSWER & REASON FOR GRADING -->
+                <div class="math-box js-math" style="border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.06);">
+                  <div style="font-weight:700; color:#4ade80; margin-bottom:4px;">Đáp số chuẩn (Actual Answer):</div>
+                  <div style="margin-bottom:10px;">${(r.actualAnswer || "").split("\n").join("<br/>")}</div>
+                  <div style="font-weight:700; color:#70b0ff; margin-bottom:4px;">Lý do &amp; Các bước chấm điểm (Reason / Solution Path):</div>
+                  <div>${(r.actualReason || "").split("\n").join("<br/>")}</div>
+                </div>
+
+                <!-- STUDENT SUBMISSION -->
+                <div style="margin-top:12px;">
+                  <div class="field-label">Đáp số bạn ấy nhập:</div>
+                  <div class="math-box" style="margin-top:4px; min-height:46px;">
+                    ${r.answerText ? escapeHtml(r.answerText).replace(/\n/g, "<br/>") : '<span class="muted">(Trống)</span>'}
+                  </div>
+                </div>
+
+                <div style="margin-top:10px;">
+                  <div class="field-label">Ảnh chụp con đường giải (bấm vào ảnh để phóng to soi từng dòng):</div>
+                  ${imgsHtml}
+                </div>
+
+                <!-- GRADING CONTROLS -->
+                <div class="grid-2" style="margin-top:12px;">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="field-label">Điểm câu này (thang 2.0đ / câu)</label>
+                    <input
+                      type="number"
+                      step="0.25"
+                      min="0"
+                      max="10"
+                      class="js-grade-score"
+                      data-idx="${idx}"
+                      value="${r.gradeScore !== null && r.gradeScore !== undefined ? r.gradeScore : ""}"
+                      placeholder="VD: 1.75"
+                    />
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="field-label">Đánh giá tốc độ &amp; cách trình bày</label>
+                    <select class="js-grade-verdict" data-idx="${idx}">
+                      <option value="" ${!r.gradeVerdict ? "selected" : ""}>-- Chọn đánh giá --</option>
+                      <option value="good" ${r.gradeVerdict === "good" ? "selected" : ""}>Tốt (Đúng &amp; Tối ưu thời gian)</option>
+                      <option value="ok" ${r.gradeVerdict === "ok" ? "selected" : ""}>Ổn (Đúng hướng nhưng trình bày dài/lố giờ)</option>
+                      <option value="bad" ${r.gradeVerdict === "bad" ? "selected" : ""}>Cần sửa gấp (Sai phương pháp / tính nhầm)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top:10px; margin-bottom:0;">
+                  <label class="field-label">Góp ý cải thiện từ ảnh bài làm (What can be improved via screenshot):</label>
+                  <textarea
+                    class="js-grade-note"
+                    data-idx="${idx}"
+                    style="min-height:74px;"
+                    placeholder="VD: Bước khử Gauss dòng 3 trừ nhầm dấu; nên đặt nhân tử chung trước khi tính định thức để tiết kiệm 5 phút..."
+                  >${escapeHtml(r.improvementNote || "")}</textarea>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        detail.innerHTML = `
+          <div class="card" style="background: var(--surface-2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h2 style="margin-bottom:4px;">Chấm bài: ${escapeHtml(attempt.studentName)}</h2>
+                <div class="muted">
+                  ${escapeHtml(attempt.presetName)} &nbsp;|&nbsp; Tổng giờ: <strong>${formatTime(attempt.totalTimeUsedSec)} / 90:00</strong>
+                  &nbsp;|&nbsp; Tổng điểm hiện tại: <strong id="liveTotalScore" style="color:#4ade80;">${sum} / 10</strong>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="btnExportGraded" class="btn btn-secondary btn-sm">Xuất file kết quả đã chấm (.json)</button>
+                <button type="button" id="btnSaveGrading" class="btn btn-success btn-sm">Lưu kết quả chấm</button>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:12px; margin-bottom:0;">
+              <label class="field-label" for="overallCommentInput">Nhận xét tổng quát cả đề:</label>
+              <input type="text" id="overallCommentInput" value="${escapeHtml(attempt.overallComment || "")}" placeholder="VD: Phần Đại số làm chắc tay, cần rèn thêm tích phân từng phần để không cháy giờ câu cuối." />
+            </div>
+          </div>
+          ${questionsHtml}
+        `;
+
+        detail.querySelectorAll(".js-math").forEach(renderMathIn);
+
+        // Bind zoom lightbox
+        detail.querySelectorAll("[data-zoom-src]").forEach((img) => {
+          img.addEventListener("click", () => {
+            el("lightboxImg").src = img.dataset.zoomSrc;
+            el("lightbox").classList.add("open");
+          });
+        });
+
+        const collectEditsIntoAttempt = () => {
+          detail.querySelectorAll(".js-grade-score").forEach((inp) => {
+            const i = Number(inp.dataset.idx);
+            attempt.responses[i].gradeScore = inp.value === "" ? null : Number(inp.value);
+          });
+          detail.querySelectorAll(".js-grade-verdict").forEach((sel) => {
+            const i = Number(sel.dataset.idx);
+            attempt.responses[i].gradeVerdict = sel.value;
+          });
+          detail.querySelectorAll(".js-grade-note").forEach((ta) => {
+            const i = Number(ta.dataset.idx);
+            attempt.responses[i].improvementNote = ta.value;
+          });
+          attempt.overallComment = el("overallCommentInput").value;
+          attempt.updatedAt = Date.now();
+          el("liveTotalScore").textContent = `${calcTotalScore(attempt).sum} / 10`;
+        };
+
+        detail.querySelectorAll(".js-grade-score").forEach((inp) => {
+          inp.addEventListener("input", collectEditsIntoAttempt);
+        });
+
+        el("btnSaveGrading").addEventListener("click", async () => {
+          collectEditsIntoAttempt();
+          const res = await window.TCC_DB.saveAttempt(attempt, { adminPin: activeAdminPin });
+          renderAttemptsList();
+          showToast(
+            res.cloudSynced
+              ? "Đã lưu & đồng bộ điểm chấm lên Supabase!"
+              : "Đã lưu kết quả chấm điểm trên trình duyệt!"
+          );
+        });
+
+        el("btnExportGraded").addEventListener("click", () => {
+          collectEditsIntoAttempt();
+          const safeName = (attempt.studentName || "ban").replace(/[^a-zA-Z0-9_-]/g, "_");
+          window.TCC_DB.downloadJson(`ket-qua-cham-${safeName}-${attempt.id}.json`, attempt);
+        });
+
+        detail.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      async function renderQuestionBank() {
+        const custom = await window.TCC_DB.getCustomQuestions();
+        const merged = [...window.TCC_QUESTION_BANK];
+        for (const cq of custom) {
+          const idx = merged.findIndex((x) => x.id === cq.id);
+          if (idx >= 0) merged[idx] = cq;
+          else merged.push(cq);
+        }
+
+        const box = el("bankList");
+        box.innerHTML = merged
+          .map(
+            (q) => `
+          <div class="card">
+            <div class="question-meta">
+              <div>
+                <span class="pill">${escapeHtml(q.id)}</span>
+                <span class="pill" style="margin-left:4px;">${escapeHtml(q.topic)}</span>
+                <strong style="margin-left:8px;">${escapeHtml(q.title)}</strong>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="pill pill-warn">${q.expectedMinutes} phút</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-edit-qid="${escapeHtml(q.id)}">Sửa</button>
+              </div>
+            </div>
+            <div class="math-box js-bank-math">${q.prompt.split("\n").join("<br/>")}</div>
+            <div class="muted js-bank-math" style="font-size:0.88rem;">
+              <strong>Đáp số:</strong> ${q.answer.split("\n").join(" | ")}
+            </div>
+          </div>`
+          )
+          .join("");
+
+        box.querySelectorAll(".js-bank-math").forEach(renderMathIn);
+
+        box.querySelectorAll("[data-edit-qid]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const q = merged.find((x) => x.id === btn.dataset.editQid);
+            if (!q) return;
+            el("qbId").value = q.id;
+            el("qbTopic").value = q.topic;
+            el("qbTitle").value = q.title;
+            el("qbMinutes").value = q.expectedMinutes;
+            el("qbPrompt").value = q.prompt;
+            el("qbAnswer").value = q.answer;
+            el("qbReason").value = q.reason;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("Đã nạp câu " + q.id + " lên form để chỉnh sửa.");
+          });
+        });
+      }
+
+      async function onSaveQuestion() {
+        const id = el("qbId").value.trim();
+        const topic = el("qbTopic").value;
+        const title = el("qbTitle").value.trim();
+        const expectedMinutes = Number(el("qbMinutes").value) || 18;
+        const prompt = el("qbPrompt").value.trim();
+        const answer = el("qbAnswer").value.trim();
+        const reason = el("qbReason").value.trim();
+
+        if (!id || !title || !prompt || !answer) {
+          showToast("Vui lòng điền đủ Mã câu, Tiêu đề, Đề bài và Đáp số!");
+          return;
+        }
+
+        await window.TCC_DB.saveCustomQuestion({
+          id,
+          topic,
+          title,
+          expectedMinutes,
+          prompt,
+          answer,
+          reason
+        });
+
+        showToast("Đã lưu câu hỏi " + id + "!");
+        await renderQuestionBank();
+      }
+
+      window.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>

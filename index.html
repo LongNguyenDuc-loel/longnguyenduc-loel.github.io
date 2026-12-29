@@ -1,135 +1,707 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loel — LongNguyenDuc-loel</title>
-  <style>
-    :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --accent-hover: #79c0ff;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at top, #161b22 0%, var(--bg) 65%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      padding: 24px;
-      line-height: 1.6;
-    }
-
-    main {
-      width: 100%;
-      max-width: 560px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 36px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(88, 166, 255, 0.12);
-      border: 1px solid rgba(88, 166, 255, 0.28);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .handle {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 20px;
-    }
-
-    p {
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    a.btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    a.btn-primary {
-      background: var(--accent);
-      color: #0d1117;
-    }
-
-    a.btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    a.btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    a.btn-secondary:hover {
-      border-color: var(--muted);
-      transform: translateY(-1px);
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Luyện Thi Toán Cao Cấp — 90 Phút</title>
+  <link rel="stylesheet" href="./shared/styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </head>
 <body>
-  <main>
-    <span class="badge">GitHub Pages</span>
-    <h1>Hi, I'm Loel</h1>
-    <div class="handle">@LongNguyenDuc-loel</div>
-    <p>
-      Welcome to my corner of the web. This site is live on GitHub Pages.
-    </p>
-    <div class="links">
-      <a class="btn btn-primary" href="https://github.com/LongNguyenDuc-loel" target="_blank" rel="noopener noreferrer">
-        GitHub Profile
-      </a>
-      <a class="btn btn-secondary" href="https://github.com/LongNguyenDuc-loel/longnguyenduc-loel.github.io" target="_blank" rel="noopener noreferrer">
-        Repository
-      </a>
+  <!-- Sticky Header with 90-Minute Timer -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>Toán Cao Cấp</span>
+        <span id="phaseBadge" class="pill">Sẵn sàng</span>
+      </div>
+      <div class="timer-box">
+        <span class="muted" style="font-size:0.82rem;">Đồng hồ 90p:</span>
+        <div id="examTimerDisplay" class="timer-value">90:00</div>
+      </div>
     </div>
+  </header>
+
+  <main class="container">
+    <!-- SCREEN 1: LANDING / START + BASIC ANTI-BOT -->
+    <section id="screenStart" class="card">
+      <h1>Phòng Thi Thử Toán Cao Cấp (90 Phút)</h1>
+      <p class="muted" style="margin-bottom: 16px;">
+        Cấu trúc chuẩn đề thi kết thúc học phần: <strong>5 câu tự luận (90 phút)</strong>.
+        Hiển thị từng câu một kèm thời gian dự kiến. Khi giải xong trên giấy, bấm tick dừng đồng hồ để nhập đáp số &amp; chụp ảnh bài giải.
+      </p>
+
+      <div class="form-group">
+        <label class="field-label" for="studentName">Tên / Nickname của bạn</label>
+        <input type="text" id="studentName" placeholder="VD: Minh, Bạn của Loel..." maxlength="50" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="examPreset">Chọn đề luyện tập</label>
+        <select id="examPreset"></select>
+        <div id="presetDesc" class="muted" style="margin-top: 6px; font-size: 0.84rem;"></div>
+      </div>
+
+      <div id="accessCodeGroup" class="form-group">
+        <label class="field-label" for="accessCodeInput">Mã phòng thi (chống bot spam)</label>
+        <input type="text" id="accessCodeInput" placeholder="Nhập mã phòng (mặc định: TOAN2026)" maxlength="40" autocomplete="off" />
+      </div>
+
+      <!-- Lightweight anti-bot honeypot + quick arithmetic check -->
+      <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+        <input type="text" id="websiteHp" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="humanCheckInput" id="humanCheckLabel">Xác nhận không phải bot: 3 + 4 = ?</label>
+        <input type="number" id="humanCheckInput" inputmode="numeric" placeholder="Nhập kết quả" />
+      </div>
+
+      <button id="btnStartWarmup" class="btn btn-primary btn-block" style="margin-top: 8px; font-size: 1.05rem;">
+        Bắt đầu (1 phút chuẩn bị &rarr; 90 phút làm bài)
+      </button>
+
+      <div style="margin-top: 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span id="cloudStatusHint" class="muted" style="font-size:0.8rem;"></span>
+        <a href="./admin/" style="font-size:0.84rem;">Vào trang chấm bài (/admin) &rarr;</a>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: 1-MINUTE WARM-UP -->
+    <section id="screenWarmup" class="card hidden">
+      <div class="warmup-wrap">
+        <span class="pill pill-warn">Khởi động &amp; Chuẩn bị giấy bút</span>
+        <h2 style="margin-top:12px;">Bài thi sẽ tự động bắt đầu sau</h2>
+        <div id="warmupDisplay" class="warmup-count">01:00</div>
+        <p class="muted" style="max-width:460px; margin: 0 auto 20px;">
+          Chuẩn bị sẵn giấy nháp, bút, máy tính bỏ túi và điện thoại để chụp bài giải.
+          Đồng hồ 90 phút chỉ chạy khi bạn đang giải câu hỏi.
+        </p>
+        <button id="btnSkipWarmup" class="btn btn-success">
+          Sẵn sàng rồi — Vào Câu 1 ngay
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: ACTIVE QUESTION (1 BY 1) -->
+    <section id="screenExam" class="hidden">
+      <div class="card">
+        <div class="question-meta">
+          <div>
+            <span id="qCounterBadge" class="pill">Câu 1 / 5</span>
+            <span id="qTopicBadge" class="pill" style="margin-left:4px;">Chủ đề</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span id="qExpectedBadge" class="pill pill-warn">Dự kiến: 18 phút</span>
+            <span id="qSpentBadge" class="pill">Đã dùng: 00:00</span>
+          </div>
+        </div>
+
+        <h2 id="qTitle" style="font-size:1.18rem;">Tiêu đề câu hỏi</h2>
+        <div id="qPrompt" class="math-box"></div>
+
+        <!-- PAUSE TIMER CHECKBOX -->
+        <label id="unlockBox" class="unlock-box" for="pauseCheckbox">
+          <input type="checkbox" id="pauseCheckbox" />
+          <div>
+            <div id="unlockTitle" style="font-weight:700; font-size:0.98rem;">
+              Đã giải xong trên giấy — Dừng đồng hồ 90 phút để nhập đáp án &amp; tải ảnh bài làm
+            </div>
+            <div class="muted" style="font-size:0.84rem; margin-top:2px;">
+              Khi chưa tick ô này, đồng hồ 90 phút vẫn chạy và ô đáp án / tải ảnh sẽ bị khóa.
+            </div>
+          </div>
+        </label>
+
+        <!-- LOCKED ANSWER TEXTBOX -->
+        <div class="form-group">
+          <label class="field-label" for="answerText">Đáp số cuối cùng / Tóm tắt hướng giải</label>
+          <div id="answerLockWrap" class="locked-wrapper is-locked">
+            <div id="answerOverlay" class="locked-overlay" title="Tick vào ô dừng đồng hồ ở trên trước"></div>
+            <textarea
+              id="answerText"
+              disabled
+              placeholder="Nhập đáp số của bạn (VD: x1 = 3 - 13a, m != 4 và m != 6, cực đại tại (0;0)...)"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- LOCKED FILE / CAMERA UPLOAD -->
+        <div class="form-group">
+          <label class="field-label">Ảnh chụp bài giải trên giấy (có thể chụp nhiều trang)</label>
+          <div id="uploadLockWrap" class="locked-wrapper is-locked">
+            <div id="uploadOverlay" class="locked-overlay" title="Tick vào ô dừng đồng hồ ở trên trước"></div>
+            <div class="upload-zone">
+              <input
+                type="file"
+                id="workFiles"
+                accept="image/*"
+                multiple
+                disabled
+                class="hidden"
+              />
+              <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button type="button" id="btnPickImage" class="btn btn-secondary btn-sm" disabled>
+                  Chụp ảnh / Chọn ảnh bài làm
+                </button>
+              </div>
+              <p class="muted" style="font-size:0.82rem; margin-top:8px;">
+                Hỗ trợ chụp trực tiếp bằng camera điện thoại hoặc tải ảnh chụp màn hình.
+              </p>
+            </div>
+          </div>
+          <div id="thumbGrid" class="thumb-grid"></div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:20px; flex-wrap:wrap;">
+          <button type="button" id="btnPrevQ" class="btn btn-secondary btn-sm">
+            &larr; Câu trước
+          </button>
+          <button type="button" id="btnNextQ" class="btn btn-primary">
+            Lưu &amp; Sang câu tiếp theo &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: COMPLETED SUMMARY -->
+    <section id="screenDone" class="card hidden">
+      <span class="pill pill-success">Hoàn thành bài thi</span>
+      <h1 style="margin-top:10px;">Đã lưu bài làm thành công!</h1>
+      <p id="doneSyncStatus" class="muted" style="margin-bottom:16px;"></p>
+
+      <div id="doneSummaryBox" class="math-box" style="font-size:0.94rem;"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button id="btnDownloadAttempt" class="btn btn-primary">
+          Tải file bài làm (.json) gửi chấm điểm
+        </button>
+        <a href="./admin/" class="btn btn-secondary">
+          Xem trong /admin
+        </a>
+        <button id="btnRestart" class="btn btn-secondary">
+          Làm đề khác
+        </button>
+      </div>
+    </section>
   </main>
+
+  <!-- Lightbox for zoomed image preview -->
+  <div id="lightbox" class="lightbox">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Đóng">&times;</button>
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./shared/config.js"></script>
+  <script src="./shared/questions.js"></script>
+  <script src="./shared/db.js"></script>
+  <script>
+    (function () {
+      const TOTAL_EXAM_SECONDS = 90 * 60; // 90 mins
+      const WARMUP_SECONDS = 60; // 1 min warm up
+      const COOLDOWN_MS = 20 * 1000; // anti-bot submit rate-limit
+
+      let settings = null;
+      let customQuestions = [];
+      let humanA = Math.floor(Math.random() * 8) + 2;
+      let humanB = Math.floor(Math.random() * 8) + 2;
+
+      // Active exam state
+      let state = {
+        phase: "start", // start | warmup | exam | done
+        studentName: "",
+        accessCodeUsed: "",
+        presetId: "de-1",
+        presetName: "",
+        questions: [],
+        currentIndex: 0,
+        warmupRemaining: WARMUP_SECONDS,
+        examRemaining: TOTAL_EXAM_SECONDS,
+        isTimerPaused: false, // controlled by the checkbox!
+        responses: [], // { questionId, timeSpentSec, answerText, images: [{name, dataUrl}], pausedCount }
+        startedAt: 0,
+        savedAttempt: null
+      };
+
+      let tickInterval = null;
+
+      // DOM elements
+      const el = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function renderMathIn(container) {
+        if (window.renderMathInElement) {
+          window.renderMathInElement(container, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      async function init() {
+        settings = await window.TCC_DB.getSettings();
+        customQuestions = await window.TCC_DB.getCustomQuestions();
+
+        // Populate exam presets
+        const sel = el("examPreset");
+        sel.innerHTML = "";
+        for (const p of window.TCC_EXAM_PRESETS) {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.name;
+          sel.appendChild(opt);
+        }
+        const updatePresetDesc = () => {
+          const p = window.TCC_EXAM_PRESETS.find((x) => x.id === sel.value);
+          el("presetDesc").textContent = p ? p.description : "";
+        };
+        sel.addEventListener("change", updatePresetDesc);
+        updatePresetDesc();
+
+        if (!settings.requireAccessCode) {
+          el("accessCodeGroup").classList.add("hidden");
+        }
+
+        el("humanCheckLabel").textContent = `Xác nhận không phải bot: ${humanA} + ${humanB} = ?`;
+
+        const cloudReady = window.TCC_DB.isCloudConfigured(settings);
+        el("cloudStatusHint").textContent = cloudReady
+          ? "DB Cloud: Đã kết nối Supabase (tự động đồng bộ sang /admin)."
+          : "DB Local: Lưu trên trình duyệt + xuất file .json gửi chấm (có thể bật Supabase miễn phí trong /admin).";
+
+        bindEvents();
+      }
+
+      function highlightUnlockCheckbox() {
+        const box = el("unlockBox");
+        box.classList.remove("highlight-pulse");
+        // force reflow to restart animation
+        void box.offsetWidth;
+        box.classList.add("highlight-pulse");
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("Hãy tick vào ô 'Dừng đồng hồ 90 phút' trước khi nhập đáp án hoặc tải ảnh!");
+      }
+
+      function updateLockUI() {
+        const unlocked = state.isTimerPaused;
+        const cb = el("pauseCheckbox");
+        cb.checked = unlocked;
+
+        el("unlockBox").classList.toggle("checked", unlocked);
+        el("answerLockWrap").classList.toggle("is-locked", !unlocked);
+        el("uploadLockWrap").classList.toggle("is-locked", !unlocked);
+
+        el("answerOverlay").classList.toggle("hidden", unlocked);
+        el("uploadOverlay").classList.toggle("hidden", unlocked);
+
+        el("answerText").disabled = !unlocked;
+        el("workFiles").disabled = !unlocked;
+        el("btnPickImage").disabled = !unlocked;
+
+        el("examTimerDisplay").classList.toggle("paused", unlocked);
+        el("phaseBadge").textContent = unlocked ? "Đang dừng giờ (Nhập bài)" : "Đang tính giờ";
+        el("phaseBadge").className = unlocked ? "pill pill-warn" : "pill pill-success";
+      }
+
+      function bindEvents() {
+        el("btnStartWarmup").addEventListener("click", onStartWarmup);
+        el("btnSkipWarmup").addEventListener("click", startExamNow);
+
+        // Checkbox toggles 90-min timer pause & unlocks inputs
+        el("pauseCheckbox").addEventListener("change", (e) => {
+          state.isTimerPaused = e.target.checked;
+          if (state.isTimerPaused) {
+            state.responses[state.currentIndex].pausedCount += 1;
+          }
+          updateLockUI();
+        });
+
+        // Clicking locked overlays highlights checkbox!
+        el("answerOverlay").addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          highlightUnlockCheckbox();
+        });
+        el("uploadOverlay").addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          highlightUnlockCheckbox();
+        });
+
+        // Save answer text dynamically
+        el("answerText").addEventListener("input", (e) => {
+          if (!state.isTimerPaused) return;
+          state.responses[state.currentIndex].answerText = e.target.value;
+        });
+
+        // Upload images
+        el("btnPickImage").addEventListener("click", () => {
+          if (!state.isTimerPaused) {
+            highlightUnlockCheckbox();
+            return;
+          }
+          el("workFiles").click();
+        });
+
+        el("workFiles").addEventListener("change", async (e) => {
+          if (!state.isTimerPaused) return;
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          showToast("Đang nén & thêm ảnh bài giải...");
+          for (const f of files) {
+            try {
+              const compressed = await window.TCC_DB.compressImage(f);
+              state.responses[state.currentIndex].images.push(compressed);
+            } catch (err) {
+              console.error(err);
+              showToast("Không thể đọc ảnh: " + f.name);
+            }
+          }
+          e.target.value = "";
+          renderThumbnails();
+          showToast("Đã đính kèm ảnh bài làm!");
+        });
+
+        el("btnPrevQ").addEventListener("click", () => {
+          if (state.currentIndex > 0) {
+            goToQuestion(state.currentIndex - 1);
+          }
+        });
+
+        el("btnNextQ").addEventListener("click", () => {
+          if (state.currentIndex < state.questions.length - 1) {
+            goToQuestion(state.currentIndex + 1);
+          } else {
+            finishExam(false);
+          }
+        });
+
+        el("btnDownloadAttempt").addEventListener("click", () => {
+          if (!state.savedAttempt) return;
+          const safeName = (state.savedAttempt.studentName || "ban").replace(/[^a-zA-Z0-9_-]/g, "_");
+          window.TCC_DB.downloadJson(`bai-lam-${safeName}-${state.savedAttempt.id}.json`, state.savedAttempt);
+        });
+
+        el("btnRestart").addEventListener("click", () => window.location.reload());
+
+        el("lightboxClose").addEventListener("click", () => el("lightbox").classList.remove("open"));
+        el("lightbox").addEventListener("click", (e) => {
+          if (e.target === el("lightbox")) el("lightbox").classList.remove("open");
+        });
+      }
+
+      function onStartWarmup() {
+        // Honeypot check
+        if (el("websiteHp").value.trim() !== "") return;
+
+        // Rate limit check
+        const lastSubmit = Number(localStorage.getItem("tcc_last_submit_ts") || "0");
+        if (Date.now() - lastSubmit < COOLDOWN_MS) {
+          showToast("Vui lòng đợi vài giây trước khi bắt đầu lượt mới.");
+          return;
+        }
+
+        const name = el("studentName").value.trim();
+        if (!name) {
+          showToast("Vui lòng nhập tên / nickname của bạn!");
+          el("studentName").focus();
+          return;
+        }
+
+        if (settings.requireAccessCode) {
+          const code = el("accessCodeInput").value.trim();
+          if (!code) {
+            showToast("Vui lòng nhập mã phòng thi!");
+            el("accessCodeInput").focus();
+            return;
+          }
+          // When offline (no Supabase RLS), check against local setting
+          if (!window.TCC_DB.isCloudConfigured(settings) && code !== settings.accessCode) {
+            showToast("Mã phòng thi chưa đúng!");
+            el("accessCodeInput").focus();
+            return;
+          }
+          state.accessCodeUsed = code;
+        }
+
+        const ans = Number(el("humanCheckInput").value);
+        if (ans !== humanA + humanB) {
+          showToast("Kết quả phép cộng chống bot chưa đúng!");
+          el("humanCheckInput").focus();
+          return;
+        }
+
+        const presetId = el("examPreset").value;
+        const presetObj = window.TCC_EXAM_PRESETS.find((p) => p.id === presetId) || window.TCC_EXAM_PRESETS[0];
+        const mergedBank = [...window.TCC_QUESTION_BANK];
+        for (const cq of customQuestions) {
+          const idx = mergedBank.findIndex((x) => x.id === cq.id);
+          if (idx >= 0) mergedBank[idx] = cq;
+          else mergedBank.push(cq);
+        }
+
+        const questions = window.buildExamQuestions(presetId, mergedBank);
+        if (!questions.length) {
+          showToast("Không tìm thấy câu hỏi trong đề này!");
+          return;
+        }
+
+        state.studentName = name;
+        state.presetId = presetId;
+        state.presetName = presetObj.name;
+        state.questions = questions;
+        state.responses = questions.map((q) => ({
+          questionId: q.id,
+          title: q.title,
+          topic: q.topic,
+          expectedMinutes: q.expectedMinutes,
+          prompt: q.prompt,
+          actualAnswer: q.answer,
+          actualReason: q.reason,
+          timeSpentSec: 0,
+          answerText: "",
+          images: [],
+          pausedCount: 0
+        }));
+
+        state.phase = "warmup";
+        state.warmupRemaining = WARMUP_SECONDS;
+        el("screenStart").classList.add("hidden");
+        el("screenWarmup").classList.remove("hidden");
+        el("phaseBadge").textContent = "Khởi động 1p";
+        el("phaseBadge").className = "pill pill-warn";
+
+        clearInterval(tickInterval);
+        tickInterval = setInterval(onTick, 1000);
+      }
+
+      function startExamNow() {
+        state.phase = "exam";
+        state.startedAt = Date.now();
+        state.examRemaining = TOTAL_EXAM_SECONDS;
+        el("screenWarmup").classList.add("hidden");
+        el("screenExam").classList.remove("hidden");
+        goToQuestion(0);
+      }
+
+      function goToQuestion(index) {
+        state.currentIndex = index;
+        // Moving to a new question automatically resumes the 90-min timer and locks inputs
+        state.isTimerPaused = false;
+        updateLockUI();
+
+        const q = state.questions[index];
+        const resp = state.responses[index];
+
+        el("qCounterBadge").textContent = `Câu ${index + 1} / ${state.questions.length}`;
+        el("qTopicBadge").textContent = q.topic;
+        el("qExpectedBadge").textContent = `Dự kiến: ${q.expectedMinutes} phút`;
+        el("qSpentBadge").textContent = `Đã dùng: ${formatTime(resp.timeSpentSec)}`;
+        el("qTitle").textContent = `${q.id} — ${q.title}`;
+
+        // Render prompt with line breaks + KaTeX
+        el("qPrompt").innerHTML = q.prompt
+          .split("\n")
+          .map((line) => line.trim())
+          .join("<br/>");
+        renderMathIn(el("qPrompt"));
+
+        el("answerText").value = resp.answerText || "";
+        renderThumbnails();
+
+        el("btnPrevQ").disabled = index === 0;
+        if (index === state.questions.length - 1) {
+          el("btnNextQ").textContent = "Nộp bài thi hoàn tất";
+          el("btnNextQ").className = "btn btn-success";
+        } else {
+          el("btnNextQ").innerHTML = "Lưu &amp; Sang câu tiếp theo &rarr;";
+          el("btnNextQ").className = "btn btn-primary";
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderThumbnails() {
+        const grid = el("thumbGrid");
+        grid.innerHTML = "";
+        const imgs = state.responses[state.currentIndex]?.images || [];
+        imgs.forEach((img, idx) => {
+          const item = document.createElement("div");
+          item.className = "thumb-item";
+
+          const imageEl = document.createElement("img");
+          imageEl.src = img.dataUrl;
+          imageEl.alt = img.name;
+          imageEl.addEventListener("click", () => {
+            el("lightboxImg").src = img.dataUrl;
+            el("lightbox").classList.add("open");
+          });
+
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "thumb-remove";
+          rm.innerHTML = "&times;";
+          rm.title = "Xóa ảnh này";
+          rm.addEventListener("click", () => {
+            if (!state.isTimerPaused) {
+              highlightUnlockCheckbox();
+              return;
+            }
+            state.responses[state.currentIndex].images.splice(idx, 1);
+            renderThumbnails();
+          });
+
+          item.appendChild(imageEl);
+          item.appendChild(rm);
+          grid.appendChild(item);
+        });
+      }
+
+      function onTick() {
+        if (state.phase === "warmup") {
+          state.warmupRemaining -= 1;
+          el("warmupDisplay").textContent = formatTime(state.warmupRemaining);
+          if (state.warmupRemaining <= 0) {
+            startExamNow();
+          }
+          return;
+        }
+
+        if (state.phase === "exam") {
+          if (!state.isTimerPaused) {
+            state.examRemaining -= 1;
+            state.responses[state.currentIndex].timeSpentSec += 1;
+
+            const disp = el("examTimerDisplay");
+            disp.textContent = formatTime(state.examRemaining);
+            disp.classList.toggle("danger", state.examRemaining <= 300);
+
+            const curResp = state.responses[state.currentIndex];
+            const overExpected = curResp.timeSpentSec > curResp.expectedMinutes * 60;
+            const spentEl = el("qSpentBadge");
+            spentEl.textContent = `Đã dùng: ${formatTime(curResp.timeSpentSec)}`;
+            spentEl.className = overExpected ? "pill pill-danger" : "pill";
+
+            if (state.examRemaining <= 0) {
+              finishExam(true);
+            }
+          }
+        }
+      }
+
+      async function finishExam(autoExpired) {
+        if (!autoExpired) {
+          const unanswered = state.responses.filter((r) => !r.answerText.trim() && r.images.length === 0).length;
+          if (unanswered > 0) {
+            const ok = confirm(
+              `Còn ${unanswered} câu chưa có đáp số hoặc ảnh chụp bài làm. Bạn vẫn muốn nộp bài chứ?`
+            );
+            if (!ok) return;
+          }
+        }
+
+        clearInterval(tickInterval);
+        state.phase = "done";
+        localStorage.setItem("tcc_last_submit_ts", String(Date.now()));
+
+        const totalTimeUsedSec = state.responses.reduce((acc, r) => acc + r.timeSpentSec, 0);
+        const attempt = {
+          id: "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          studentName: state.studentName,
+          presetId: state.presetId,
+          presetName: state.presetName,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          autoExpired,
+          totalBudgetSec: TOTAL_EXAM_SECONDS,
+          totalTimeUsedSec,
+          responses: state.responses.map((r) => ({
+            ...r,
+            gradeScore: null,
+            gradeVerdict: "", // good | ok | bad
+            improvementNote: ""
+          })),
+          overallComment: ""
+        };
+
+        const res = await window.TCC_DB.saveAttempt(attempt, {
+          accessCode: state.accessCodeUsed
+        });
+        state.savedAttempt = attempt;
+
+        el("screenExam").classList.add("hidden");
+        el("screenDone").classList.remove("hidden");
+        el("phaseBadge").textContent = "Đã nộp bài";
+        el("phaseBadge").className = "pill pill-success";
+
+        if (res.cloudSynced) {
+          el("doneSyncStatus").textContent =
+            "Đã đồng bộ trực tiếp lên Cloud DB (Supabase)! Chủ phòng có thể mở /admin để chấm ngay.";
+        } else if (res.cloudConfigured && res.cloudError) {
+          el("doneSyncStatus").textContent =
+            "Lưu trên thiết bị thành công, nhưng Cloud báo lỗi (" +
+            res.cloudError +
+            "). Hãy bấm tải file .json bên dưới để gửi cho bạn mình nhé!";
+        } else {
+          el("doneSyncStatus").textContent =
+            "Đã lưu vào trình duyệt! Nếu bạn thi trên điện thoại khác máy chấm bài, hãy bấm 'Tải file bài làm (.json)' bên dưới rồi gửi qua Zalo/Messenger để import vào /admin.";
+        }
+
+        const rowsHtml = attempt.responses
+          .map((r, i) => {
+            const expSec = r.expectedMinutes * 60;
+            const diff = r.timeSpentSec - expSec;
+            const tag =
+              diff <= 0
+                ? `<span style="color:#4ade80;">Đạt tốc độ (${formatTime(r.timeSpentSec)} / ${r.expectedMinutes}p)</span>`
+                : `<span style="color:#f87171;">Quá giờ dự kiến (${formatTime(r.timeSpentSec)} / ${r.expectedMinutes}p)</span>`;
+            return `<div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+              <strong>Câu ${i + 1} (${r.questionId}):</strong> ${tag} — Ảnh đính kèm: ${r.images.length}
+            </div>`;
+          })
+          .join("");
+
+        el("doneSummaryBox").innerHTML = `
+          <div style="margin-bottom:8px;">
+            <strong>Thí sinh:</strong> ${escapeHtml(attempt.studentName)} &nbsp;|&nbsp;
+            <strong>Tổng thời gian giải:</strong> ${formatTime(totalTimeUsedSec)} / 90:00
+          </div>
+          ${rowsHtml}
+        `;
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      window.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
 </body>
 </html>
