@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Uhhh tên gì đấy idk</title>
-  <link rel="stylesheet" href="./shared/styles.css?v=20261230-1" />
+  <link rel="stylesheet" href="./shared/styles.css?v=20261230-2" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -191,9 +191,9 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="./shared/config.js?v=20261230-1"></script>
-  <script src="./shared/questions.js?v=20261230-1"></script>
-  <script src="./shared/db.js?v=20261230-1"></script>
+  <script src="./shared/config.js?v=20261230-2"></script>
+  <script src="./shared/questions.js?v=20261230-2"></script>
+  <script src="./shared/db.js?v=20261230-2"></script>
   <script>
     (function () {
       const TOTAL_EXAM_SECONDS = 75 * 60; // 75 mins
@@ -223,6 +223,7 @@
       };
 
       let tickInterval = null;
+      let isSubmitting = false;
 
       // DOM elements
       const el = (id) => document.getElementById(id);
@@ -655,6 +656,8 @@
       }
 
       async function finishExam(autoExpired) {
+        if (isSubmitting || state.phase === "done") return;
+
         if (!autoExpired) {
           const unanswered = state.responses.filter((r) => !r.answerText.trim() && r.images.length === 0).length;
           if (unanswered > 0) {
@@ -665,13 +668,23 @@
           }
         }
 
+        isSubmitting = true;
         clearInterval(tickInterval);
         state.phase = "done";
         localStorage.setItem("tcc_last_submit_ts", String(Date.now()));
 
+        const nextBtn = el("btnNextQ");
+        const prevBtn = el("btnPrevQ");
+        nextBtn.disabled = true;
+        prevBtn.disabled = true;
+        nextBtn.textContent = "Đang nộp bài...";
+
         const totalTimeUsedSec = state.responses.reduce((acc, r) => acc + r.timeSpentSec, 0);
+        if (!state.attemptId) {
+          state.attemptId = "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        }
         const attempt = {
-          id: "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          id: state.attemptId,
           studentName: state.studentName,
           presetId: state.presetId,
           presetName: state.presetName,
@@ -689,9 +702,20 @@
           overallComment: ""
         };
 
-        const res = await window.TCC_DB.saveAttempt(attempt, {
-          accessCode: state.accessCodeUsed
-        });
+        let res;
+        try {
+          res = await window.TCC_DB.saveAttempt(attempt, {
+            accessCode: state.accessCodeUsed
+          });
+        } catch (err) {
+          isSubmitting = false;
+          state.phase = "exam";
+          nextBtn.disabled = false;
+          prevBtn.disabled = state.currentIndex === 0;
+          nextBtn.textContent = "Chốt sổ nộp bài luôn";
+          showToast("Lỗi nộp bài: " + (err.message || err));
+          return;
+        }
         state.savedAttempt = attempt;
 
         el("screenExam").classList.add("hidden");
