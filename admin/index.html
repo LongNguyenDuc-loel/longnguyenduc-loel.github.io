@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Góc Soi Nháp &amp; Chấm Bài (/admin)</title>
-  <link rel="stylesheet" href="../shared/styles.css?v=20261229-6" />
+  <link rel="stylesheet" href="../shared/styles.css?v=20261230-1" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -80,7 +80,6 @@
               <label class="field-label" for="qbTopic">Dạng / Chủ đề</label>
               <select id="qbTopic">
                 <option value="Hệ PTTT — Khử Gauss">Hệ PTTT — Khử Gauss (Dạng 3)</option>
-                <option value="Hệ PTTT — Công thức Cramer">Hệ PTTT — Công thức Cramer (Dạng 4)</option>
                 <option value="Định thức & Ma trận khả nghịch">Định thức &amp; Ma trận khả nghịch (Dạng 1 &amp; 2)</option>
                 <option value="Đạo hàm riêng, Vi phân & Cực trị">Đạo hàm riêng, Vi phân &amp; Cực trị (Dạng 5 &amp; 6)</option>
                 <option value="Tích phân xác định">Tích phân xác định (Dạng 7 &amp; 8)</option>
@@ -173,9 +172,9 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="../shared/config.js?v=20261229-6"></script>
-  <script src="../shared/questions.js?v=20261229-6"></script>
-  <script src="../shared/db.js?v=20261229-6"></script>
+  <script src="../shared/config.js?v=20261230-1"></script>
+  <script src="../shared/questions.js?v=20261230-1"></script>
+  <script src="../shared/db.js?v=20261230-1"></script>
   <script>
     (function () {
       const el = (id) => document.getElementById(id);
@@ -209,6 +208,37 @@
         return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
       }
 
+      function fitMathToWidth(root = document) {
+        const boxes = root.querySelectorAll ? root.querySelectorAll(".math-box") : [];
+        boxes.forEach((box) => {
+          if (box.clientWidth === 0) return;
+          const cs = getComputedStyle(box);
+          const avail = box.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) - 4;
+          if (avail <= 0) return;
+
+          box.querySelectorAll(".katex-display").forEach((kd) => {
+            const inner = kd.querySelector(".katex");
+            if (!inner) return;
+            inner.style.fontSize = "";
+            const w = inner.scrollWidth;
+            if (w > avail) {
+              const scale = Math.max(0.5, (avail / w) * 0.98);
+              inner.style.fontSize = (scale * 100).toFixed(1) + "%";
+            }
+          });
+
+          box.querySelectorAll(":scope > .katex, p > .katex, div > .katex").forEach((k) => {
+            if (k.closest(".katex-display")) return;
+            k.style.fontSize = "";
+            const w = k.scrollWidth;
+            if (w > avail) {
+              const scale = Math.max(0.55, (avail / w) * 0.98);
+              k.style.fontSize = (scale * 100).toFixed(1) + "%";
+            }
+          });
+        });
+      }
+
       function renderMathIn(container) {
         if (window.renderMathInElement) {
           window.renderMathInElement(container, {
@@ -218,8 +248,16 @@
             ],
             throwOnError: false
           });
+          fitMathToWidth(container);
+          requestAnimationFrame(() => fitMathToWidth(container));
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => fitMathToWidth(container));
+          }
         }
       }
+
+      window.addEventListener("resize", () => fitMathToWidth(document));
+      window.addEventListener("orientationchange", () => setTimeout(() => fitMathToWidth(document), 120));
 
       async function init() {
         settings = await window.TCC_DB.getSettings();
@@ -663,6 +701,14 @@ with check (
         `;
 
         detail.querySelectorAll(".js-math").forEach(renderMathIn);
+        detail.querySelectorAll("details").forEach((d) => {
+          d.addEventListener("toggle", () => {
+            if (d.open) {
+              fitMathToWidth(d);
+              requestAnimationFrame(() => fitMathToWidth(d));
+            }
+          });
+        });
 
         // Bind zoom lightbox
         detail.querySelectorAll("[data-zoom-src]").forEach((img) => {

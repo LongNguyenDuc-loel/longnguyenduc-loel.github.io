@@ -128,39 +128,40 @@ $$\begin{cases} x + 3y - z = 2 \\ 2x + 5y + z = 9 \\ x + 2y + 3z = 10 \end{cases
   },
 
   // ========================
-  // SLOT 1 — DẠNG 4: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH — CÔNG THỨC CRAMER (15 phút)
+  // SLOT 1 — DẠNG 3: HỆ PHƯƠNG TRÌNH TUYẾN TÍNH CHỨA THAM SỐ — KHỬ GAUSS (15 phút)
   // ========================
   {
     id: "CR1_CRAMER",
     slot: 1,
     isChan10: false,
-    topic: "Hệ PTTT — Công thức Cramer",
+    topic: "Hệ PTTT — Khử Gauss",
     expectedMinutes: 15,
-    title: "Giải hệ tuyến tính bằng Công thức Cramer theo m (Dạng 4)",
-    prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng **Công thức Cramer** (với tham số $m \in \mathbb{R}$):
+    title: "Giải hệ tuyến tính chứa tham số m bằng phương pháp khử Gauss (Dạng 3)",
+    prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng **phương pháp khử Gauss** (với tham số $m \in \mathbb{R}$):
 $$\begin{cases} 2x_1 + x_2 - x_3 = 2 \\ x_1 - x_2 + 2x_3 = 1 \\ 3x_1 + 2x_3 = m \end{cases}$$`,
-    answer: String.raw`$\Delta = -3 \neq 0$, hệ có nghiệm duy nhất với mọi $m \in \mathbb{R}$:
+    answer: String.raw`Hệ luôn có nghiệm duy nhất với mọi $m \in \mathbb{R}$:
 $$\left(x_1;\; x_2;\; x_3\right) = \left(\dfrac{6 - m}{3};\; \dfrac{5m - 15}{3};\; m - 3\right)$$`,
-    reason: String.raw`1. Định thức chính: $\Delta = \begin{vmatrix} 2 & 1 & -1 \\ 1 & -1 & 2 \\ 3 & 0 & 2 \end{vmatrix} = 2(-2) - 1(2 - 6) - 1(3) = -4 + 4 - 3 = -3 \neq 0$.
-2. Tính các định thức Cramer khi thay cột vế phải $(2, 1, m)^T$:
-- $\Delta_1 = m - 6 \Rightarrow x_1 = \dfrac{m - 6}{-3} = \dfrac{6 - m}{3}$.
-- $\Delta_2 = 15 - 5m \Rightarrow x_2 = \dfrac{15 - 5m}{-3} = \dfrac{5m - 15}{3}$.
-- $\Delta_3 = 9 - 3m \Rightarrow x_3 = \dfrac{9 - 3m}{-3} = m - 3$.`
+    reason: String.raw`1. Lập ma trận bổ sung $(A \mid b)$, đổi chỗ $h_1 \leftrightarrow h_2$ cho hệ số đầu bằng $1$:
+$\begin{pmatrix} 1 & -1 & 2 & 1 \\ 2 & 1 & -1 & 2 \\ 3 & 0 & 2 & m \end{pmatrix}$.
+2. Khử cột 1 ($h_2 \leftarrow h_2 - 2h_1$, $h_3 \leftarrow h_3 - 3h_1$):
+$\begin{pmatrix} 1 & -1 & 2 & 1 \\ 0 & 3 & -5 & 0 \\ 0 & 3 & -4 & m - 3 \end{pmatrix}$.
+3. Khử cột 2 ($h_3 \leftarrow h_3 - h_2$): hàng 3 cho $x_3 = m - 3$. Thế ngược lên hàng 2 được $3x_2 = 5(m - 3) \Rightarrow x_2 = \dfrac{5m - 15}{3}$, rồi thế lên hàng 1 được $x_1 = 1 + x_2 - 2x_3 = \dfrac{6 - m}{3}$.`
   },
   {
     id: "CR2_CRAMER",
     slot: 1,
     isChan10: false,
-    topic: "Hệ PTTT — Công thức Cramer",
+    topic: "Hệ PTTT — Khử Gauss",
     expectedMinutes: 15,
-    title: "Giải hệ tuyến tính chứa tham số m bằng Công thức Cramer (Dạng 4)",
-    prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng **Công thức Cramer** (với tham số $m \in \mathbb{R}$):
+    title: "Giải hệ tuyến tính chứa tham số m bằng khử Gauss-Jordan (Dạng 3)",
+    prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng **phương pháp khử Gauss** (với tham số $m \in \mathbb{R}$):
 $$\begin{cases} x_1 - 2x_2 + x_3 = 0 \\ 3x_1 + 2x_2 - x_3 = m \\ 2x_1 + 6x_2 - 5x_3 = m \end{cases}$$`,
-    answer: String.raw`$\Delta = -16 \neq 0$, hệ có nghiệm duy nhất với mọi $m \in \mathbb{R}$:
+    answer: String.raw`Hệ luôn có nghiệm duy nhất với mọi $m \in \mathbb{R}$:
 $$\left(x_1;\; x_2;\; x_3\right) = \left(\dfrac{m}{4};\; \dfrac{3m}{16};\; \dfrac{m}{8}\right)$$`,
-    reason: String.raw`1. Tính định thức ma trận hệ số: $\Delta = 1(-10 + 6) + 2(-15 + 2) + 1(18 - 4) = -4 - 26 + 14 = -16 \neq 0$.
-2. Thay cột $(0, m, m)^T$ vào từng cột: $\Delta_1 = -4m,\; \Delta_2 = -3m,\; \Delta_3 = -2m$.
-3. Theo Cramer: $x_1 = \frac{-4m}{-16} = \frac{m}{4},\; x_2 = \frac{3m}{16},\; x_3 = \frac{m}{8}$.`
+    reason: String.raw`1. Khử cột 1 ($h_2 \leftarrow h_2 - 3h_1$, $h_3 \leftarrow h_3 - 2h_1$):
+$\begin{pmatrix} 1 & -2 & 1 & 0 \\ 0 & 8 & -4 & m \\ 0 & 10 & -7 & m \end{pmatrix}$.
+2. Khử cột 2 ($h_3 \leftarrow 4h_3 - 5h_2$): hàng 3 cho $-8x_3 = -m \Rightarrow x_3 = \dfrac{m}{8}$.
+3. Thế ngược: $8x_2 = m + 4\cdot\dfrac{m}{8} = \dfrac{3m}{2} \Rightarrow x_2 = \dfrac{3m}{16}$, và $x_1 = 2x_2 - x_3 = \dfrac{m}{4}$.`
   },
   {
     id: "SYS_BOSS",
@@ -168,15 +169,15 @@ $$\left(x_1;\; x_2;\; x_3\right) = \left(\dfrac{m}{4};\; \dfrac{3m}{16};\; \dfra
     isChan10: true,
     topic: "Chặn 10 — Đề cương",
     expectedMinutes: 15,
-    title: "[Chặn 10 - Dạng 3 & 4] Giải và biện luận trọn vẹn hệ PTTT theo m (Cramer & Suy biến Δ = 0)",
-    prompt: String.raw`Giải và biện luận đầy đủ hệ phương trình tuyến tính sau theo tham số thực $m$:
+    title: "[Chặn 10 - Dạng 3] Giải và biện luận trọn vẹn hệ PTTT theo m bằng khử Gauss",
+    prompt: String.raw`Giải và biện luận đầy đủ hệ phương trình tuyến tính sau theo tham số thực $m$ bằng **phương pháp khử Gauss**:
 $$\begin{cases} x_1 + 2x_2 + x_3 = 1 \\ 2x_1 + (m + 3)x_2 + 2x_3 = 3 \\ x_1 + 2x_2 + (m - 1)x_3 = m - 1 \end{cases}$$`,
     answer: String.raw`- Khi $m \neq 1$ và $m \neq 2$: hệ có nghiệm duy nhất $\left(x_1;\; x_2;\; x_3\right) = \left(-\dfrac{2}{m - 1};\; \dfrac{1}{m - 1};\; 1\right)$.
 - Khi $m = 1$: hệ **vô nghiệm**.
 - Khi $m = 2$: hệ có **vô số nghiệm** $(x_1;\; x_2;\; x_3) = (-1 - a;\; 1;\; a)$ với $a \in \mathbb{R}$.`,
-    reason: String.raw`1. Biến đổi $h_2 - 2h_1 \Rightarrow (m - 1)x_2 = 1$ và $h_3 - h_1 \Rightarrow (m - 2)x_3 = m - 2$, suy ra $\Delta = (m - 1)(m - 2)$.
-2. **Bẫy chặn 10:** Phải xét đủ cả 2 giá trị làm $\Delta = 0$:
-- Nếu $m \neq 1, m \neq 2$ ($\Delta \neq 0$): dùng Cramer hoặc thế ngược được $x_3 = 1,\; x_2 = \frac{1}{m-1},\; x_1 = -\frac{2}{m-1}$.
+    reason: String.raw`1. Biến đổi sơ cấp hàng $h_2 - 2h_1 \Rightarrow (m - 1)x_2 = 1$ và $h_3 - h_1 \Rightarrow (m - 2)x_3 = m - 2$, đưa ma trận bổ sung về dạng bậc thang.
+2. **Bẫy chặn 10:** Phải biện luận đủ 3 trường hợp theo $m$:
+- Nếu $m \neq 1, m \neq 2$: thế ngược được nghiệm duy nhất $x_3 = 1,\; x_2 = \frac{1}{m-1},\; x_1 = -\frac{2}{m-1}$.
 - Nếu $m = 1$: phương trình hai trở thành $0\cdot x_2 = 1$ (vô lý, $r(A) = 1 < r(A \mid b) = 2$) $\Rightarrow$ vô nghiệm.
 - Nếu $m = 2$: phương trình ba trở thành $0\cdot x_3 = 0$, còn $x_2 = 1$ và $x_1 + 2(1) + x_3 = 1$ ($r(A) = r(A \mid b) = 2 < 3$) $\Rightarrow$ đặt $x_3 = a \in \mathbb{R} \Rightarrow x_1 = -1 - a$.`
   },
@@ -419,7 +420,7 @@ function generateFreshExam75() {
   const tag = Math.random().toString(36).slice(2, 5).toUpperCase();
   const questions = [];
 
-  // --- SLOT 1 (15'): Hệ PTTT (Gauss hoặc Cramer, hoặc Chặn 10 Biện luận Δ = 0) ---
+  // --- SLOT 1 (15'): Hệ PTTT (Khử Gauss, hoặc Chặn 10 Biện luận bằng Gauss) ---
   if (bossSlot === 1) {
     const p = pick([1, 2, 3]);
     const q = pick([-3, -2, 4]);
@@ -434,54 +435,34 @@ function generateFreshExam75() {
       isChan10: true,
       topic: "Chặn 10 — Đề cương",
       expectedMinutes: 15,
-      title: "[Chặn 10 - Số mới] Giải & biện luận trọn vẹn hệ PTTT theo m (Cramer & Δ = 0)",
-      prompt: String.raw`Giải và biện luận đầy đủ hệ phương trình tuyến tính sau theo tham số thực $m$:
+      title: "[Chặn 10 - Số mới] Giải & biện luận trọn vẹn hệ PTTT theo m bằng khử Gauss",
+      prompt: String.raw`Giải và biện luận đầy đủ hệ phương trình tuyến tính sau theo tham số thực $m$ bằng **phương pháp khử Gauss**:
 $$\begin{cases} x_1 + 2x_2 + x_3 = 1 \\ 2x_1 + (${c2Str})x_2 + 2x_3 = 3 \\ x_1 + 2x_2 + (${c3Str})x_3 = ${c3Str} \end{cases}$$`,
       answer: String.raw`- Khi $m \neq ${p}$ và $m \neq ${q}$: nghiệm duy nhất $\left(x_1;\; x_2;\; x_3\right) = \left(-\dfrac{2}{m - ${p}};\; \dfrac{1}{m - ${p}};\; 1\right)$.
 - Khi $m = ${p}$: hệ **vô nghiệm**.
 - Khi $m = ${q}$: hệ có **vô số nghiệm** $\left(${1} - \dfrac{2}{${diffQP}} - a;\; \dfrac{1}{${diffQP}};\; a\right),\; a \in \mathbb{R}$.`,
-      reason: String.raw`Khử $h_2 - 2h_1 \Rightarrow (m - ${p})x_2 = 1$ và $h_3 - h_1 \Rightarrow (m - ${q})x_3 = m - ${q}$, nên $\Delta = (m - ${p})(m - ${q})$. Xét đủ 3 trường hợp: $m \notin \{${p}, ${q}\}$ (nghiệm duy nhất Cramer), $m = ${p}$ ($0\cdot x_2 = 1 \Rightarrow$ vô nghiệm), và $m = ${q}$ ($0\cdot x_3 = 0 \Rightarrow$ vô số nghiệm 1 tham số tự do $x_3 = a$).`
+      reason: String.raw`Khử Gauss $h_2 - 2h_1 \Rightarrow (m - ${p})x_2 = 1$ và $h_3 - h_1 \Rightarrow (m - ${q})x_3 = m - ${q}$. Xét đủ 3 trường hợp: $m \notin \{${p}, ${q}\}$ (nghiệm duy nhất), $m = ${p}$ ($0\cdot x_2 = 1 \Rightarrow$ vô nghiệm), và $m = ${q}$ ($0\cdot x_3 = 0 \Rightarrow$ vô số nghiệm 1 tham số tự do $x_3 = a$).`
     });
   } else {
-    const useCramer = Math.random() < 0.5;
     const r1 = pick([-3, -2, -1, 1, 2, 3]);
     const r2 = pick([-3, -2, 1, 2, 4]);
     const r3 = pick([-2, 1, 2, 3]);
-    if (useCramer) {
-      // Matrix [[2, 1, -1], [1, -1, 2], [3, 0, 2]] has det = -3
-      const b1 = 2 * r1 + r2 - r3;
-      const b2 = r1 - r2 + 2 * r3;
-      const b3 = 3 * r1 + 2 * r3;
-      questions.push({
-        id: `GEN_S1_CR_${tag}`,
-        slot: 1,
-        isChan10: false,
-        topic: "Hệ PTTT — Công thức Cramer",
-        expectedMinutes: 15,
-        title: "Giải hệ 3 ẩn bằng Công thức Cramer (Số mới)",
-        prompt: String.raw`Giải hệ phương trình tuyến tính sau bằng **Công thức Cramer**:
-$$\begin{cases} 2x_1 + x_2 - x_3 = ${b1} \\ x_1 - x_2 + 2x_3 = ${b2} \\ 3x_1 + 2x_3 = ${b3} \end{cases}$$`,
-        answer: String.raw`$\Delta = -3 \neq 0,\quad \Delta_1 = ${-3 * r1},\quad \Delta_2 = ${-3 * r2},\quad \Delta_3 = ${-3 * r3} \Rightarrow (x_1;\; x_2;\; x_3) = (${r1};\; ${r2};\; ${r3})$.`,
-        reason: String.raw`Tính định thức ma trận hệ số $\Delta = -3 \neq 0$. Thay cột hệ số tự do $(${b1}, ${b2}, ${b3})^T$ lần lượt vào cột 1, 2, 3 tính $\Delta_1, \Delta_2, \Delta_3$ rồi lấy $x_i = \Delta_i / \Delta$.`
-      });
-    } else {
-      // Matrix [[1, 2, -1], [2, 3, 1], [1, 1, 3]] has det = -1
-      const b1 = r1 + 2 * r2 - r3;
-      const b2 = 2 * r1 + 3 * r2 + r3;
-      const b3 = r1 + r2 + 3 * r3;
-      questions.push({
-        id: `GEN_S1_GS_${tag}`,
-        slot: 1,
-        isChan10: false,
-        topic: "Hệ PTTT — Khử Gauss",
-        expectedMinutes: 15,
-        title: "Giải hệ tuyến tính bằng phương pháp khử Gauss (Số mới)",
-        prompt: String.raw`Giải hệ phương trình tuyến tính (trên $\mathbb{R}$) bằng phương pháp khử Gauss:
+    // Matrix [[1, 2, -1], [2, 3, 1], [1, 1, 3]] has det = -1
+    const b1 = r1 + 2 * r2 - r3;
+    const b2 = 2 * r1 + 3 * r2 + r3;
+    const b3 = r1 + r2 + 3 * r3;
+    questions.push({
+      id: `GEN_S1_GS_${tag}`,
+      slot: 1,
+      isChan10: false,
+      topic: "Hệ PTTT — Khử Gauss",
+      expectedMinutes: 15,
+      title: "Giải hệ tuyến tính bằng phương pháp khử Gauss (Số mới)",
+      prompt: String.raw`Giải hệ phương trình tuyến tính (trên $\mathbb{R}$) bằng phương pháp khử Gauss:
 $$\begin{cases} x_1 + 2x_2 - x_3 = ${b1} \\ 2x_1 + 3x_2 + x_3 = ${b2} \\ x_1 + x_2 + 3x_3 = ${b3} \end{cases}$$`,
-        answer: String.raw`$(x_1;\; x_2;\; x_3) = (${r1};\; ${r2};\; ${r3})$`,
-        reason: String.raw`Lập ma trận bổ sung, khử $h_2 - 2h_1$ và $h_3 - h_1$ đưa về dạng tam giác trên ($r(A) = r(A \mid b) = 3$), sau đó thế ngược từ $x_3$ lên $x_2, x_1$.`
-      });
-    }
+      answer: String.raw`$(x_1;\; x_2;\; x_3) = (${r1};\; ${r2};\; ${r3})$`,
+      reason: String.raw`Lập ma trận bổ sung, khử $h_2 - 2h_1$ và $h_3 - h_1$ đưa về dạng tam giác trên ($r(A) = r(A \mid b) = 3$), sau đó thế ngược từ $x_3$ lên $x_2, x_1$.`
+    });
   }
 
   // --- SLOT 2 (13'): Định thức & Ma trận khả nghịch ---
@@ -724,14 +705,14 @@ window.TCC_EXAM_PRESETS = [
   },
   {
     id: "de-2-cramer",
-    name: "Đề Mới Số 2 — Công Thức Cramer & Chặn 10 Cực Trị Bậc 5 (75')",
-    description: "75 phút: Hệ Cramer theo m + Ma trận khả nghịch + [Chặn 10] Cực trị bậc 5 nghiệm phân số + Tích phân + PTVP.",
+    name: "Đề Mới Số 2 — Khử Gauss theo m & Chặn 10 Cực Trị Bậc 5 (75')",
+    description: "75 phút: Hệ Gauss theo m + Ma trận khả nghịch + [Chặn 10] Cực trị bậc 5 nghiệm phân số + Tích phân + PTVP.",
     questionIds: ["CR1_CRAMER", "M3_INV", "E_BOSS", "I2_INT", "DE2_ODE"]
   },
   {
     id: "de-3-cramer-tichphan",
-    name: "Đề Mới Số 3 — Cramer & Chặn 10 Tích Phân Lặp Vòng (75')",
-    description: "75 phút: Hệ Cramer + Định thức cấp 3 + Vi phân toàn phần + [Chặn 10] Tích phân arctan & lặp vòng + PTVP.",
+    name: "Đề Mới Số 3 — Khử Gauss & Chặn 10 Tích Phân Lặp Vòng (75')",
+    description: "75 phút: Hệ Gauss theo m + Định thức cấp 3 + Vi phân toàn phần + [Chặn 10] Tích phân arctan & lặp vòng + PTVP.",
     questionIds: ["CR2_CRAMER", "M1_DET", "VP1_DIFF", "I_BOSS", "DE3_ODE"]
   },
   {
@@ -742,8 +723,8 @@ window.TCC_EXAM_PRESETS = [
   },
   {
     id: "de-5-bienluan",
-    name: "Đề Mới Số 5 — Chặn 10 Biện Luận Hệ Suy Biến Δ = 0 (75')",
-    description: "75 phút: [Chặn 10] Biện luận Cramer & Δ=0 + Ma trận khả nghịch + Cực trị đối xứng + Tích phân + PTVP.",
+    name: "Đề Mới Số 5 — Chặn 10 Biện Luận Hệ Gauss (75')",
+    description: "75 phút: [Chặn 10] Biện luận khử Gauss theo m + Ma trận khả nghịch + Cực trị đối xứng + Tích phân + PTVP.",
     questionIds: ["SYS_BOSS", "M4_INV", "E3_EXT", "I1_INT", "DE3_ODE"]
   },
   {

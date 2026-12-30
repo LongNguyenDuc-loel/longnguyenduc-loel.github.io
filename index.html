@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Uhhh tên gì đấy idk</title>
-  <link rel="stylesheet" href="./shared/styles.css?v=20261229-6" />
+  <link rel="stylesheet" href="./shared/styles.css?v=20261230-1" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -191,9 +191,9 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="./shared/config.js?v=20261229-6"></script>
-  <script src="./shared/questions.js?v=20261229-6"></script>
-  <script src="./shared/db.js?v=20261229-6"></script>
+  <script src="./shared/config.js?v=20261230-1"></script>
+  <script src="./shared/questions.js?v=20261230-1"></script>
+  <script src="./shared/db.js?v=20261230-1"></script>
   <script>
     (function () {
       const TOTAL_EXAM_SECONDS = 75 * 60; // 75 mins
@@ -242,6 +242,38 @@
         return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
       }
 
+      function fitMathToWidth(root = document) {
+        const boxes = root.querySelectorAll ? root.querySelectorAll(".math-box") : [];
+        boxes.forEach((box) => {
+          if (box.clientWidth === 0) return;
+          const cs = getComputedStyle(box);
+          const avail = box.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) - 4;
+          if (avail <= 0) return;
+
+          box.querySelectorAll(".katex-display").forEach((kd) => {
+            const inner = kd.querySelector(".katex");
+            if (!inner) return;
+            inner.style.fontSize = "";
+            const w = inner.scrollWidth;
+            if (w > avail) {
+              const scale = Math.max(0.5, (avail / w) * 0.98);
+              inner.style.fontSize = (scale * 100).toFixed(1) + "%";
+            }
+          });
+
+          // Also shrink any overly wide standalone inline .katex formula inside .math-box
+          box.querySelectorAll(":scope > .katex, p > .katex, div > .katex").forEach((k) => {
+            if (k.closest(".katex-display")) return;
+            k.style.fontSize = "";
+            const w = k.scrollWidth;
+            if (w > avail) {
+              const scale = Math.max(0.55, (avail / w) * 0.98);
+              k.style.fontSize = (scale * 100).toFixed(1) + "%";
+            }
+          });
+        });
+      }
+
       function renderMathIn(container) {
         if (window.renderMathInElement) {
           window.renderMathInElement(container, {
@@ -251,8 +283,16 @@
             ],
             throwOnError: false
           });
+          fitMathToWidth(container);
+          requestAnimationFrame(() => fitMathToWidth(container));
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => fitMathToWidth(container));
+          }
         }
       }
+
+      window.addEventListener("resize", () => fitMathToWidth(document));
+      window.addEventListener("orientationchange", () => setTimeout(() => fitMathToWidth(document), 120));
 
       async function init() {
         settings = await window.TCC_DB.getSettings();
