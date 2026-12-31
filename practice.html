@@ -16,6 +16,11 @@
   h1 { font-size:1.35rem; margin-top:12px }
   h1:focus { outline:none }
   #prompt { white-space:pre-line; font-size:1.1rem }
+  .equation { display:flex; align-items:center; gap:.45em; margin-top:.6em;
+    font:1.2em/1.25 Cambria, "Times New Roman", serif }
+  .matrix { display:grid; grid-template-columns:repeat(2, 1.2em); gap:.25em .6em;
+    text-align:center; padding:.15em .5em; border-inline:2px solid;
+    border-radius:22% / 50% }
   #note { white-space:pre-line }
   #note:empty, #choices:empty { display:none }
 </style>
@@ -29,6 +34,12 @@
     <div id="choices"></div>
   </section>
 </main>
+<template id="matrixA">
+  <div class="equation" role="img" aria-label="Ma trận A có hàng đầu là 1, 2 và hàng sau là 2, m">
+    <span><i>A</i> =</span>
+    <span class="matrix"><span>1</span><span>2</span><span>2</span><i>m</i></span>
+  </div>
+</template>
 <script>
 const parts = "Tích phân từng phần (u, dv)";
 const log = "Dùng công thức ∫ f′/f = ln|f| + C";
@@ -42,7 +53,8 @@ const divide = "Chia ngay cho hệ số của y với mọi m";
 // Each step stores the correct choice first. Shuffle only when displaying.
 const drills = [
   {
-    task:"Tìm m để A khả nghịch.\nA = ⎛ 1    2 ⎞\n       ⎝ 2    m ⎠",
+    task:"Tìm m để A khả nghịch.",
+    diagram:"matrixA",
     what:[det, guess, "Chỉ cần xét m ≠ 0"],
     why:["Ma trận vuông khả nghịch khi định thức khác 0.", "Có phần tử bằng 0 thì ma trận luôn suy biến.", "Hai hàng khác nhau thì luôn độc lập."],
     hint:"det A = 1·m − 2·2 = m − 4.",
@@ -118,10 +130,11 @@ const byId = id => document.getElementById(id);
 const stages = ["Làm gì trước?", "Vì sao chọn cách đó?", "Kiểm tra bài nháp"];
 let round, index, missed, errors, picks;
 
-function show(progress, title, prompt, note = "") {
+function show(progress, title, prompt, note = "", diagram) {
   byId("progress").textContent = progress;
   byId("heading").textContent = title;
   byId("prompt").textContent = prompt;
+  if (diagram) byId("prompt").append(byId(diagram).content.firstElementChild.cloneNode(true));
   byId("note").textContent = note;
   byId("choices").replaceChildren();
   byId("heading").focus();
@@ -159,7 +172,7 @@ function step(stage) {
     const review = picks.map((pick,i) => mistakes[i]
       ? "✗ Bạn chọn “" + pick + "”\n→ " + answers[i][0]
       : "✓ " + pick).join("\n\n");
-    show(progress, mistakes.some(Boolean) ? "Xem lại một chút" : "Đúng cả 3 bước!", q.task, review + "\n\n" + q.proof);
+    show(progress, mistakes.some(Boolean) ? "Xem lại một chút" : "Đúng cả 3 bước!", q.task, review + "\n\n" + q.proof, q.diagram);
     button(index + 1 === round.length ? "Xem tổng kết" : "Câu tiếp theo", () => {
       index++;
       if (index === round.length) finish();
@@ -168,7 +181,7 @@ function step(stage) {
     return;
   }
   show(progress + " · Bước " + (stage + 1) + "/3", stages[stage], q.task,
-    ["Chọn cách trực tiếp nhất.", "Bạn chọn “" + picks[0] + "”", q.hint + "\n" + q.test][stage]);
+    ["Chọn cách trực tiếp nhất.", "Bạn chọn “" + picks[0] + "”", q.hint + "\n" + q.test][stage], q.diagram);
   const options = answers[stage].slice();
   while (options.length) {
     const label = options.splice(Math.floor(Math.random() * options.length), 1)[0];
