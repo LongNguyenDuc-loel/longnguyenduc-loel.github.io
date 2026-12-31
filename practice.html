@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện nhanh trước khi thi</title>
+<link rel="stylesheet" href="./shared/styles.css">
+<style>
+  main.container { max-width: 680px }
+  nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px }
+  button { font:inherit; color:inherit; cursor:pointer }
+  nav button { background:none; border:none; color:var(--accent); padding:10px }
+  #choices { display:grid; gap:10px; margin:16px 0 }
+  #choices button { text-align:left; border:1px solid var(--border); border-radius:10px;
+    background:var(--surface-2); padding:13px }
+  #choices button:hover, button:focus-visible { outline:2px solid var(--accent) }
+  h1 { font-size:1.35rem; margin-top:12px }
+  h1:focus { outline:none }
+  #prompt { white-space:pre-line; font-size:1.1rem }
+  #note { white-space:pre-line }
+  #note:empty, #choices:empty { display:none }
+</style>
+<main class="container">
+  <nav><a href="./index.html">← Về thi thử</a><button id="reset">Chọn buổi khác</button></nav>
+  <section class="card">
+    <span class="pill" id="progress"></span>
+    <h1 tabindex="-1" id="heading"></h1>
+    <div class="math-box" id="prompt"></div>
+    <p id="note" class="muted"></p>
+    <div id="choices"></div>
+  </section>
+</main>
+<script>
+const parts = "Tích phân từng phần (u, dv)";
+const log = "Dùng công thức ∫ f′/f = ln|f| + C";
+const split = "Tách phân thức thành tổng";
+const sub = "Đổi biến theo hàm bên trong";
+const det = "Tính det A rồi xét det A ≠ 0";
+const cases = "Xét riêng trường hợp hệ số của y bằng 0";
+const guess = "Thử m = 1 rồi suy ra cho mọi m";
+const divide = "Chia ngay cho hệ số của y với mọi m";
+
+// Each step stores the correct choice first. Shuffle only when displaying.
+const drills = [
+  {
+    task:"Tìm m để A khả nghịch.\nA = ⎛ 1    2 ⎞\n       ⎝ 2    m ⎠",
+    what:[det, guess, "Chỉ cần xét m ≠ 0"],
+    why:["Ma trận vuông khả nghịch khi định thức khác 0.", "Có phần tử bằng 0 thì ma trận luôn suy biến.", "Hai hàng khác nhau thì luôn độc lập."],
+    hint:"det A = 1·m − 2·2 = m − 4.",
+    test:"Bạn ghi m ≠ 4. Thay m = 4 để kiểm tra, ta thấy gì?",
+    check:["Hàng 2 gấp đôi hàng 1, nên loại 4 là đúng.", "Hai hàng khác nhau nên phải nhận 4."],
+    proof:"Khi m = 4, hàng 2 là (2, 4) = 2·(1, 2). Với mọi m khác 4, det A ≠ 0."
+  },
+  {
+    task:"∫ 2x/(x² + 3) dx",
+    what:[log, parts, split],
+    why:["Đạo hàm mẫu đúng bằng tử.", "Cứ có phân số là lấy ln của mẫu.", "Tử có x nên phải chọn u = x khi tích phân từng phần."],
+    hint:"(x² + 3)′ = 2x. Mẫu luôn dương.",
+    test:"Nháp ghi F = 2 ln(x² + 3) + C. Đạo hàm lại được gì?",
+    check:["4x/(x² + 3), thừa hệ số 2.", "2x/(x² + 3), đúng rồi."],
+    proof:"F đúng là ln(x² + 3) + C. Đạo hàm hàm bên trong đã tạo ra 2x."
+  },
+  {
+    task:"Sau khi khử Gauss, hệ còn\nx + y = 3\n(m − 2)y = 4\nBiện luận số nghiệm theo m.",
+    what:[cases, divide, guess],
+    why:["Khi m = 2, phép chia cho m − 2 không xác định.", "Mọi hệ có m đều vô nghiệm tại m = 0.", "Vế phải khác 0 nên luôn chia được."],
+    hint:"Với m ≠ 2, tìm được y = 4/(m − 2) rồi suy ra x.",
+    test:"Nháp ghi m = 2 thì vô số nghiệm. Thay vào dòng cuối, kết luận nào đúng?",
+    check:["0 = 4 vô lý, hệ vô nghiệm.", "Mất y nên y tự do, hệ vô số nghiệm."],
+    proof:"Phải kiểm tra cả vế phải. Hệ vô nghiệm khi m = 2 và có nghiệm duy nhất khi m ≠ 2."
+  },
+  {
+    task:"∫ x·eˣ dx",
+    what:[parts, log, split],
+    why:["Lấy u = x thì du = dx, còn eˣ dễ lấy nguyên hàm.", "Đạo hàm của x là eˣ.", "Nguyên hàm của tích bằng tích hai nguyên hàm."],
+    hint:"Dùng ∫u dv = uv − ∫v du với dv = eˣ dx.",
+    test:"Nháp ghi (x + 1)eˣ + C. Đạo hàm lại được gì?",
+    check:["(x + 2)eˣ, sai dấu.", "xeˣ, đúng rồi."],
+    proof:"Đáp án là (x − 1)eˣ + C. Đạo hàm được eˣ + (x − 1)eˣ = xeˣ."
+  },
+  {
+    task:"∫ (x² + 3x + 2)/x dx, x ≠ 0",
+    what:[split, log, parts],
+    why:["Chia từng hạng tử cho x sẽ được các dạng cơ bản.", "Đạo hàm của mẫu bằng tử.", "Có thể bỏ x ở mẫu và giữ nguyên tử."],
+    hint:"Viết lại thành x + 3 + 2/x.",
+    test:"Nháp ghi x²/2 + 3x + 2 ln|x| + C. Kiểm tra bằng đạo hàm.",
+    check:["Đúng, được x + 3 + 2/x.", "Sai, đạo hàm của 2 ln|x| là 1/x."],
+    proof:"Hệ số 2 vẫn còn khi đạo hàm. Dùng ln|x| để công thức đúng cả trên khoảng x < 0."
+  },
+  {
+    task:"∫ 2x cos(x²) dx",
+    what:[sub, log, split],
+    why:["Đặt t = x² thì dt = 2x dx vừa đủ.", "Có cos nên luôn phải dùng từng phần.", "Đạo hàm của cos(x²) là 2x."],
+    hint:"Sau khi đổi biến, tích phân là ∫ cos(t) dt.",
+    test:"Nháp ghi sin(x²) + C. Đạo hàm lại được gì?",
+    check:["2x cos(x²), đúng rồi.", "cos(x²), thiếu 2x."],
+    proof:"Theo quy tắc dây chuyền, nhân thêm (x²)′ = 2x."
+  },
+  {
+    task:"Sau khi khử Gauss, hệ còn\nx + y = 3\n(m + 1)y = 0\nBiện luận số nghiệm theo m.",
+    what:[cases, divide, guess],
+    why:["m = −1 làm mất hệ số của y.", "Vế phải bằng 0 nên y luôn bằng 0.", "Thấy m + 1 thì loại m = 1."],
+    hint:"Khi m ≠ −1, ta có y = 0 và x = 3.",
+    test:"Nháp ghi m = −1 thì vô nghiệm. Thay lại để kiểm tra.",
+    check:["0 = 0, còn x = 3 − y nên vô số nghiệm.", "0 = 0 là mâu thuẫn nên vô nghiệm."],
+    proof:"Ở đây dòng cuối luôn đúng khi m = −1. Chọn y tùy ý rồi tính x = 3 − y."
+  },
+  {
+    task:"∫ (2x + 3)/(x² + 3x) dx, x ≠ 0, −3\nCách nào cho ngay nguyên hàm mà không cần phân tích mẫu?",
+    what:[log, parts, split],
+    why:["(x² + 3x)′ = 2x + 3.", "Bậc tử nhỏ hơn bậc mẫu là đủ để dùng ln.", "Mẫu luôn dương."],
+    hint:"Tử đúng bằng đạo hàm mẫu, nhưng mẫu có thể âm.",
+    test:"Nháp ghi ln(x² + 3x) + C trên mọi khoảng xác định. Thử x = −1.",
+    check:["Mẫu bằng −2, cần ln|x² + 3x|.", "Mẫu khác 0 nên ln của mẫu luôn xác định."],
+    proof:"ln(−2) không xác định trong ℝ. Đạo hàm ln|x² + 3x| cho đúng phân thức trên từng khoảng xác định."
+  }
+];
+const byId = id => document.getElementById(id);
+const stages = ["Làm gì trước?", "Vì sao chọn cách đó?", "Kiểm tra bài nháp"];
+let round, index, missed, errors, picks;
+
+function show(progress, title, prompt, note = "") {
+  byId("progress").textContent = progress;
+  byId("heading").textContent = title;
+  byId("prompt").textContent = prompt;
+  byId("note").textContent = note;
+  byId("choices").replaceChildren();
+  byId("heading").focus();
+}
+function button(label, action) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = action;
+  byId("choices").append(b);
+}
+function menu() {
+  show("Không bấm giờ", "Luyện nhanh trước khi thi",
+    "Làm gì trước? → Vì sao? → Kiểm tra lại",
+    "Thử tự nói câu trả lời trước khi chọn nhé. Kết quả chỉ hiện trong buổi này.");
+  button("Thứ Sáu · 6 câu nhận dạng", () => start([0,1,2,3,4,5]));
+  button("Thứ Bảy · 4 câu trước khi thi thử", () => start([2,7,6,3]));
+  button("Chủ nhật · 2 câu quen, có thể bỏ qua", () => start([0,1]));
+}
+function start(ids) {
+  round = ids;
+  index = 0;
+  missed = [];
+  errors = [0,0,0];
+  step(0);
+}
+function step(stage) {
+  const q = drills[round[index]];
+  const progress = "Câu " + (index + 1) + "/" + round.length;
+  if (stage === 0) picks = [];
+  const answers = [q.what, q.why, q.check];
+  if (stage === 3) {
+    const mistakes = picks.map((pick,i) => pick !== answers[i][0]);
+    if (mistakes.some(Boolean)) missed.push(round[index]);
+    mistakes.forEach((wrong,i) => { if (wrong) errors[i]++; });
+    const review = picks.map((pick,i) => mistakes[i]
+      ? "✗ Bạn chọn “" + pick + "”\n→ " + answers[i][0]
+      : "✓ " + pick).join("\n\n");
+    show(progress, mistakes.some(Boolean) ? "Xem lại một chút" : "Đúng cả 3 bước!", q.task, review + "\n\n" + q.proof);
+    button(index + 1 === round.length ? "Xem tổng kết" : "Câu tiếp theo", () => {
+      index++;
+      if (index === round.length) finish();
+      else step(0);
+    });
+    return;
+  }
+  show(progress + " · Bước " + (stage + 1) + "/3", stages[stage], q.task,
+    ["Chọn cách trực tiếp nhất.", "Bạn chọn “" + picks[0] + "”", q.hint + "\n" + q.test][stage]);
+  const options = answers[stage].slice();
+  while (options.length) {
+    const label = options.splice(Math.floor(Math.random() * options.length), 1)[0];
+    button(label, () => { picks.push(label); step(stage + 1); });
+  }
+}
+function finish() {
+  show("Đã luyện xong", "Đúng cả 3 bước ở " + (round.length - missed.length) + "/" + round.length + " câu",
+    "Số lần nhầm\nChọn cách làm · " + errors[0] + "\nGiải thích · " + errors[1] + "\nKiểm tra · " + errors[2],
+    "Khi thi, nhớ thử lại giá trị đặc biệt của m và lấy đạo hàm để kiểm tra nguyên hàm.");
+  if (missed.length) button("Luyện lại " + missed.length + " câu còn nhầm", () => start(missed));
+  button("Chọn buổi khác", menu);
+  button("Về thi thử", () => location.href = "./index.html");
+}
+byId("reset").onclick = menu;
+menu();
+</script>
+</html>
